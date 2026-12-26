@@ -1070,7 +1070,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   .lb-sub { font-size: 10px; color: var(--muted); }
   .lb-pts { font-weight: 900; text-align: right; color: var(--ok); }
 
-  .telemetry-box { margin-top: 10px; padding: 9px; border-radius: 10px; background: #080514; border: 1px solid var(--line); font-size: 11px; color: var(--muted); line-height: 1.45; }
+  .telemetry-box { margin-top: 10px; padding: 9px; border-radius: 10px; background: #080514; border: 1px solid var(--line); font-size: 11px; color: var(--muted); line-height: 1.45; word-break: break-word; }
 
   .ach-grid { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
   .ach-item {
@@ -1284,7 +1284,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <span id="chargeInfo">Заряд: 0%</span>
         <span id="enemyAtkInfo">Урон врага: 11</span>
       </div>
-      <div class="intent-bar"><div class="intent-fill" id="enemyIntentFill" style="width: 53.8536%;"></div></div>
+      <div class="intent-bar"><div class="intent-fill" id="enemyIntentFill" style="width: 39.3816%;"></div></div>
       <div class="intent-text" id="enemyIntentText">Жми «МЬЮИНГ» для разгона комбо</div>
     </div>
 
@@ -1311,10 +1311,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
     <div class="telemetry-box" id="telemetryBox">
       <strong>Anti-Cheat / Session:</strong><br>
-      Nonce: <span id="nonceVal">6f85cd67</span><br>
+      Nonce: <span id="nonceVal">d3d5c66b</span><br>
       Аномалий ввода: <span id="anomVal">0</span><br>
       Подбор: <span id="matchmakingStatus">моб LV.1</span><br>
-      Сервер: <span id="serverDiag">проверка...</span>
+      Чтение: <span id="serverDiag">проверка...</span><br>
+      Запись: <span id="pushDiag">ожидание...</span>
     </div>
 
     <div style="margin-top:12px;">
@@ -1700,6 +1701,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     const el = document.getElementById("serverDiag");
     if (el) { el.textContent = msg; el.style.color = color; }
   }
+  function setPushDiag(msg, color = "var(--muted)") {
+    const el = document.getElementById("pushDiag");
+    if (el) { el.textContent = msg; el.style.color = color; }
+  }
   function loadLocalLB() {
     try { return JSON.parse(localStorage.getItem(LB_KEY) || "[]") || []; } catch { return []; }
   }
@@ -1725,8 +1730,17 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           updated_at: new Date().toISOString()
         })
       });
-      return res.ok;
-    } catch { return false; }
+      if (!res.ok) {
+        const errText = await res.text().catch(() => "");
+        setPushDiag(`ошибка ${res.status}: ${errText.slice(0, 90)}`, "var(--danger)");
+        return false;
+      }
+      setPushDiag("OK (сохранено)", "var(--ok)");
+      return true;
+    } catch (e) {
+      setPushDiag("ошибка сети при записи", "var(--danger)");
+      return false;
+    }
   }
   async function pullGlobalLeaderboard() {
     try {
