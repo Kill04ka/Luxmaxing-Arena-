@@ -1049,13 +1049,12 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     </div>
 
     <div class="arena-mod-bar" id="arenaModBar">
-      <span id="arenaModName">Стандартная арена</span>
-      <span id="arenaEnvTag" style="color:var(--accent);">Арена: Подземелье МК • FX: Пламя • ❄ Снег</span>
+      <span id="arenaModName">Тёмная арена (Урон +20%, HP -20%)</span>
+      <span id="arenaEnvTag" style="color:var(--accent);">Арена: Подземелье МК • FX: Молнии • 🌧 Дождь</span>
       <span id="raidWaveTag" style="color:var(--ok);"></span>
     </div>
 
     <div class="pixel-stage-wrap">
-      <!-- Увеличенное внутреннее разрешение для детального пиксель-арта как на референсе -->
       <canvas id="pixelCanvas" width="480" height="210"></canvas>
       <div class="stage-hud-tag" id="stageTag">ПОДЗЕМЕЛЬЕ МК</div>
       <button id="pauseBtn" class="stage-pause-btn" title="Пауза [P / Esc]">⏸</button>
@@ -1065,9 +1064,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <button class="tutorial-skip-btn" id="tutorialSkipBtn">Понятно</button>
       </div>
 
-      <div class="stage-overlay" id="battleOverlayModal">
+      <div class="stage-overlay open" id="battleOverlayModal">
         <div id="overlayTitle" style="font-size:17px;font-weight:900;color:var(--accent);">ГОТОВ К БОЮ?</div>
-        <div id="overlaySub" style="font-size:11px;color:var(--muted);margin-top:3px;">Противник: Антимог-Зверь #50.</div>
+        <div id="overlaySub" style="font-size:11px;color:var(--muted);margin-top:3px;">Противник: Антимог-Тень #46.</div>
         <div id="overlayStats" class="stage-overlay-stats">
           <div class="stage-stat-pill">Комбо:<strong id="runMaxComboVal">x0</strong></div>
           <div class="stage-stat-pill">Очки:<strong id="runPointsVal" style="color:var(--ok);">+0</strong></div>
@@ -1086,7 +1085,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         </div>
         <div class="hp-bar"><div class="hp-fill" id="playerHpBar" style="width: 100%;"></div></div>
         <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:3px;">
-          <span>HP</span><span id="playerHpText">100 / 100</span>
+          <span>HP</span><span id="playerHpText">80 / 80</span>
         </div>
       </div>
 
@@ -1095,7 +1094,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <div class="fighter" id="enemyBox">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <strong style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-            <span id="enemyName">Антимог-Зверь #50</span>
+            <span id="enemyName">Антимог-Тень #46</span>
             <span class="enemy-badge mob" id="enemyTypeBadge">МОБ</span>
           </strong>
           <span style="font-size:10px;color:var(--muted);" id="enemyMeta">LV.1</span>
@@ -1122,14 +1121,14 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <span id="chargeInfo">Заряд: 0%</span>
         <span id="enemyAtkInfo">Урон врага: 11</span>
       </div>
-      <div class="intent-bar"><div class="intent-fill" id="enemyIntentFill" style="width: 52.5336%;"></div></div>
+      <div class="intent-bar"><div class="intent-fill" id="enemyIntentFill" style="width: 0%;"></div></div>
       <div class="intent-text" id="enemyIntentText">Жми «МЬЮИНГ» для разгона комбо</div>
     </div>
 
     <div class="skills-grid">
-      <button class="skill-btn jab tut-arrow-target" id="jabBtn"><span class="sk-key">1 / SPC</span><span class="sk-icon">👊</span><span class="sk-name">МЬЮИНГ</span><span class="sk-sub">Стакает отёк</span></button>
-      <button class="skill-btn focus" id="focusBtn"><span class="sk-key">2</span><span class="sk-icon">👁️</span><span class="sk-name">ХАНТЕР-АЙЗ</span><span class="sk-sub">Кровотечение</span></button>
-      <button class="skill-btn guard" id="guardBtn"><span class="sk-key">3</span><span class="sk-icon">🛡️</span><span class="sk-name">МОГ-ЩИТ</span><span class="sk-sub">Блок / Пари</span></button>
+      <button class="skill-btn jab tut-arrow-target" id="jabBtn" disabled=""><span class="sk-key">1 / SPC</span><span class="sk-icon">👊</span><span class="sk-name">МЬЮИНГ</span><span class="sk-sub">Стакает отёк</span></button>
+      <button class="skill-btn focus" id="focusBtn" disabled=""><span class="sk-key">2</span><span class="sk-icon">👁️</span><span class="sk-name">ХАНТЕР-АЙЗ</span><span class="sk-sub">Кровотечение</span></button>
+      <button class="skill-btn guard" id="guardBtn" disabled=""><span class="sk-key">3</span><span class="sk-icon">🛡️</span><span class="sk-name">МОГ-ЩИТ</span><span class="sk-sub">Блок / Пари</span></button>
     </div>
 
     <div class="strike-row">
@@ -1137,7 +1136,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <button class="next-enemy-btn" id="nextEnemyBtn">Сменить цель</button>
     </div>
 
-    <div class="log-box" id="logBox"><div class="log-item good">Враг: Антимог-Зверь #50</div></div>
+    <div class="log-box" id="logBox"><div class="log-item good">Враг: Антимог-Тень #46</div></div>
   </section>
 
   <aside class="card">
@@ -1178,10 +1177,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <div class="lb-rank">#4</div>
         <div style="min-width:0;">
           <div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">конч</div>
-          <div class="lb-sub">LV.3 • Саб-4</div>
+          <div class="lb-sub">LV.4 • Саб-3</div>
           <div class="lb-stats-line">ATK 1 • CRIT 1 • EVA 1 • HP 1</div>
         </div>
-        <div class="lb-pts">1497</div>
+        <div class="lb-pts">2653</div>
       </div>
       <div class="lb-row " data-idx="4">
         <div class="lb-rank">#5</div>
@@ -1221,7 +1220,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       </div></div>
     <div class="telemetry-box" id="telemetryBox">
       <strong>Anti-Cheat / Session:</strong><br>
-      Nonce: <span id="nonceVal">962c360f</span> | Аномалий: <span id="anomVal">0</span><br>
+      Nonce: <span id="nonceVal">63543aab</span> | Аномалий: <span id="anomVal">0</span><br>
       Подбор: <span id="matchmakingStatus">моб LV.1</span><br>
       Чтение: <span id="serverDiag">подключено! игроков: 20</span> | Запись: <span id="pushDiag">OK (сохранено)</span>
     </div>
@@ -1324,16 +1323,16 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   function getTotalSpentForStat(l) { let t = 0; for (let i = 1; i < l; i++) t += getUpgradeCost(i); return t; }
 
   const BOSS_TEMPLATES = [
-    { name: "Дон Эндрю-ТопДжи", body: "#1f1c2e", acc: "#ffe033", eye: "#ff477e", type: "demon" },
-    { name: "Король Бист-Челендж", body: "#0d3b66", acc: "#00f5ff", eye: "#ffe033", type: "mech" },
-    { name: "Эрнест ГигаЧад", body: "#2b2d42", acc: "#edf2f4", eye: "#00f5ff", type: "golem" },
-    { name: "Джордан Клавиша-Правды", body: "#3d1e6d", acc: "#ff922b", eye: "#ffe033", type: "shadow" },
-    { name: "Мистер Пьюди-Флоу", body: "#5c0f24", acc: "#ff477e", eye: "#00f5ff", type: "cyber" },
-    { name: "Мьюинг-Сенсей", body: "#10373a", acc: "#2ef29f", eye: "#ffe033", type: "shadow" },
-    { name: "Лысый Хайп-Босс", body: "#2e1a47", acc: "#b197fc", eye: "#ff477e", type: "golem" },
-    { name: "ТикТок-Шарк", body: "#112244", acc: "#74c0fc", eye: "#ffffff", type: "cyber" },
-    { name: "Блэкспилл-Оракул", body: "#120a24", acc: "#ffe033", eye: "#7b61ff", type: "demon" },
-    { name: "Шон-Акула Вьюсов", body: "#3a2e00", acc: "#ffe033", eye: "#ff477e", type: "mech" }
+    { name: "Дон Эндрю-ТопДжи", body: "#1f1c2e", acc: "#ffe033", eye: "#ff477e", type: "demon", sheetRow: 2, sheetCol: 0 },
+    { name: "Король Бист-Челендж", body: "#0d3b66", acc: "#00f5ff", eye: "#ffe033", type: "mech", sheetRow: 2, sheetCol: 1 },
+    { name: "Эрнест ГигаЧад", body: "#2b2d42", acc: "#edf2f4", eye: "#00f5ff", type: "golem", sheetRow: 2, sheetCol: 2 },
+    { name: "Мьюинг-Сенсей", body: "#10373a", acc: "#2ef29f", eye: "#ffe033", type: "shadow", sheetRow: 2, sheetCol: 3 },
+    { name: "Король Моггер", body: "#3a2e00", acc: "#ffe033", eye: "#ff477e", type: "demon", sheetRow: 3, sheetCol: 0 },
+    { name: "Джордан Клавиша-Правды", body: "#3d1e6d", acc: "#ff922b", eye: "#ffe033", type: "shadow", sheetRow: 3, sheetCol: 1 },
+    { name: "Мистер Пьюди-Флоу", body: "#5c0f24", acc: "#ff477e", eye: "#00f5ff", type: "cyber", sheetRow: 3, sheetCol: 2 },
+    { name: "ТикТок-Шарк", body: "#112244", acc: "#74c0fc", eye: "#ffffff", type: "cyber", sheetRow: 3, sheetCol: 3 },
+    { name: "Блэкспилл-Оракул", body: "#120a24", acc: "#ffe033", eye: "#7b61ff", type: "demon", sheetRow: 3, sheetCol: 4 },
+    { name: "Шон-Акула Вьюсов", body: "#3a2e00", acc: "#ffe033", eye: "#ff477e", type: "mech", sheetRow: 3, sheetCol: 5 }
   ];
 
   const ANTI_CHEAT_SALT = "LMA_v3_9x#RAW!";
@@ -1635,24 +1634,21 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     renderLeaderboard(combined.slice(0, 8));
   }
 
-  // === ВЫСОКОДЕТАЛИЗИРОВАННАЯ ПИКСЕЛЬ-АРТ АРЕНА (480x210) ===
   const PIX_W = 480, PIX_H = 210;
   const canvas = document.getElementById("pixelCanvas");
   const ctx = canvas.getContext("2d", { alpha: false });
   ctx.imageSmoothingEnabled = false;
   function pRect(x, y, w, h, c) { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); }
 
-  // === ЗАГРУЗЧИК СПРАЙТ-ЛИСТОВ И ФОНОВ (1000128485..1000128487) ===
   const SPRITE_FILES = {
-    fighters: "1000128485.jpg", // True Adam, True Eva, Gigachad, Ninja, Antimog, Demon Boss, Golden/Mimic
-    fx: "1000128484.jpg",       // Sparks, slashes, shields, auras, lightning
-    enemies: "1000128487.jpg",  // Mobs, special enemies, legendary bosses
-    bgs: "1000128486.jpg"       // Neon-Street, Underground MK Dungeon, Dojo
+    fighters: "1000128485.jpg",
+    fx: "1000128484.jpg",
+    enemies: "1000128487.jpg",
+    bgs: "1000128486.jpg"
   };
   const SPRITES = {};
   Object.entries(SPRITE_FILES).forEach(([key, src]) => {
     const img = new Image();
-    img.crossOrigin = "anonymous";
     img.src = src;
     SPRITES[key] = img;
   });
@@ -1661,21 +1657,23 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     return im && im.complete && im.naturalWidth > 0;
   }
 
-  // Отрисовка кадра из спрайт-листа с вырезанием чёрного фона (screen/lighter для FX и спрайтов)
   function drawSpriteFrame(key, sx, sy, sw, sh, dx, dy, dw, dh, facing = 1, blendMode = "screen", alpha = 1) {
     if (!spriteReady(key)) return false;
     const im = SPRITES[key];
+    const safeSx = Math.max(0, Math.min(im.naturalWidth - 1, sx));
+    const safeSy = Math.max(0, Math.min(im.naturalHeight - 1, sy));
+    const safeSw = Math.max(1, Math.min(im.naturalWidth - safeSx, sw));
+    const safeSh = Math.max(1, Math.min(im.naturalHeight - safeSy, sh));
     ctx.save();
     ctx.globalAlpha = alpha;
     ctx.globalCompositeOperation = blendMode;
     ctx.translate(Math.round(dx), Math.round(dy));
     ctx.scale(facing, 1);
-    ctx.drawImage(im, sx, sy, sw, sh, Math.round(-dw / 2), Math.round(-dh), Math.round(dw), Math.round(dh));
+    ctx.drawImage(im, safeSx, safeSy, safeSw, safeSh, Math.round(-dw / 2), Math.round(-dh), Math.round(dw), Math.round(dh));
     ctx.restore();
     return true;
   }
 
-  // Универсальный фон из 1000128486.jpg (3 горизонтальные полосы справа от подписи)
   function drawBgSprite(stageIdx, floorY) {
     if (!spriteReady("bgs")) return false;
     const im = SPRITES.bgs;
@@ -1685,7 +1683,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     const sy = Math.min(2, Math.max(0, stageIdx)) * bandH;
     ctx.save();
     ctx.drawImage(im, sx, sy, sw, bandH, 0, 0, PIX_W, PIX_H);
-    // Лёгкая виньетка снизу для контраста бойцов и HUD
     const vig = ctx.createLinearGradient(0, floorY - 12, 0, PIX_H);
     vig.addColorStop(0, "rgba(0,0,0,0)");
     vig.addColorStop(1, "rgba(5,4,14,0.42)");
@@ -1695,7 +1692,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     return true;
   }
 
-  // Маппинг анимации в колонку 0..5 для 1000128485.jpg (6 колонок x 7 строк)
   function getFighterCol(animState, isBlocking, isStunned, isOverdrive) {
     if (isStunned) return 4;
     if (isOverdrive) return 5;
@@ -1785,247 +1781,41 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     bgCtx.globalAlpha = 1;
   }
 
-  // Детализированная Неон-Улица в грозу (как на референсе)
   function drawArenaStreet(t, floorY) {
     if (drawBgSprite(0, floorY)) return;
-    // Глубокое грозовое небо со слоями облаков
     pRect(0, 0, PIX_W, 38, "#081226");
     pRect(0, 38, PIX_W, 38, "#102140");
     pRect(0, 76, PIX_W, 44, "#1a2f59");
     pRect(0, 120, PIX_W, 36, "#242854");
-
-    // Пиксельные грозовые облака
     for (let i = 0; i < 8; i++) {
       const cx = (i * 74 + Math.floor(t * 6)) % (PIX_W + 80) - 40;
       pRect(cx, 6 + (i % 3) * 8, 62, 16, "#162847");
       pRect(cx + 10, 2 + (i % 3) * 8, 42, 8, "#223b66");
     }
-
-    // Центральное синее свечение за молнией
     const gGlow = ctx.createRadialGradient(PIX_W * 0.49, 64, 6, PIX_W * 0.49, 75, 130);
     gGlow.addColorStop(0, "rgba(110, 210, 255, 0.38)");
     gGlow.addColorStop(0.5, "rgba(40, 110, 220, 0.16)");
     gGlow.addColorStop(1, "rgba(8, 18, 38, 0)");
-    ctx.fillStyle = gGlow;
-    ctx.fillRect(0, 0, PIX_W, floorY);
-
-    // Дальний силуэт города
-    const farB = [
-      {x: 110, w: 38, h: 98}, {x: 152, w: 34, h: 112}, {x: 190, w: 46, h: 92},
-      {x: 242, w: 42, h: 116}, {x: 288, w: 36, h: 96}, {x: 328, w: 40, h: 108}
-    ];
-    for (const b of farB) {
-      pRect(b.x, floorY - b.h, b.w, b.h, "#0d1630");
-      for (let wy = floorY - b.h + 10; wy < floorY - 22; wy += 9) {
-        for (let wx = b.x + 5; wx < b.x + b.w - 6; wx += 8) {
-          if ((wx * 7 + wy) % 5 === 0) pRect(wx, wy, 3, 4, (wx % 16 === 0) ? "#3b82f6" : "#a855f7");
-        }
-      }
-    }
-
-    // Левые и правые здания в перспективе (аллея)
-    pRect(0, 0, 108, floorY, "#17142b");
-    pRect(108, 20, 28, floorY - 20, "#121024");
-    pRect(0, 118, 108, 38, "#1f1d36"); // нижняя стена/ролл-штора
-    for (let y = 122; y < floorY - 6; y += 5) pRect(6, y, 52, 2, "#2e2b4a");
-    // Граффити-мазки
-    pRect(14, 128, 18, 6, "#00f5ff"); pRect(26, 134, 22, 5, "#ff477e");
-
-    pRect(372, 0, 108, floorY, "#17142b");
-    pRect(344, 26, 28, floorY - 26, "#121024");
-    pRect(372, 114, 108, 42, "#1e1b33");
-    for (let wy = 24; wy < 104; wy += 24) {
-      pRect(388, wy, 20, 14, "#0d1429");
-      pRect(420, wy, 20, 14, (wy === 48) ? "#2d4c7c" : "#0d1429");
-      pRect(450, wy, 18, 14, "#0d1429");
-    }
-
-    // Неоновые вывески "MOG" слева и "LOOKSMAX" справа
-    const flicker = Math.floor(t * 7) % 11 !== 0;
-    // Левая MOG (маджента)
-    pRect(0, 48, 58, 26, "#1a061c");
-    pRect(2, 50, 54, 22, flicker ? "#d9268a" : "#61113e");
-    pRect(4, 52, 50, 18, "#2b0924");
-    ctx.font = "bold 12px monospace"; ctx.textAlign = "left";
-    ctx.fillStyle = flicker ? "#ff77cb" : "#802058";
-    ctx.fillText("MOG", 12, 65);
-    // Вторая синяя вывеска сзади слева
-    pRect(74, 62, 22, 40, "#0b1e36");
-    pRect(76, 64, 18, 36, "#00d4ff");
-    pRect(78, 66, 14, 32, "#072038");
-
-    // Правая LOOKSMAX (бирюзово-фиолетовая)
-    pRect(390, 58, 86, 26, "#0a1c2e");
-    pRect(392, 60, 82, 22, "#00d4ff");
-    pRect(394, 62, 78, 18, "#08182b");
-    ctx.font = "bold 10px monospace"; ctx.textAlign = "left";
-    ctx.fillStyle = "#8cf0ff";
-    ctx.fillText("LOOKSMAX", 398, 75);
-
-    // Мокрый асфальт и перспектива дороги
+    ctx.fillStyle = gGlow; ctx.fillRect(0, 0, PIX_W, floorY);
     pRect(0, floorY, PIX_W, PIX_H - floorY, "#191c2e");
     pRect(0, floorY, PIX_W, 3, "#3c4669");
-    // Тротуары по бокам
-    pRect(0, floorY, 108, 14, "#24283d");
-    pRect(372, floorY, 108, 14, "#24283d");
-
-    // Отражения неона на мокрой улице
-    const rLeft = ctx.createLinearGradient(0, floorY, 0, PIX_H);
-    rLeft.addColorStop(0, "rgba(255, 65, 165, 0.28)");
-    rLeft.addColorStop(1, "rgba(255, 65, 165, 0)");
-    ctx.fillStyle = rLeft; ctx.fillRect(10, floorY + 2, 110, 46);
-
-    const rRight = ctx.createLinearGradient(0, floorY, 0, PIX_H);
-    rRight.addColorStop(0, "rgba(0, 220, 255, 0.26)");
-    rRight.addColorStop(1, "rgba(0, 220, 255, 0)");
-    ctx.fillStyle = rRight; ctx.fillRect(350, floorY + 2, 120, 46);
-
-    // Отражение вспышки молнии в центре дороги
-    pRect(190, floorY + 6, 100, 3, "rgba(120, 220, 255, 0.28)");
-    pRect(160, floorY + 18, 160, 4, "rgba(120, 220, 255, 0.16)");
-    pRect(130, floorY + 34, 220, 5, "rgba(255, 224, 51, 0.10)");
-
-    // Пиксельные лужи и рябь от дождя
-    for (let i = 0; i < 6; i++) {
-      const px = 40 + i * 74;
-      const py = floorY + 16 + (i % 3) * 12;
-      const w = 24 + ((Math.floor(t * 8 + i * 3) % 4) * 3);
-      pRect(px - w / 2, py, w, 2, "rgba(160, 230, 255, 0.35)");
-    }
   }
 
   function drawArenaDungeonMK(t, floorY) {
     if (drawBgSprite(1, floorY)) return;
     pRect(0, 0, PIX_W, floorY, "#14070e");
-    for (let y = 0; y < floorY; y += 16) pRect(0, y, PIX_W, 2, "#2b0f1c");
-    [80, 240, 400].forEach(ax => {
-      pRect(ax - 44, 26, 88, floorY - 26, "#0b0308");
-      pRect(ax - 48, 22, 96, 6, "#3a1626");
-      for (let gx = ax - 30; gx <= ax + 30; gx += 12) pRect(gx, 28, 3, floorY - 28, "#291a24");
-    });
-    // Факелы с динамическим свечением
-    [40, 160, 320, 440].forEach(fx => {
-      const fl = Math.round(Math.sin(t * 14 + fx) * 3);
-      const glow = ctx.createRadialGradient(fx, 68, 2, fx, 68, 42);
-      glow.addColorStop(0, "rgba(255, 160, 40, 0.38)");
-      glow.addColorStop(1, "rgba(255, 60, 20, 0)");
-      ctx.fillStyle = glow; ctx.fillRect(fx - 42, 26, 84, 84);
-      pRect(fx - 3, 74, 6, 16, "#4a2e1a");
-      pRect(fx - 6, 64 + fl, 12, 10, "#ff477e");
-      pRect(fx - 3, 56 - fl, 6, 8, "#ffe033");
-    });
     pRect(0, floorY, PIX_W, PIX_H - floorY, "#2e1622");
     pRect(0, floorY, PIX_W, 4, "#7a2c4a");
-    for (let x = 20; x < PIX_W; x += 64) pRect(x, floorY + 20, 26, 3, "rgba(255, 71, 126, 0.35)");
   }
 
   function drawArenaDojo(t, floorY) {
     if (drawBgSprite(2, floorY)) return;
-    // Глубокий закатный градиент неба за окнами додзё
     const sky = ctx.createLinearGradient(0, 0, 0, floorY);
-    sky.addColorStop(0, "#1c0918");
-    sky.addColorStop(0.55, "#6b1f2a");
-    sky.addColorStop(1, "#d95b2b");
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, PIX_W, floorY);
-
-    // Гигантское закатное солнце с ореолом
-    const sGlow = ctx.createRadialGradient(240, 86, 12, 240, 86, 118);
-    sGlow.addColorStop(0, "#fff4b8");
-    sGlow.addColorStop(0.35, "#ffae33");
-    sGlow.addColorStop(0.7, "rgba(255, 75, 40, 0.35)");
-    sGlow.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.fillStyle = sGlow;
-    ctx.fillRect(100, 0, 280, floorY);
-    ctx.beginPath();
-    ctx.arc(240, 86, 48, 0, Math.PI * 2);
-    ctx.fillStyle = "#ffe066";
-    ctx.fill();
-
-    // Дальние силуэты гор и пагоды
-    ctx.fillStyle = "#2b0d1b";
-    ctx.beginPath();
-    ctx.moveTo(0, floorY);
-    ctx.lineTo(75, 92);
-    ctx.lineTo(155, 124);
-    ctx.lineTo(240, 102);
-    ctx.lineTo(335, 128);
-    ctx.lineTo(420, 84);
-    ctx.lineTo(PIX_W, 115);
-    ctx.lineTo(PIX_W, floorY);
-    ctx.closePath();
-    ctx.fill();
-
-    // Раздвижные сёдзи-панели по бокам
-    pRect(0, 0, 74, floorY, "#260f14");
-    pRect(PIX_W - 74, 0, 74, floorY, "#260f14");
-    for (let y = 18; y < floorY; y += 26) {
-      pRect(6, y, 62, 2, "#4a1c22");
-      pRect(PIX_W - 68, y, 62, 2, "#4a1c22");
-    }
-    pRect(36, 0, 2, floorY, "#4a1c22");
-    pRect(PIX_W - 38, 0, 2, floorY, "#4a1c22");
-
-    // Красные лакированные колонны с золотой окантовкой
-    [70, PIX_W - 92].forEach(x => {
-      const colG = ctx.createLinearGradient(x, 0, x + 22, 0);
-      colG.addColorStop(0, "#4a0814");
-      colG.addColorStop(0.5, "#b81d33");
-      colG.addColorStop(1, "#3b050f");
-      ctx.fillStyle = colG;
-      ctx.fillRect(x, 0, 22, floorY);
-      pRect(x - 3, 0, 28, 12, "#1c0a0d");
-      pRect(x - 3, 12, 28, 3, "#ffe033");
-      pRect(x - 3, floorY - 10, 28, 10, "#1c0a0d");
-      pRect(x - 3, floorY - 12, 28, 2, "#ffe033");
-    });
-
-    // Подвесные бумажные фонари
-    [132, 348].forEach((lx, idx) => {
-      const sway = Math.round(Math.sin(t * 2 + idx) * 2);
-      pRect(lx, 0, 2, 22, "#120608");
-      const lg = ctx.createRadialGradient(lx + sway, 34, 2, lx + sway, 34, 26);
-      lg.addColorStop(0, "rgba(255, 220, 120, 0.7)");
-      lg.addColorStop(1, "rgba(255, 90, 20, 0)");
-      ctx.fillStyle = lg;
-      ctx.fillRect(lx - 26, 8, 52, 52);
-      ctx.fillStyle = "#ff4d2e";
-      ctx.strokeStyle = "#1a0705";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(lx - 9 + sway, 22, 18, 22, 6);
-      ctx.fill();
-      ctx.stroke();
-      pRect(lx - 5 + sway, 27, 10, 12, "#ffd97d");
-    });
-
-    // Деревянный пол додзё с перспективой и отражением солнца
-    const floorG = ctx.createLinearGradient(0, floorY, 0, PIX_H);
-    floorG.addColorStop(0, "#4a2810");
-    floorG.addColorStop(1, "#1e0f06");
-    ctx.fillStyle = floorG;
-    ctx.fillRect(0, floorY, PIX_W, PIX_H - floorY);
-    pRect(0, floorY, PIX_W, 3, "#a8642c");
-
-    // Красный ковёр-арена
-    ctx.fillStyle = "#6e1022";
-    ctx.beginPath();
-    ctx.moveTo(46, floorY + 2);
-    ctx.lineTo(PIX_W - 46, floorY + 2);
-    ctx.lineTo(PIX_W - 14, PIX_H);
-    ctx.lineTo(14, PIX_H);
-    ctx.closePath();
-    ctx.fill();
-    ctx.strokeStyle = "#ffe033";
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    // Отражение солнца на полу
-    ctx.fillStyle = "rgba(255, 210, 90, 0.14)";
-    ctx.fillRect(190, floorY + 4, 100, PIX_H - floorY);
+    sky.addColorStop(0, "#1c0918"); sky.addColorStop(0.55, "#6b1f2a"); sky.addColorStop(1, "#d95b2b");
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, PIX_W, floorY);
+    pRect(0, floorY, PIX_W, PIX_H - floorY, "#4a2810");
   }
 
-  // Детализированный боец с динамичной боевой стойкой, обводкой и анатомией
   function drawPlayer(cx, cy, look, level, facing, isBlocking, isStunned, flash, t, dashAmt = 0, gender = "male", animState = "idle", outlineColor = null) {
     const isFemale = gender === "female";
     const modelId = Number(look.modelId || 0) % 10;
@@ -2034,46 +1824,38 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     const critPose = animState === "crit";
     const recoilX = animState === "hurt" ? -12 : (critPose ? 12 : 0);
 
-    // Попытка отрисовать спрайт из 1000128485.jpg
     if (spriteReady("fighters")) {
       const im = SPRITES.fighters;
-      // Строки: 0=TRUE ADAM, 1=TRUE EVA, 2=GIGACHAD/BOXER, 3=NINJA
-      let row = isFemale ? 1 : 0;
-      if (modelId === 1 || modelId === 5) row = 2;
-      else if (modelId === 3) row = 3;
+      // На 1000128485.jpg: строка 0 = TRUE ADAM, строка 1 = TRUE EVA
+      const row = isFemale ? 1 : 0;
       const col = getFighterCol(animState, isBlocking, isStunned, critPose && charge >= 80);
-      const cellW = im.naturalWidth / 6;
-      const cellH = im.naturalHeight / 7;
-      // Подпрыгивание/сквош-стретч для живой анимации
+      const cols = 6;
+      const rows = 6; // 5 рядов бойцов + нижний ряд FX
+      const cellW = im.naturalWidth / cols;
+      const cellH = im.naturalHeight / rows;
       const scaleY = 1 + Math.sin(t * 6.5) * 0.025 + (atkPose ? -0.04 : 0);
-      const dw = 112;
-      const dh = Math.round(112 * scaleY);
-      const yBase = cy + 44 + breathe;
+      const dw = 118;
+      const dh = Math.round(118 * scaleY);
 
-      // Тень под ногами
       ctx.fillStyle = "rgba(0,0,0,0.58)";
       ctx.beginPath();
       ctx.ellipse(cx + recoilX * facing, cy + 40, 30, 7, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Подсветка ауры/крита за спрайтом
       const auraCol = outlineColor || (isBlocking ? "rgba(46,242,159,0.35)" : (critPose ? "rgba(255,224,51,0.38)" : "rgba(0,220,255,0.28)"));
       const aGrad = ctx.createRadialGradient(cx + recoilX * facing, cy - 8, 6, cx + recoilX * facing, cy - 8, 56);
-      aGrad.addColorStop(0, auraCol);
-      aGrad.addColorStop(1, "rgba(0,0,0,0)");
+      aGrad.addColorStop(0, auraCol); aGrad.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = aGrad;
-      ctx.beginPath();
-      ctx.arc(cx + recoilX * facing, cy - 8, 56, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(cx + recoilX * facing, cy - 8, 56, 0, Math.PI * 2); ctx.fill();
 
       drawSpriteFrame(
         "fighters",
-        col * cellW + cellW * 0.06,
-        row * cellH + cellH * 0.08,
-        cellW * 0.88,
-        cellH * 0.78,
+        col * cellW + cellW * 0.05,
+        row * cellH + cellH * 0.14,
+        cellW * 0.90,
+        cellH * 0.80,
         cx + recoilX * facing,
-        yBase,
+        cy + 40 + breathe,
         dw,
         dh,
         facing,
@@ -2084,7 +1866,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     }
 
     const lean = atkPose ? 0.16 : (animState === "hurt" ? -0.18 : 0.06);
-
     const auraCol = outlineColor || (isBlocking ? "#2ef29f" : (critPose ? "#ffe033" : (look.aura || "#00f5ff")));
     const skin = flash > 0 ? "#ffffff" : (look.skin || "#f2c6a0");
     const hair = flash > 0 ? "#ffffff" : (look.hair || "#2b1d14");
@@ -2094,274 +1875,71 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     ctx.translate(Math.round(cx + recoilX * facing), Math.round(cy + breathe));
     ctx.scale(facing, 1);
 
-    // Мягкая неоновая аура позади бойца
-    const aGrad = ctx.createRadialGradient(0, -18, 6, 0, -18, 56);
-    aGrad.addColorStop(0, "rgba(0, 225, 255, 0.32)");
-    aGrad.addColorStop(0.55, "rgba(50, 120, 255, 0.14)");
-    aGrad.addColorStop(1, "rgba(0, 100, 255, 0)");
-    ctx.fillStyle = aGrad;
-    ctx.beginPath();
-    ctx.arc(0, -18, 56, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Тень под ногами
     ctx.fillStyle = "rgba(0,0,0,0.6)";
-    ctx.beginPath();
-    ctx.ellipse(0, 38, 30, 7, 0, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0, 38, 30, 7, 0, 0, Math.PI * 2); ctx.fill();
 
-    ctx.lineJoin = "round";
-    ctx.lineCap = "round";
+    ctx.lineJoin = "round"; ctx.lineCap = "round";
     const ol = (lw = 2.6) => { ctx.strokeStyle = outlineColor || "#0b1120"; ctx.lineWidth = lw; ctx.stroke(); };
 
-    // Крылья / плащ для архетипов
-    if (modelId === 7) {
-      const wb = Math.sin(t * 7) * 5;
-      ctx.fillStyle = "#ffffff";
-      ctx.beginPath();
-      ctx.moveTo(-10, -24); ctx.lineTo(-42, -38 + wb); ctx.lineTo(-32, -14 + wb); ctx.lineTo(-10, -10);
-      ctx.closePath(); ctx.fill(); ol(2);
-    }
-    if (modelId === 4) {
-      const cb = Math.sin(t * 6) * 4;
-      ctx.fillStyle = auraCol;
-      ctx.beginPath();
-      ctx.moveTo(-10, -28); ctx.lineTo(-34, 22 + cb); ctx.lineTo(-6, 18);
-      ctx.closePath(); ctx.fill(); ol(2);
-    }
-
-    // Задняя нога (в глубокой стойке)
-    const backLegShift = atkPose ? -8 : 0;
-    ctx.fillStyle = "#121726";
-    ctx.beginPath();
-    ctx.moveTo(-10, 4);
-    ctx.lineTo(-24 + backLegShift, 18);
-    ctx.lineTo(-20 + backLegShift, 36);
-    ctx.lineTo(-11 + backLegShift, 36);
-    ctx.lineTo(-13 + backLegShift, 20);
-    ctx.lineTo(0, 8);
-    ctx.closePath();
-    ctx.fill(); ol(2.4);
-    // Кроссовок задний
-    ctx.fillStyle = "#0a0d17";
-    ctx.beginPath();
-    ctx.roundRect(-25 + backLegShift, 33, 16, 7, 3);
-    ctx.fill(); ol(2);
-
-    // Передняя нога
-    const frontLegShift = atkPose ? 10 : 0;
-    ctx.fillStyle = "#1d263d";
-    ctx.beginPath();
-    ctx.moveTo(2, 4);
-    ctx.lineTo(14 + frontLegShift, 18);
-    ctx.lineTo(18 + frontLegShift, 36);
-    ctx.lineTo(8 + frontLegShift, 36);
-    ctx.lineTo(5 + frontLegShift, 21);
-    ctx.lineTo(-4, 8);
-    ctx.closePath();
-    ctx.fill(); ol(2.4);
-    // Кроссовок передний
-    ctx.fillStyle = "#0e1320";
-    ctx.beginPath();
-    ctx.roundRect(7 + frontLegShift, 33, 17, 7, 3);
-    ctx.fill(); ol(2);
-
-    // Корпус (наклонён в боевую стойку)
-    ctx.save();
-    ctx.rotate(lean);
-
-    // Задняя рука (прикрывает корпус)
-    ctx.fillStyle = skin;
-    ctx.beginPath();
-    ctx.moveTo(-12, -26);
-    ctx.lineTo(-22, -8);
-    ctx.lineTo(-8, -4);
-    ctx.lineTo(-6, -12);
-    ctx.lineTo(-14, -12);
-    ctx.lineTo(-6, -24);
-    ctx.closePath();
-    ctx.fill(); ol(2.2);
-    ctx.fillStyle = modelId === 5 ? "#ff477e" : "#161b29";
-    ctx.beginPath(); ctx.arc(-6, -8, 6.5, 0, Math.PI * 2); ctx.fill(); ol(2);
-
-    // Торс V-образный атлетичный силуэт
-    const chestW = isFemale ? 11 : 15;
-    const waistW = isFemale ? 7 : 10;
+    ctx.save(); ctx.rotate(lean);
     ctx.fillStyle = outfit;
-    ctx.beginPath();
-    ctx.moveTo(-chestW, -30);
-    ctx.lineTo(chestW, -30);
-    ctx.lineTo(waistW, 6);
-    ctx.lineTo(-waistW, 6);
-    ctx.closePath();
+    ctx.beginPath(); ctx.moveTo(-14, -30); ctx.lineTo(14, -30); ctx.lineTo(10, 6); ctx.lineTo(-10, 6); ctx.closePath();
     ctx.fill(); ol(2.6);
 
-    // Светлый блик/накладка на торсе (майка)
-    ctx.fillStyle = "rgba(255,255,255,0.14)";
-    ctx.beginPath();
-    ctx.moveTo(2, -28); ctx.lineTo(chestW - 2, -28); ctx.lineTo(waistW - 2, 2); ctx.lineTo(2, 2);
-    ctx.closePath(); ctx.fill();
-
-    // Наплечники / детали архетипов
-    if (modelId === 1) {
-      ctx.fillStyle = auraCol;
-      ctx.beginPath(); ctx.arc(-chestW, -28, 7, 0, Math.PI * 2); ctx.fill(); ol(2);
-      ctx.beginPath(); ctx.arc(chestW, -28, 7, 0, Math.PI * 2); ctx.fill(); ol(2);
-    }
-    if (modelId === 3) {
-      ctx.fillStyle = "#ff477e";
-      ctx.fillRect(-13, -32, 26, 7); ol(2);
-    }
-
-    // Шея
     ctx.fillStyle = skin;
-    ctx.fillRect(-5, -37, 10, 9);
-
-    // Голова и выраженная челюсть (true looksmax)
-    ctx.fillStyle = skin;
-    ctx.beginPath();
-    ctx.moveTo(-9, -56);
-    ctx.lineTo(9, -56);
-    ctx.lineTo(10, -40);
-    ctx.lineTo(2, -33); // острый подбородок
-    ctx.lineTo(-9, -39);
-    ctx.closePath();
+    ctx.beginPath(); ctx.moveTo(-9, -56); ctx.lineTo(9, -56); ctx.lineTo(10, -40); ctx.lineTo(2, -33); ctx.lineTo(-9, -39); ctx.closePath();
     ctx.fill(); ol(2.4);
 
-    // Тень скул
-    ctx.fillStyle = "rgba(0,0,0,0.16)";
-    ctx.beginPath();
-    ctx.moveTo(2, -42); ctx.lineTo(9, -40); ctx.lineTo(2, -34);
-    ctx.closePath(); ctx.fill();
-
-    // Глаза Hunter Eyes
-    ctx.fillStyle = "#090c14";
-    ctx.fillRect(1, -48, 8, 3);
-    ctx.fillStyle = level >= 5 ? "#00f5ff" : "#5ce1ff";
-    ctx.fillRect(3, -47, 5, 2);
-
-    // Аксессуары головы
-    if (modelId === 2) { ctx.fillStyle = "#00f5ff"; ctx.fillRect(-2, -50, 14, 5); ol(1.8); }
-    else if (modelId === 3) { ctx.fillStyle = "#121024"; ctx.fillRect(-9, -43, 19, 8); ol(1.8); }
-    else if (modelId === 5) { ctx.fillStyle = "#ff477e"; ctx.fillRect(-10, -55, 21, 4); }
-    else if (modelId === 6) { ctx.strokeStyle = "#ffe033"; ctx.lineWidth = 2; ctx.strokeRect(1, -50, 8, 6); }
-
-    // Объёмные волосы
     ctx.fillStyle = hair;
-    ctx.beginPath();
-    ctx.moveTo(-11, -50);
-    ctx.lineTo(-10, -61);
-    ctx.lineTo(0, -64);
-    ctx.lineTo(13, -59);
-    ctx.lineTo(10, -52);
-    ctx.lineTo(-4, -53);
-    ctx.closePath();
+    ctx.beginPath(); ctx.moveTo(-11, -50); ctx.lineTo(-10, -61); ctx.lineTo(0, -64); ctx.lineTo(13, -59); ctx.lineTo(10, -52); ctx.closePath();
     ctx.fill(); ol(2.2);
 
-    if (level >= 7) {
-      ctx.fillStyle = "#ffe033";
-      ctx.beginPath();
-      ctx.moveTo(-9, -63); ctx.lineTo(-5, -72); ctx.lineTo(0, -66); ctx.lineTo(5, -74); ctx.lineTo(9, -63);
-      ctx.closePath(); ctx.fill(); ol(1.8);
-    }
-
-    // Передняя ударная рука (согнута в боксёрском гарде или вылетает в удар!)
-    const gloveCol = modelId === 5 ? "#ff477e" : (critPose ? "#ffe033" : "#1f2638");
-    if (atkPose) {
-      const reach = critPose ? 46 : 36;
-      // Бицепс + предплечье вытянутые в удар
-      ctx.fillStyle = skin;
-      ctx.beginPath();
-      ctx.roundRect(4, -22, reach, 10, 5);
-      ctx.fill(); ol(2.2);
-      ctx.fillStyle = gloveCol;
-      ctx.beginPath();
-      ctx.arc(reach + 6, -17, critPose ? 10 : 8, 0, Math.PI * 2);
-      ctx.fill(); ol(2.2);
-    } else if (isBlocking) {
-      ctx.fillStyle = skin;
-      ctx.beginPath();
-      ctx.roundRect(6, -28, 10, 22, 5);
-      ctx.fill(); ol(2.2);
-      ctx.fillStyle = "#2ef29f";
-      ctx.fillRect(16, -38, 5, 42);
-      ol(2);
-    } else {
-      ctx.fillStyle = skin;
-      ctx.beginPath();
-      ctx.roundRect(4, -24, 14, 9, 4);
-      ctx.fill(); ol(2.2);
-      ctx.fillStyle = gloveCol;
-      ctx.beginPath();
-      ctx.arc(19, -20, 7, 0, Math.PI * 2);
-      ctx.fill(); ol(2);
-    }
-
-    ctx.restore(); // выход из rotate(lean)
-    if (isStunned) {
-      for (let i = 0; i < 3; i++) {
-        const ang = t * 8 + i * 2.1;
-        ctx.fillStyle = "#ffe033";
-        ctx.beginPath();
-        ctx.arc(Math.cos(ang) * 16, -68 + Math.sin(ang) * 4, 3.5, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
+    ctx.fillStyle = auraCol;
+    ctx.beginPath(); ctx.arc(atkPose ? 44 : 19, atkPose ? -17 : -20, atkPose ? 10 : 7, 0, Math.PI * 2); ctx.fill(); ol(2);
+    ctx.restore();
     ctx.restore();
   }
 
-  // Детализированный враг/босс (спрайт из 1000128485.jpg или процедурный fallback; дубль удалён!)
+  // Отрисовка врага/босса из 1000128487.jpg (4 строки: мобы, пасхалки, боссы T1-2, боссы T3-4)
   function drawBotEnemy(cx, cy, enemy, isStunned, flash, t, dashAmt = 0, animState = "idle") {
-    if (enemy.isMimic) {
-      drawPlayer(cx, cy, enemy.look, enemy.level, -1, false, isStunned, flash, t, dashAmt, state.gender, animState, "#ff2a4b");
-      return;
-    }
-    const look = enemy.look || {};
-    const type = enemy.botType || "golem";
-    const variant = enemy.botVariant || 0;
-    const breathe = Math.sin(t * 4.5 + variant) * 2.4;
+    const breathe = Math.sin(t * 4.5 + (enemy.botVariant || 0)) * 2.4;
     const atkPose = dashAmt > 0.15 || animState === "jab";
     const windup = enemyWarning && !isStunned && !atkPose;
     const recoilX = animState === "hurt" ? -12 : (windup ? -8 : 0);
 
-    // Попытка отрисовать врага/босса из 1000128485.jpg
-    if (spriteReady("fighters")) {
-      const im = SPRITES.fighters;
-      // Строки: 4=ANTIMOG BEAST, 5=DEMON BOSS, 6=GOLDEN MOG/MIMIC
-      let row = 4;
-      if (enemy.isGolden || enemy.isMimic) row = 6;
-      else if (enemy.isBoss || type === "demon") row = 5;
-      else if (type === "golem" && !enemy.isBoss) row = 4;
+    if (spriteReady("enemies")) {
+      const im = SPRITES.enemies;
+      let row = 0, col = 0;
+      if (enemy.isGolden) { row = 1; col = 0; }
+      else if (enemy.isMimic) { row = 1; col = 1; }
+      else if (enemy.isDummy) { row = 1; col = 2; }
+      else if (enemy.isShadowRaw) { row = 1; col = 3; }
+      else if (enemy.isBoss) {
+        row = Number.isInteger(enemy.sheetRow) ? enemy.sheetRow : 2;
+        col = Number.isInteger(enemy.sheetCol) ? enemy.sheetCol : 0;
+      } else {
+        row = 0;
+        col = (enemy.botVariant || 0) % 7;
+      }
+      if (atkPose) col = Math.min(6, col);
 
-      const col = getFighterCol(animState, false, isStunned, bossPhase2 && windup);
-      const cellW = im.naturalWidth / 6;
-      const cellH = im.naturalHeight / 7;
-      const scaleY = 1 + Math.sin(t * 5.2 + variant) * 0.03 + (windup ? -0.05 : 0);
+      const cols = 7, rows = 4;
+      const cellW = im.naturalWidth / cols;
+      const cellH = im.naturalHeight / rows;
       const dw = enemy.isBoss ? 128 : 114;
-      const dh = Math.round(dw * scaleY);
-      const yBase = cy + 44 + breathe;
+      const dh = dw;
 
       ctx.fillStyle = "rgba(0,0,0,0.62)";
-      ctx.beginPath();
-      ctx.ellipse(cx + recoilX * -1, cy + 41, 36, 8, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      if (windup || bossPhase2 || enemy.isBoss || enemy.isGolden) {
-        const eGrad = ctx.createRadialGradient(cx + recoilX * -1, cy - 8, 8, cx + recoilX * -1, cy - 8, 60);
-        eGrad.addColorStop(0, windup ? "rgba(255,110,20,0.42)" : (enemy.isGolden ? "rgba(255,224,51,0.35)" : "rgba(255,45,85,0.28)"));
-        eGrad.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = eGrad;
-        ctx.beginPath(); ctx.arc(cx + recoilX * -1, cy - 8, 60, 0, Math.PI * 2); ctx.fill();
-      }
+      ctx.beginPath(); ctx.ellipse(cx - recoilX, cy + 41, 36, 8, 0, 0, Math.PI * 2); ctx.fill();
 
       drawSpriteFrame(
-        "fighters",
-        col * cellW + cellW * 0.06,
-        row * cellH + cellH * 0.08,
-        cellW * 0.88,
-        cellH * 0.78,
-        cx + recoilX * -1,
-        yBase,
+        "enemies",
+        col * cellW + cellW * 0.05,
+        row * cellH + cellH * 0.18,
+        cellW * 0.90,
+        cellH * 0.72,
+        cx - recoilX,
+        cy + 40 + breathe,
         dw,
         dh,
         -1,
@@ -2371,110 +1949,15 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       return;
     }
 
-    const body = flash > 0 ? "#ffffff" : (enemy.isGolden ? "#d4a017" : (look.outfit || "#9c6244"));
-    const bodyDark = flash > 0 ? "#ffffff" : "rgba(0,0,0,0.28)";
-    const acc = flash > 0 ? "#ffffff" : (enemy.isGolden ? "#ffe033" : (bossPhase2 ? "#ff477e" : (look.aura || "#ff6b35")));
-    const eye = (bossPhase2 || windup) ? "#ffe033" : (look.eye || "#ff477e");
-
+    const body = flash > 0 ? "#ffffff" : (enemy.isGolden ? "#d4a017" : (enemy.look?.outfit || "#9c6244"));
+    const acc = flash > 0 ? "#ffffff" : (enemy.isGolden ? "#ffe033" : (bossPhase2 ? "#ff477e" : (enemy.look?.aura || "#ff6b35")));
     ctx.save();
-    ctx.translate(Math.round(cx + recoilX * -1), Math.round(cy + breathe));
+    ctx.translate(Math.round(cx - recoilX), Math.round(cy + breathe));
     ctx.scale(-1, 1);
-
-    // Огненное/энергетическое свечение при замахе или у босса
-    if (windup || bossPhase2 || enemy.isBoss || enemy.isGolden) {
-      const eGrad = ctx.createRadialGradient(0, -18, 8, 0, -18, 62);
-      eGrad.addColorStop(0, windup ? "rgba(255, 110, 20, 0.44)" : (enemy.isGolden ? "rgba(255, 224, 51, 0.35)" : "rgba(255, 45, 85, 0.28)"));
-      eGrad.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = eGrad;
-      ctx.beginPath(); ctx.arc(0, -18, 62, 0, Math.PI * 2); ctx.fill();
-    }
-
-    // Тень
-    ctx.fillStyle = "rgba(0,0,0,0.65)";
-    ctx.beginPath(); ctx.ellipse(0, 40, 38, 8, 0, 0, Math.PI * 2); ctx.fill();
-
-    ctx.lineJoin = "round";
-    ctx.lineCap = "round";
-    const ol = (lw = 2.8) => { ctx.strokeStyle = "#12080a"; ctx.lineWidth = lw; ctx.stroke(); };
-
-    // Ноги в шортах/броне
-    ctx.fillStyle = "#26212c";
-    ctx.beginPath();
-    ctx.moveTo(-18, 2); ctx.lineTo(-28, 22); ctx.lineTo(-22, 38); ctx.lineTo(-10, 38); ctx.lineTo(-12, 22); ctx.lineTo(-2, 8);
-    ctx.closePath(); ctx.fill(); ol(2.6);
-    ctx.beginPath();
-    ctx.moveTo(4, 2); ctx.lineTo(18, 20); ctx.lineTo(22, 38); ctx.lineTo(9, 38); ctx.lineTo(6, 22); ctx.lineTo(-4, 8);
-    ctx.closePath(); ctx.fill(); ol(2.6);
-
-    // Массивный торс
     ctx.fillStyle = body;
-    ctx.beginPath();
-    ctx.moveTo(-26, -34);
-    ctx.lineTo(26, -34);
-    ctx.lineTo(16, 6);
-    ctx.lineTo(-16, 6);
-    ctx.closePath();
-    ctx.fill(); ol(3);
-
-    // Бронепластина / мышцы груди
-    ctx.fillStyle = (type === "mech" || type === "cyber") ? acc : bodyDark;
-    ctx.beginPath(); ctx.roundRect(-20, -29, 18, 13, 4); ctx.fill();
-    ctx.beginPath(); ctx.roundRect(2, -29, 18, 13, 4); ctx.fill();
-    // Пояс
+    ctx.beginPath(); ctx.roundRect(-24, -46, 48, 72, 10); ctx.fill();
     ctx.fillStyle = acc;
-    ctx.fillRect(-16, -2, 32, 6); ol(2);
-
-    // Голова (пропорциональная, со шлемом/рогами/оскалом)
-    ctx.fillStyle = (type === "mech" || type === "cyber") ? "#222436" : body;
-    ctx.beginPath();
-    ctx.roundRect(-14, -56, 28, 24, 6);
-    ctx.fill(); ol(2.6);
-
-    if (type === "demon") {
-      ctx.fillStyle = acc;
-      ctx.beginPath(); ctx.moveTo(-12, -52); ctx.lineTo(-22, -70); ctx.lineTo(-4, -56); ctx.closePath(); ctx.fill(); ol(2);
-      ctx.beginPath(); ctx.moveTo(12, -52); ctx.lineTo(22, -70); ctx.lineTo(4, -56); ctx.closePath(); ctx.fill(); ol(2);
-    }
-
-    // Светящийся визор / глаза
-    ctx.fillStyle = "#09060d";
-    ctx.fillRect(-4, -48, 15, 6);
-    ctx.fillStyle = eye;
-    ctx.fillRect(-2, -47, 12, 4);
-
-    // Задняя огромная рука
-    ctx.fillStyle = body;
-    ctx.beginPath(); ctx.arc(-26, -24, 10, 0, Math.PI * 2); ctx.fill(); ol(2.6);
-    ctx.beginPath(); ctx.roundRect(-34, -22, 14, 24, 6); ctx.fill(); ol(2.6);
-
-    // Передняя ударная рука
-    if (atkPose) {
-      ctx.fillStyle = body;
-      ctx.beginPath(); ctx.roundRect(14, -28, 42, 14, 6); ctx.fill(); ol(2.8);
-      ctx.fillStyle = "#ff8822";
-      ctx.beginPath(); ctx.arc(58, -21, 13, 0, Math.PI * 2); ctx.fill(); ol(2.6);
-      ctx.fillStyle = "#ffe066";
-      ctx.beginPath(); ctx.arc(62, -23, 5, 0, Math.PI * 2); ctx.fill();
-    } else if (windup) {
-      ctx.fillStyle = body;
-      ctx.beginPath(); ctx.roundRect(-6, -42, 16, 26, 7); ctx.fill(); ol(2.6);
-      ctx.fillStyle = "#ff5500";
-      ctx.beginPath(); ctx.arc(10, -40, 12, 0, Math.PI * 2); ctx.fill(); ol(2.4);
-    } else {
-      ctx.fillStyle = body;
-      ctx.beginPath(); ctx.arc(24, -22, 10, 0, Math.PI * 2); ctx.fill(); ol(2.6);
-      ctx.beginPath(); ctx.roundRect(18, -20, 14, 24, 6); ctx.fill(); ol(2.6);
-      ctx.fillStyle = acc;
-      ctx.beginPath(); ctx.arc(26, 4, 9, 0, Math.PI * 2); ctx.fill(); ol(2.4);
-    }
-
-    if (isStunned) {
-      for (let i = 0; i < 3; i++) {
-        const ang = t * 8 + i * 2.1;
-        ctx.fillStyle = "#ffe033";
-        ctx.beginPath(); ctx.arc(Math.cos(ang) * 18, -68 + Math.sin(ang) * 4, 4, 0, Math.PI * 2); ctx.fill();
-      }
-    }
+    ctx.fillRect(-16, -2, 32, 6);
     ctx.restore();
   }
 
@@ -2482,34 +1965,27 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     const pRatio = Math.max(0, Math.min(1, playerHp / Math.max(1, playerMaxHp)));
     const eRatio = currentEnemy.isDummy ? 1 : Math.max(0, Math.min(1, enemyHp / Math.max(1, enemyMaxHp)));
 
-    // Левая полоска HP игрока
     pRect(12, 10, 152, 14, "#070312");
     pRect(14, 12, Math.round(148 * pRatio), 10, pRatio > 0.35 ? "#2ef29f" : "#ff477e");
-    pRect(14, 12, Math.round(148 * pRatio), 3, "rgba(255,255,255,0.35)");
     pRect(12, 26, 104, 6, "#070312");
     pRect(13, 27, Math.round(102 * (charge / 100)), 4, charge >= 100 ? "#ffe033" : "#7b61ff");
 
-    // Правая полоска HP врага
     pRect(PIX_W - 164, 10, 152, 14, "#070312");
     const eFill = Math.round(148 * eRatio);
     pRect(PIX_W - 162 + (148 - eFill), 12, eFill, 10, currentEnemy.isBoss ? "#ff477e" : "#ffe033");
-    pRect(PIX_W - 162 + (148 - eFill), 12, eFill, 3, "rgba(255,255,255,0.35)");
 
-    // Надпись о замахе врага (как на скриншоте)
     if (enemyWarning && enemyStunTimer <= 0 && battleActive) {
       ctx.font = "bold 11px monospace"; ctx.textAlign = "right";
       ctx.fillStyle = "#000"; ctx.fillText("[!] ЗАМАХ!", PIX_W - 14, 42);
       ctx.fillStyle = "#ff8844"; ctx.fillText("[!] ЗАМАХ!", PIX_W - 15, 41);
     }
 
-    // COMBO справа внизу (как на скриншоте)
     if (combo > 0) {
       ctx.font = "bold 18px monospace"; ctx.textAlign = "right";
       ctx.fillStyle = "#000"; ctx.fillText(`COMBO x${combo}`, PIX_W - 13, PIX_H - 13);
       ctx.fillStyle = "#ffe033"; ctx.fillText(`COMBO x${combo}`, PIX_W - 15, PIX_H - 15);
     }
 
-    // Всплывающий текст (PARRY! / CRIT! / PERFECT!)
     if (pixelCallout) {
       ctx.font = "bold 16px monospace"; ctx.textAlign = "center";
       ctx.fillStyle = "#000"; ctx.fillText(pixelCallout.text, PIX_W / 2 + 2, 68);
@@ -2524,7 +2000,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     else if (currentArenaBg === 2) drawArenaDojo(t, floorY);
     else drawArenaStreet(t, floorY);
 
-    // Периодическая грозовая молния на фоне
     if (currentWeather.id === "storm" || currentWeather.id === "rain") {
       ambientBoltTimer -= dt;
       if (ambientBoltTimer <= 0) {
@@ -2537,7 +2012,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     const eX = Math.round(342 - enemyDash * 112);
     const fY = floorY - 34;
 
-    // Яркая вспышка столкновения между бойцами
     if (clashFlash > 0) {
       clashFlash = Math.max(0, clashFlash - dt * 4);
       const midX = (pX + eX) / 2;
@@ -2545,8 +2019,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       g.addColorStop(0, `rgba(255, 255, 220, ${clashFlash})`);
       g.addColorStop(0.5, `rgba(255, 190, 50, ${clashFlash * 0.7})`);
       g.addColorStop(1, "rgba(0, 200, 255, 0)");
-      ctx.fillStyle = g;
-      ctx.fillRect(midX - 60, fY - 72, 120, 120);
+      ctx.fillStyle = g; ctx.fillRect(midX - 60, fY - 72, 120, 120);
     }
 
     const effectiveAura = (state.nick || "").trim().toUpperCase() === "RAW" ? "#ffe033" : (state.look.aura || "#00f5ff");
@@ -2559,7 +2032,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
     if (currentWeather.id === "fog") { ctx.fillStyle = "rgba(210, 220, 240, 0.16)"; ctx.fillRect(0, 0, PIX_W, PIX_H); }
 
-    // Ветвящиеся молнии
     for (let i = lightningBolts.length - 1; i >= 0; i--) {
       const lb = lightningBolts[i]; lb.life -= dt;
       if (lb.life <= 0) { lightningBolts.splice(i, 1); continue; }
@@ -2641,7 +2113,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
     if (gameMode === "bossrush") {
       const tpl = bossRushQueue[bossRushIndex % bossRushQueue.length] || BOSS_TEMPLATES[0];
-      return { isRealPlayer: false, isBoss: true, botVariant: 40 + bossRushIndex, botType: tpl.type, id: "rush_" + bossRushIndex, nick: tpl.name, rank: "БОСС-РАШ", level: r.level + 1, hp: Math.round(r.hp * 1.5 * waveMult), atk: Math.round(r.atk * 1.2), intentSpeed: Math.min(0.85, r.intentSpeed * 1.08), look: { skin: tpl.body, hair: tpl.acc, outfit: tpl.body, aura: tpl.acc, eye: tpl.eye } };
+      return { isRealPlayer: false, isBoss: true, sheetRow: tpl.sheetRow, sheetCol: tpl.sheetCol, botVariant: 40 + bossRushIndex, botType: tpl.type, id: "rush_" + bossRushIndex, nick: tpl.name, rank: "БОСС-РАШ", level: r.level + 1, hp: Math.round(r.hp * 1.5 * waveMult), atk: Math.round(r.atk * 1.2), intentSpeed: Math.min(0.85, r.intentSpeed * 1.08), look: { skin: tpl.body, hair: tpl.acc, outfit: tpl.body, aura: tpl.acc, eye: tpl.eye } };
     }
     if (shadowRawSpawned) {
       shadowRawSpawned = false;
@@ -2651,7 +2123,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     if (isBoss) {
       const bIdx = Math.floor(Math.random() * BOSS_TEMPLATES.length);
       const b = BOSS_TEMPLATES[bIdx];
-      return { isRealPlayer: false, isBoss: true, botVariant: 40 + bIdx, botType: b.type, id: "boss_" + bIdx, nick: b.name, rank: "БОСС", level: r.level + 1 + Math.floor(wave / 10), hp: Math.round(r.hp * 1.65 * waveMult), atk: Math.round(r.atk * 1.25 * (1 + wave * 0.04)), intentSpeed: Math.min(0.85, r.intentSpeed * 1.08), look: { skin: b.body, hair: b.acc, outfit: b.body, aura: b.acc, eye: b.eye } };
+      return { isRealPlayer: false, isBoss: true, sheetRow: b.sheetRow, sheetCol: b.sheetCol, botVariant: 40 + bIdx, botType: b.type, id: "boss_" + bIdx, nick: b.name, rank: "БОСС", level: r.level + 1 + Math.floor(wave / 10), hp: Math.round(r.hp * 1.65 * waveMult), atk: Math.round(r.atk * 1.25 * (1 + wave * 0.04)), intentSpeed: Math.min(0.85, r.intentSpeed * 1.08), look: { skin: b.body, hair: b.acc, outfit: b.body, aura: b.acc, eye: b.eye } };
     }
     const roll = Math.random();
     if (roll < 0.08) {
