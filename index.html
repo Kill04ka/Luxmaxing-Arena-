@@ -610,6 +610,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     pointer-events: none;
     z-index: 1;
     opacity: 0.72;
+    image-rendering: pixelated;
   }
 
   .topbar {
@@ -648,12 +649,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     user-select: none;
   }
 
-  .top-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
+  .top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
   button, .btn, select {
     background: linear-gradient(180deg, #2a205c 0%, #19123b 100%);
@@ -661,7 +657,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     border: 1px solid rgba(123, 97, 255, 0.5);
     border-bottom: 3px solid #0b071f;
     border-radius: 11px;
-    padding: 8px 12px;
+    padding: 7px 11px;
     font-size: 12px;
     font-weight: 800;
     cursor: pointer;
@@ -669,42 +665,31 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.15s ease;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
   }
   button:hover { border-color: var(--accent); filter: brightness(1.1); }
-  button:active {
-    transform: translateY(2px);
-    border-bottom-width: 1px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.55);
-  }
+  button:active { transform: translateY(2px); border-bottom-width: 1px; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
   button.primary {
     background: linear-gradient(180deg, #ffe859 0%, #d4a800 100%);
     border: 1px solid #fff3a1;
     border-bottom: 3px solid #755b00;
     color: #120b24;
-    box-shadow: 0 6px 18px rgba(255, 224, 51, 0.35), inset 0 1px 0 rgba(255,255,255,0.6);
   }
-  button.active-audio {
-    border-color: var(--ok);
-    color: var(--ok);
-    box-shadow: 0 0 14px rgba(46, 242, 159, 0.25);
-  }
+  button.active-audio { border-color: var(--ok); color: var(--ok); box-shadow: 0 0 14px rgba(46, 242, 159, 0.25); }
 
   .shell {
     position: relative;
     z-index: 2;
-    max-width: 1400px;
+    max-width: 1420px;
     margin: 14px auto 12px;
     padding: 0 12px;
     display: grid;
-    grid-template-columns: 290px minmax(480px, 1fr) 320px;
+    grid-template-columns: 305px minmax(480px, 1fr) 335px;
     gap: 14px;
     align-items: start;
   }
-
-  @media (max-width: 1120px) {
-    .shell { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 1120px) { .shell { grid-template-columns: 1fr; } }
 
   .card {
     background: linear-gradient(180deg, #1b143b 0%, #0f0a24 100%);
@@ -714,459 +699,246 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     padding: 14px;
     box-shadow: 0 18px 38px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.12);
   }
-
   .card-title {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--accent);
-    font-weight: 800;
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--accent); font-weight: 800; margin-bottom: 8px;
+    display: flex; align-items: center; justify-content: space-between;
   }
 
-  .tabs-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-    margin-bottom: 12px;
-  }
-  .tab-btn {
-    justify-content: center;
-    padding: 8px;
-    border-radius: 10px;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-  }
-  .tab-btn.active {
-    background: linear-gradient(180deg, #7b61ff 0%, #4c35bd 100%);
-    border-color: var(--accent);
-    color: #fff;
-    box-shadow: 0 0 14px rgba(123, 97, 255, 0.45);
-  }
+  .tabs-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; margin-bottom: 12px; }
+  .tab-btn { justify-content: center; padding: 7px 4px; border-radius: 9px; font-size: 10px; text-transform: uppercase; }
+  .tab-btn.active { background: linear-gradient(180deg, #7b61ff 0%, #4c35bd 100%); border-color: var(--accent); color: #fff; }
   .tab-pane { display: none; }
   .tab-pane.active { display: block; }
 
-  .nick-row {
-    display: flex;
-    gap: 6px;
-    margin-bottom: 8px;
-  }
+  .nick-row { display: flex; gap: 6px; margin-bottom: 8px; }
   .nick-row input {
-    flex: 1;
-    min-width: 0;
-    background: #080514;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    color: var(--text);
-    padding: 8px 10px;
-    font-size: 13px;
-    font-weight: 700;
+    flex: 1; min-width: 0; background: #080514; border: 1px solid var(--line);
+    border-radius: 10px; color: var(--text); padding: 7px 10px; font-size: 13px; font-weight: 700;
   }
   .nick-row input:focus { outline: none; border-color: var(--accent); }
 
-  .stat-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 7px;
-    margin-top: 8px;
-  }
-  .stat-box {
-    background: rgba(123, 97, 255, 0.1);
-    border: 1px solid var(--line);
-    border-bottom: 2px solid #070414;
-    border-radius: 10px;
-    padding: 7px 9px;
-  }
-  .stat-label { font-size: 10px; color: var(--muted); text-transform: uppercase; }
-  .stat-val { font-size: 14px; font-weight: 900; margin-top: 2px; color: var(--text); }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+  .stat-box { background: rgba(123, 97, 255, 0.1); border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; }
+  .stat-label { font-size: 9px; color: var(--muted); text-transform: uppercase; }
+  .stat-val { font-size: 14px; font-weight: 900; margin-top: 2px; }
 
-  .upg-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
-  .upg-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 6px 8px;
-  }
+  .upg-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .upg-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; }
   .upg-info { font-size: 11px; line-height: 1.25; }
   .upg-info strong { color: var(--accent); }
-  .upg-btn { padding: 5px 10px; font-size: 11px; border-radius: 8px; min-width: 58px; justify-content: center; }
+  .upg-sub { font-size: 10px; color: var(--muted); display: block; }
+  .upg-btn { padding: 5px 9px; font-size: 11px; border-radius: 8px; min-width: 64px; justify-content: center; }
 
-  .custom-group { margin-bottom: 10px; }
-  .custom-label {
-    font-size: 10px;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 5px;
-    display: block;
-  }
+  .quest-item { background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 10px; padding: 7px 9px; margin-bottom: 6px; font-size: 11px; }
+  .quest-item.done { border-color: var(--ok); background: rgba(46, 242, 159, 0.08); }
+  .quest-bar { height: 6px; background: #070414; border-radius: 99px; overflow: hidden; margin-top: 5px; }
+  .quest-fill { height: 100%; background: linear-gradient(90deg, var(--accent-2), var(--ok)); }
+
+  .custom-group { margin-bottom: 9px; }
+  .custom-label { font-size: 10px; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; display: block; }
   .swatch-row { display: flex; gap: 6px; flex-wrap: wrap; }
-  .swatch {
-    width: 28px;
-    height: 28px;
-    padding: 0;
-    border-radius: 8px;
-    border: 2px solid rgba(255,255,255,0.25);
-    cursor: pointer;
-  }
-  .swatch.active {
-    border-color: var(--accent);
-    box-shadow: 0 0 10px rgba(255,224,51,0.7);
-    transform: scale(1.08);
-  }
+  .swatch { width: 26px; height: 26px; padding: 0; border-radius: 7px; border: 2px solid rgba(255,255,255,0.25); }
+  .swatch.active { border-color: var(--accent); transform: scale(1.08); box-shadow: 0 0 10px rgba(255,224,51,0.7); }
 
-  .rank-progress-wrap {
-    margin-top: 10px;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 8px 10px;
-  }
-  .rank-progress-bar {
-    height: 9px;
-    border-radius: 999px;
-    background: #070414;
-    overflow: hidden;
-    margin-top: 6px;
-    border: 1px solid rgba(123, 97, 255, 0.35);
-  }
-  .rank-progress-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, var(--accent-2), var(--accent));
-    transition: width 0.25s ease;
+  .rank-progress-wrap { margin-top: 8px; background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 10px; padding: 7px 9px; }
+  .rank-progress-bar { height: 8px; border-radius: 999px; background: #070414; overflow: hidden; margin-top: 5px; border: 1px solid rgba(123, 97, 255, 0.35); }
+  .rank-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-2), var(--accent)); transition: width 0.25s ease; }
+
+  .mode-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
+  @media (max-width: 680px) { .mode-row { grid-template-columns: 1fr 1fr; } }
+  .mode-btn { justify-content: center; font-size: 11px; padding: 6px; border-radius: 9px; }
+  .mode-btn.active { background: linear-gradient(180deg, #ffe033 0%, #c99700 100%); color: #120b24; border-color: #fff3a1; }
+
+  .arena-mod-bar {
+    font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 5px 10px; border-radius: 6px; background: #0b071e; border: 2px solid var(--accent-2);
+    color: var(--cyan); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    box-shadow: 0 3px 0 #05030d;
   }
 
   .arena {
-    padding: 14px;
-    position: relative;
-    overflow: hidden;
-    background:
-      radial-gradient(ellipse at 50% 0%, rgba(123, 97, 255, 0.28), transparent 55%),
+    padding: 14px; position: relative; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 0%, rgba(123, 97, 255, 0.28), transparent 55%),
       linear-gradient(180deg, #1b1340 0%, #0d0822 70%, #1a0f3b 100%);
+    transition: filter 0.12s ease;
   }
+  .arena.easter-invert { filter: invert(1) hue-rotate(180deg); }
   .arena > * { position: relative; z-index: 2; }
-  .arena.shake { animation: shake 0.26s ease-out; }
+  .arena.shake { animation: shake 0.24s ease-out; }
   .arena.heavy-shake { animation: heavyShake 0.34s ease-out; }
-
-  @keyframes shake {
-    0%, 100% { transform: translate(0,0); }
-    25% { transform: translate(-5px, 3px); }
-    55% { transform: translate(5px, -3px); }
-  }
-  @keyframes heavyShake {
-    0%, 100% { transform: translate(0,0); }
-    20% { transform: translate(-9px, 5px); }
-    45% { transform: translate(8px, -5px); }
-    75% { transform: translate(-6px, -3px); }
-  }
+  @keyframes shake { 0%,100%{transform:translate(0,0)} 25%{transform:translate(-5px,3px)} 55%{transform:translate(5px,-3px)} }
+  @keyframes heavyShake { 0%,100%{transform:translate(0,0)} 20%{transform:translate(-9px,5px)} 45%{transform:translate(8px,-5px)} 75%{transform:translate(-6px,-3px)} }
 
   .pixel-stage-wrap {
-    position: relative;
-    width: 100%;
-    height: 170px;
-    border-radius: 14px;
-    border: 2px solid var(--accent-2);
-    border-bottom: 4px solid #060312;
-    overflow: hidden;
-    background: #09051a;
-    margin-bottom: 12px;
-    box-shadow: inset 0 0 24px rgba(123, 97, 255, 0.35), 0 8px 20px rgba(0,0,0,0.5);
+    position: relative; width: 100%; height: 192px; border-radius: 4px;
+    border: 3px solid var(--accent-2); border-bottom: 5px solid #060312;
+    overflow: hidden; background: #09051a; margin-bottom: 10px;
+    box-shadow: 0 0 0 2px #09051a, 0 6px 0 rgba(0,0,0,0.55);
   }
-  #pixelCanvas {
-    width: 100%;
-    height: 100%;
-    display: block;
-    image-rendering: pixelated;
-    image-rendering: crisp-edges;
-  }
+  #pixelCanvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
   .stage-hud-tag {
-    position: absolute;
-    top: 8px;
-    left: 10px;
-    font-size: 10px;
-    font-weight: 900;
-    letter-spacing: 0.1em;
-    color: var(--accent);
-    background: rgba(8, 5, 20, 0.78);
-    border: 1px solid rgba(255, 224, 51, 0.45);
-    padding: 2px 7px;
-    border-radius: 6px;
-    pointer-events: none;
-    z-index: 4;
+    position: absolute; bottom: 6px; left: 8px; font-size: 9px; font-weight: 900;
+    color: var(--accent); background: #09051a; border: 2px solid var(--accent); padding: 1px 6px; z-index: 4;
+    box-shadow: 2px 2px 0 #000;
   }
   .stage-pause-btn {
-    position: absolute;
-    top: 7px;
-    right: 8px;
-    padding: 4px 9px;
-    font-size: 11px;
-    border-radius: 7px;
-    z-index: 6;
-    background: rgba(13, 9, 30, 0.88);
-    border: 1px solid rgba(255, 224, 51, 0.55);
+    position: absolute; top: 6px; right: 6px; padding: 3px 8px; font-size: 11px;
+    border-radius: 2px; z-index: 6; background: #130e2b; border: 2px solid var(--accent);
+    box-shadow: 2px 2px 0 #000;
   }
+
+  .tutorial-banner {
+    position: absolute; top: 6px; left: 6px; max-width: calc(100% - 54px);
+    background: rgba(11, 7, 30, 0.94); border: 2px solid var(--cyan); border-radius: 4px;
+    padding: 4px 8px; z-index: 7; display: none; align-items: center; gap: 8px; font-size: 10px; font-weight: 800;
+  }
+  .tutorial-banner.show { display: flex; }
+  .tutorial-skip-btn { padding: 2px 7px; font-size: 9px; border-radius: 3px; background: var(--accent); color: #120b24; border: none; }
+
   .stage-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(7, 4, 20, 0.84);
-    backdrop-filter: blur(2px);
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 12px;
-    z-index: 10;
+    position: absolute; inset: 0; background: rgba(7, 4, 20, 0.88);
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 12px; z-index: 10;
   }
   .stage-overlay.open { display: flex; }
-  .stage-overlay-stats {
-    display: none;
-    gap: 10px;
-    margin: 8px 0;
-  }
+  .stage-overlay-stats { display: none; gap: 8px; margin: 7px 0; flex-wrap: wrap; justify-content: center; }
   .stage-overlay-stats.show { display: flex; }
-  .stage-stat-pill {
-    background: rgba(123, 97, 255, 0.18);
-    border: 1px solid var(--line-strong);
-    border-radius: 9px;
-    padding: 4px 10px;
-    font-size: 11px;
-  }
+  .stage-stat-pill { background: #1c1540; border: 2px solid var(--accent-2); padding: 4px 9px; font-size: 11px; box-shadow: 2px 2px 0 #000; }
   .stage-stat-pill strong { color: var(--accent); margin-left: 4px; }
 
-  .fighters {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    gap: 10px;
-    align-items: center;
-    margin-bottom: 10px;
-    position: relative;
-  }
+  .fighters { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin-bottom: 8px; position: relative; }
   .fighter {
     background: linear-gradient(180deg, #271d54 0%, #140e30 100%);
-    border: 1px solid rgba(123, 97, 255, 0.4);
-    border-bottom: 3px solid #070414;
-    border-radius: 14px;
-    padding: 9px 10px;
-    position: relative;
-    transition: border-color 0.16s ease, box-shadow 0.16s ease;
-    min-width: 0;
+    border: 2px solid rgba(123, 97, 255, 0.45); border-bottom: 4px solid #070414;
+    border-radius: 6px; padding: 8px 10px; position: relative; min-width: 0;
   }
-  .fighter.stunned { border-color: var(--accent) !important; box-shadow: 0 0 20px rgba(255, 224, 51, 0.5); }
-  .fighter.blocking { border-color: var(--ok) !important; box-shadow: 0 0 20px rgba(46, 242, 159, 0.5); }
-  .fighter.hit-flash { border-color: var(--danger); box-shadow: 0 0 22px rgba(255, 71, 126, 0.6); }
-  .fighter.crit-flash { border-color: var(--cyan); box-shadow: 0 0 24px rgba(0, 245, 255, 0.6); }
+  .fighter.stunned { border-color: var(--accent) !important; box-shadow: 0 0 18px rgba(255, 224, 51, 0.5); }
+  .fighter.blocking { border-color: var(--ok) !important; box-shadow: 0 0 18px rgba(46, 242, 159, 0.5); }
+  .fighter.hit-flash { border-color: var(--danger); }
+  .fighter.crit-flash { border-color: var(--cyan); }
+
+  .crown-trigger { cursor: pointer; user-select: none; padding: 0 3px; border-radius: 4px; }
+  .crown-trigger.active-crown { color: var(--accent); text-shadow: 0 0 8px rgba(255,224,51,0.8); }
+
+  .status-pills { display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap; min-height: 16px; }
+  .s-pill { font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 2px; background: rgba(255, 71, 126, 0.25); border: 1px solid var(--danger); }
+  .s-pill.bloat { background: rgba(177, 151, 252, 0.25); border-color: #b197fc; }
+  .s-pill.phase { background: rgba(255, 224, 51, 0.25); border-color: var(--accent); color: var(--accent); }
+  .s-pill.golden { background: rgba(255, 224, 51, 0.28); border-color: #ffe033; color: #ffe033; }
+  .s-pill.mimic { background: rgba(255, 0, 64, 0.35); border-color: #ff477e; color: #fff; }
 
   .weakspot-btn {
-    position: absolute;
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    border: 2px solid #fff;
-    background: radial-gradient(circle, var(--accent) 0%, var(--accent-2) 75%);
-    color: #09051a;
-    font-weight: 900;
-    font-size: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    z-index: 35;
-    box-shadow: 0 0 18px rgba(255, 224, 51, 0.85);
-    animation: weakPulse 0.42s ease-in-out infinite alternate;
+    position: absolute; width: 44px; height: 44px; border-radius: 4px; border: 2px solid #fff;
+    background: #ffe033; color: #09051a; font-weight: 900; font-size: 10px; z-index: 35;
+    box-shadow: 3px 3px 0 #000;
   }
-  @keyframes weakPulse { from { transform: scale(0.9); } to { transform: scale(1.12); } }
-
   .dmg-float {
-    position: absolute;
-    top: -10px;
-    right: 10px;
-    font-weight: 900;
-    font-size: 17px;
-    pointer-events: none;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.95);
-    animation: floatDmg 0.72s ease-out forwards;
-    z-index: 30;
+    position: absolute; top: -10px; right: 10px; font-weight: 900; font-size: 17px;
+    pointer-events: none; text-shadow: 2px 2px 0 #000; animation: floatDmg 0.72s ease-out forwards; z-index: 30;
   }
-  @keyframes floatDmg {
-    0% { opacity: 0; transform: translateY(8px) scale(0.8); }
-    20% { opacity: 1; transform: translateY(-6px) scale(1.15); }
-    100% { opacity: 0; transform: translateY(-34px) scale(0.95); }
-  }
+  @keyframes floatDmg { 0%{opacity:0;transform:translateY(8px) scale(0.8)} 20%{opacity:1;transform:translateY(-6px) scale(1.15)} 100%{opacity:0;transform:translateY(-34px) scale(0.95)} }
 
-  .enemy-badge {
-    display: inline-block;
-    font-size: 9px;
-    font-weight: 900;
-    padding: 2px 5px;
-    border-radius: 4px;
-    margin-left: 4px;
-  }
+  .enemy-badge { display: inline-block; font-size: 9px; font-weight: 900; padding: 2px 5px; border-radius: 2px; margin-left: 4px; }
   .enemy-badge.real { background: rgba(0, 245, 255, 0.2); border: 1px solid var(--cyan); color: var(--cyan); }
   .enemy-badge.mob { background: rgba(255, 224, 51, 0.16); border: 1px solid var(--accent); color: var(--accent); }
-  .enemy-badge.boss { background: rgba(255, 71, 126, 0.25); border: 1px solid var(--danger); color: #fff; box-shadow: 0 0 10px rgba(255, 71, 126, 0.55); }
+  .enemy-badge.boss { background: rgba(255, 71, 126, 0.25); border: 1px solid var(--danger); color: #fff; }
+  .enemy-badge.golden { background: rgba(255, 224, 51, 0.32); border: 1px solid #ffe033; color: #fff; }
+  .enemy-badge.mimic { background: rgba(255, 0, 64, 0.35); border: 1px solid #ff477e; color: #ffe033; }
 
-  .hp-bar {
-    height: 12px;
-    background: #070414;
-    border-radius: 999px;
-    overflow: hidden;
-    border: 1px solid rgba(123, 97, 255, 0.4);
-    margin-top: 6px;
-  }
-  .hp-fill { height: 100%; width: 100%; transition: width 0.22s ease; background: linear-gradient(90deg, #00f5ff, #2ef29f); }
-  .hp-fill.enemy { background: linear-gradient(90deg, #7b61ff, #ffe033); }
-
-  .vs-badge { font-weight: 900; font-size: 16px; letter-spacing: 0.1em; color: var(--accent); text-shadow: 0 0 14px rgba(255, 224, 51, 0.6); }
+  .hp-bar { height: 11px; background: #070414; border-radius: 2px; overflow: hidden; border: 2px solid #000; margin-top: 5px; }
+  .hp-fill { height: 100%; width: 100%; transition: width 0.2s ease; background: #2ef29f; }
+  .hp-fill.enemy { background: #ffe033; }
+  .vs-badge { font-weight: 900; font-size: 16px; color: var(--accent); text-shadow: 2px 2px 0 #000; }
 
   .proc-banner {
-    min-height: 54px;
-    border-radius: 12px;
-    border: 1px solid var(--line-strong);
-    border-bottom: 3px solid #060412;
-    background: linear-gradient(90deg, rgba(123, 97, 255, 0.24), rgba(255, 224, 51, 0.14));
-    padding: 9px 13px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 10px;
+    min-height: 48px; border-radius: 4px; border: 2px solid var(--line-strong);
+    border-bottom: 4px solid #060412;
+    background: #140d33; padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 9px;
   }
-  .proc-text { font-size: 13px; font-weight: 900; color: var(--text); }
+  .proc-text { font-size: 13px; font-weight: 900; }
   .proc-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-  .combo-pill {
-    padding: 6px 11px;
-    border-radius: 999px;
-    background: rgba(255, 224, 51, 0.18);
-    border: 1px solid var(--accent);
-    color: var(--accent);
-    font-weight: 900;
-    font-size: 12px;
-    white-space: nowrap;
-  }
+  .combo-pill { padding: 5px 10px; border-radius: 3px; background: #2b1d00; border: 2px solid var(--accent); color: var(--accent); font-weight: 900; font-size: 11px; white-space: nowrap; box-shadow: 2px 2px 0 #000; }
 
-  .enemy-intent-box {
-    background: #080514;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 10px 12px;
-    margin-bottom: 10px;
-  }
-  .intent-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 6px; gap: 8px; flex-wrap: wrap; }
-  .intent-bar { height: 11px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
-  .intent-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-2), var(--accent), var(--danger)); transition: width 0.08s linear; }
-  .intent-text { font-size: 12px; font-weight: 700; margin-top: 6px; color: var(--accent); }
+  .enemy-intent-box { background: #080514; border: 2px solid var(--accent-2); border-radius: 4px; padding: 8px 11px; margin-bottom: 9px; }
+  .intent-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 5px; gap: 8px; flex-wrap: wrap; }
+  .intent-bar { height: 11px; border-radius: 2px; background: #1c1540; border: 2px solid #000; overflow: hidden; }
+  .intent-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #7b61ff, #ffe033, #ff477e); transition: width 0.08s linear; }
+  .intent-text { font-size: 12px; font-weight: 800; margin-top: 5px; color: var(--accent); }
 
-  .skills-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 10px; }
   @media (max-width: 560px) { .skills-grid { grid-template-columns: 1fr; } }
   .skill-btn {
-    min-height: 54px;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 2px;
-    padding: 8px;
-    border-radius: 12px;
-    text-align: center;
+    position: relative; min-height: 62px; flex-direction: column; justify-content: center; align-items: center;
+    gap: 3px; padding: 9px 8px; border-radius: 4px; font-family: ui-monospace, monospace; text-transform: uppercase;
+    box-shadow: 0 5px 0 #000, inset 0 2px 0 rgba(255,255,255,0.45);
   }
-  .skill-btn .sk-name { font-size: 13px; font-weight: 900; letter-spacing: 0.04em; }
-  .skill-btn .sk-sub { font-size: 10px; color: rgba(255,255,255,0.82); font-weight: 700; }
-  .skill-btn.jab { background: linear-gradient(180deg, #5d45e6 0%, #312091 100%); border-color: #a191ff; border-bottom: 4px solid #180d54; }
-  .skill-btn.focus { background: linear-gradient(180deg, #ffe033 0%, #c99700 100%); border-color: #fff3a1; border-bottom: 4px solid #6b4e00; color: #120b24; }
-  .skill-btn.focus .sk-sub { color: #2b1d00; }
-  .skill-btn.guard { background: linear-gradient(180deg, #19b885 0%, #0d694b 100%); border-color: #70ffd0; border-bottom: 4px solid #063827; }
-  .skill-btn.guard-active { box-shadow: 0 0 22px rgba(46, 242, 159, 0.75); border-color: #fff; }
-  .skill-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .skill-btn .sk-key { position: absolute; top: 4px; left: 5px; font-size: 9px; padding: 1px 4px; background: #000; color: #fff; border: 1px solid rgba(255,255,255,0.4); }
+  .skill-btn .sk-icon { font-size: 16px; line-height: 1; }
+  .skill-btn .sk-name { font-size: 12px; font-weight: 900; }
+  .skill-btn .sk-sub { font-size: 9px; color: rgba(255,255,255,0.9); font-weight: 700; }
+  .skill-btn.jab { background: #4e36d9; border: 3px solid #b5a8ff; color: #fff; }
+  .skill-btn.focus { background: #e09f00; border: 3px solid #fff3a1; color: #160e00; }
+  .skill-btn.guard { background: #0e9e72; border: 3px solid #8cffdb; color: #fff; }
+  .skill-btn.guard-active { background: #2ef29f; color: #062118; border-color: #fff; }
+
+  .tut-arrow-target { outline: 3px solid var(--accent) !important; box-shadow: 0 0 0 3px #000, 0 0 18px var(--accent) !important; position: relative; }
+  .tut-arrow-target::after {
+    content: "▲"; position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%);
+    color: var(--accent); font-size: 14px; text-shadow: 0 2px 0 #000; pointer-events: none;
+  }
 
   .strike-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
-  @media (max-width: 640px) { .strike-row { grid-template-columns: 1fr; } }
-  .overdrive-btn { height: 46px; font-size: 13px; font-weight: 900; border-radius: 12px; justify-content: center; border-color: var(--accent); color: var(--accent); }
-  .overdrive-btn:not(:disabled) {
-    background: linear-gradient(180deg, #ffe033 0%, #7b61ff 100%);
-    border-bottom: 4px solid #2b1866;
-    color: #0b061a;
-    box-shadow: 0 0 22px rgba(255, 224, 51, 0.55);
-  }
-  .next-enemy-btn { min-height: 46px; padding: 10px 16px; justify-content: center; }
+  .overdrive-btn { height: 46px; font-size: 13px; font-weight: 900; border-radius: 4px; justify-content: center; border: 3px solid var(--accent); color: var(--accent); background: #1a103b; box-shadow: 0 4px 0 #000; }
+  .overdrive-btn:not(:disabled) { background: #ffe033; border-color: #fff; color: #0b061a; box-shadow: 0 4px 0 #000, 0 0 22px rgba(255, 224, 51, 0.7); }
+  .next-enemy-btn { min-height: 46px; padding: 9px 14px; justify-content: center; border-radius: 4px; border: 2px solid var(--accent-2); box-shadow: 0 4px 0 #000; }
 
-  .log-box { margin-top: 10px; max-height: 125px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; padding-right: 4px; }
-  .log-item { font-size: 11px; padding: 6px 9px; border-radius: 8px; background: rgba(255,255,255,0.04); border-left: 3px solid var(--accent-2); }
+  .log-box { margin-top: 9px; max-height: 115px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+  .log-item { font-size: 11px; padding: 5px 8px; border-radius: 3px; background: rgba(255,255,255,0.04); border-left: 3px solid var(--accent-2); }
   .log-item.good { border-left-color: var(--ok); }
   .log-item.crit { border-left-color: var(--accent); }
   .log-item.bad { border-left-color: var(--danger); }
 
+  .lb-filter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 8px; }
+  .lb-filter-btn { justify-content: center; font-size: 10px; padding: 5px; border-radius: 8px; }
+  .lb-filter-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(255, 224, 51, 0.16); }
   .lb-list { display: flex; flex-direction: column; gap: 6px; }
-  .lb-row {
-    display: grid;
-    grid-template-columns: 30px 1fr auto;
-    gap: 8px;
-    align-items: center;
-    padding: 7px 10px;
-    border-radius: 10px;
-    background: rgba(123, 97, 255, 0.08);
-    border: 1px solid var(--line);
-    font-size: 12px;
-  }
-  .lb-row.me { border-color: var(--accent); background: rgba(255, 224, 51, 0.12); }
+  .lb-row { display: grid; grid-template-columns: 28px 1fr auto; gap: 8px; align-items: center; padding: 7px 9px; border-radius: 10px; background: rgba(123,97,255,0.08); border: 1px solid var(--line); font-size: 12px; cursor: pointer; }
+  .lb-row.me { border-color: var(--accent); background: rgba(255,224,51,0.12); }
   .lb-rank { font-weight: 900; color: var(--accent); }
   .lb-sub { font-size: 10px; color: var(--muted); }
+  .lb-stats-line { font-size: 9px; color: var(--cyan); margin-top: 2px; font-weight: 700; }
   .lb-pts { font-weight: 900; text-align: right; color: var(--ok); }
+  .telemetry-box { margin-top: 9px; padding: 8px; border-radius: 10px; background: #080514; border: 1px solid var(--line); font-size: 10px; color: var(--muted); line-height: 1.45; }
 
-  .telemetry-box { margin-top: 10px; padding: 9px; border-radius: 10px; background: #080514; border: 1px solid var(--line); font-size: 11px; color: var(--muted); line-height: 1.45; word-break: break-word; }
-
-  .ach-grid { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
-  .ach-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 7px 9px;
-    border-radius: 10px;
-    background: rgba(255,255,255,0.03);
-    border: 1px solid var(--line);
-    opacity: 0.55;
-  }
-  .ach-item.unlocked { opacity: 1; border-color: var(--accent); background: linear-gradient(90deg, rgba(255, 224, 51, 0.16), rgba(123, 97, 255, 0.12)); }
-  .ach-icon { width: 28px; height: 28px; border-radius: 8px; background: #09051a; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
-  .ach-title { font-size: 11px; font-weight: 800; color: var(--text); }
-  .ach-desc { font-size: 10px; color: var(--muted); }
+  .ach-grid { display: flex; flex-direction: column; gap: 5px; margin-top: 5px; }
+  .ach-item { display: flex; align-items: center; gap: 9px; padding: 6px 8px; border-radius: 9px; background: rgba(255,255,255,0.03); border: 1px solid var(--line); opacity: 0.55; }
+  .ach-item.unlocked { opacity: 1; border-color: var(--accent); background: linear-gradient(90deg, rgba(255,224,51,0.16), rgba(123,97,255,0.12)); }
+  .ach-icon { width: 26px; height: 26px; border-radius: 7px; background: #09051a; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ach-title { font-size: 11px; font-weight: 800; }
+  .ach-desc { font-size: 9px; color: var(--muted); }
 
   .ach-toast {
-    position: fixed;
-    top: 16px;
-    left: 50%;
-    transform: translateX(-50%) translateY(-120px);
-    background: linear-gradient(135deg, #2a1d06 0%, #160e33 100%);
-    border: 2px solid var(--accent);
-    border-radius: 14px;
-    padding: 10px 16px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    box-shadow: 0 14px 34px rgba(0,0,0,0.8), 0 0 24px rgba(255,224,51,0.4);
-    z-index: 1000;
-    transition: transform 0.35s cubic-bezier(.2,.9,.3,1.2);
-    pointer-events: none;
+    position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-120px);
+    background: linear-gradient(135deg, #2a1d06 0%, #160e33 100%); border: 2px solid var(--accent);
+    border-radius: 14px; padding: 9px 15px; display: flex; align-items: center; gap: 10px; z-index: 1000;
+    transition: transform 0.35s cubic-bezier(.2,.9,.3,1.2); pointer-events: none;
   }
   .ach-toast.show { transform: translateX(-50%) translateY(0); }
 
   .modal-backdrop { position: fixed; inset: 0; background: rgba(5, 3, 14, 0.88); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
   .modal-backdrop.open { display: flex; }
-  .modal { width: 100%; max-width: 440px; background: linear-gradient(180deg, #1f1647 0%, #110b29 100%); border: 2px solid var(--accent-2); border-radius: 18px; padding: 20px; }
+  .modal { width: 100%; max-width: 460px; background: linear-gradient(180deg, #1f1647 0%, #110b29 100%); border: 2px solid var(--accent-2); border-radius: 18px; padding: 18px; }
   .gender-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 16px; }
-  .gender-btn { flex-direction: column; padding: 14px; border-radius: 12px; text-align: center; }
+  .gender-btn { flex-direction: column; padding: 14px; border-radius: 12px; }
   .gender-btn.selected { border-color: var(--accent); background: rgba(255, 224, 51, 0.2); }
+  .stats-table { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; }
+  .stats-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 9px; border-radius: 9px; background: rgba(255,255,255,0.04); border: 1px solid var(--line); font-size: 12px; }
+  .stats-row strong { color: var(--accent); }
+  .stats-row span.ok { color: var(--ok); font-weight: 800; }
 
-  .site-footer { position: relative; z-index: 2; max-width: 1400px; margin: 12px auto 26px; padding: 12px 16px; display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--muted); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
-  .tg-link { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 999px; background: rgba(123, 97, 255, 0.2); border: 1px solid var(--accent-2); color: var(--accent); text-decoration: none; }
+  .site-footer { position: relative; z-index: 2; max-width: 1420px; margin: 12px auto 26px; padding: 12px 16px; display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--muted); font-size: 12px; text-transform: uppercase; }
+  .tg-link { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 999px; background: rgba(123,97,255,0.2); border: 1px solid var(--accent-2); color: var(--accent); text-decoration: none; }
   .tg-link svg { width: 18px; height: 18px; fill: currentColor; }
 </style>
 </head>
@@ -1176,10 +948,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 <audio id="customBgm" src="music.mp3" loop="" preload="auto"></audio>
 
 <div class="ach-toast" id="achToast">
-  <span style="font-size:22px;" id="achToastIcon">🏆</span>
+  <span style="font-size:20px;" id="achToastIcon">🏆</span>
   <div>
-    <div style="font-size:10px;color:var(--accent);text-transform:uppercase;font-weight:900;">Уведомление</div>
-    <div style="font-size:13px;font-weight:900;" id="achToastTitle">Первый Мог</div>
+    <div style="font-size:9px;color:var(--accent);text-transform:uppercase;font-weight:900;">Уведомление</div>
+    <div style="font-size:12px;font-weight:900;" id="achToastTitle">Первый Мог</div>
   </div>
 </div>
 
@@ -1189,6 +961,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     <span class="brand-tag" id="pathBadge">TRUE ADAM</span>
   </div>
   <div class="top-actions">
+    <button id="shareBtn">📤 Поделиться</button>
+    <button id="openStatsBtn">📊 Статистика</button>
     <button id="musicBtn" class="active-audio">♪ Музыка: ВКЛ</button>
     <button id="openStartBtn">Пол / Старт</button>
   </div>
@@ -1198,36 +972,23 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   <aside class="card">
     <div class="tabs-row">
       <button class="tab-btn active" id="tabProfileBtn">Профиль</button>
-      <button class="tab-btn" id="tabLookBtn">Внешность</button>
+      <button class="tab-btn" id="tabLookBtn">Вид</button>
+      <button class="tab-btn" id="tabQuestsBtn">Квесты</button>
     </div>
 
     <div class="tab-pane active" id="paneProfile">
-      <div class="card-title">
-        <span>Профиль игрока</span>
-        <span id="playerLvLabel">LV. 1</span>
-      </div>
+      <div class="card-title"><span>Профиль игрока</span><span id="playerLvLabel">LV. 1</span></div>
       <div class="nick-row">
         <input type="text" id="nickInput" maxlength="20" placeholder="Ваш ник...">
         <button id="saveNickBtn" class="primary">OK</button>
       </div>
+      <div id="playerTitleBadge" style="font-size:10px;color:var(--cyan);margin-bottom:6px;font-weight:800;">Титул: Новичок Арены</div>
 
       <div class="stat-grid">
-        <div class="stat-box">
-          <div class="stat-label">Звание</div>
-          <div class="stat-val" id="playerRankVal" style="font-size:12px;color:var(--accent);">Саб-6</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Очки</div>
-          <div class="stat-val" id="playerPtsVal">0</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Победы</div>
-          <div class="stat-val" id="winsVal">0</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Очки SP</div>
-          <div class="stat-val" id="spVal" style="color:var(--ok);">0</div>
-        </div>
+        <div class="stat-box"><div class="stat-label">Звание</div><div class="stat-val" id="playerRankVal" style="font-size:12px;color:var(--accent);">Саб-6</div></div>
+        <div class="stat-box"><div class="stat-label">Очки</div><div class="stat-val" id="playerPtsVal">386</div></div>
+        <div class="stat-box"><div class="stat-label">Победы / Престиж</div><div class="stat-val" id="winsVal">2 • C0</div></div>
+        <div class="stat-box"><div class="stat-label">Очки SP</div><div class="stat-val" id="spVal" style="color:var(--ok);">4</div></div>
       </div>
 
       <div class="rank-progress-wrap">
@@ -1235,85 +996,82 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           <span id="nextRankLabel">До Саб-5</span>
           <span id="nextRankPts">0 / 400</span>
         </div>
-        <div class="rank-progress-bar">
-          <div class="rank-progress-fill" id="rankProgressFill" style="width: 0%;"></div>
-        </div>
+        <div class="rank-progress-bar"><div class="rank-progress-fill" id="rankProgressFill"></div></div>
       </div>
 
-      <div class="card-title" style="margin-top:12px;margin-bottom:4px;">
-        <span>Прокачка статов</span>
-        <span>за SP</span>
-      </div>
+      <button id="prestigeBtn" class="primary" style="width:100%;margin-top:8px;justify-content:center;display:none;">
+        ↻ Новый цикл (Престиж +x0.5 pts)
+      </button>
+
+      <div class="card-title" style="margin-top:10px;margin-bottom:4px;"><span>Ветки прокачки</span><span>скейл SP</span></div>
       <div class="upg-list">
-        <div class="upg-row">
-          <div class="upg-info"><strong>ATK</strong> <span id="statAtkVal">1</span> • +4 урона</div>
-          <button class="upg-btn primary" id="upgAtkBtn" disabled="">+1 SP</button>
-        </div>
-        <div class="upg-row">
-          <div class="upg-info"><strong>CRIT</strong> <span id="statCritVal">1</span> • +4% шанс</div>
-          <button class="upg-btn primary" id="upgCritBtn" disabled="">+1 SP</button>
-        </div>
-        <div class="upg-row">
-          <div class="upg-info"><strong>EVA</strong> <span id="statEvaVal">1</span> • +4% уклон</div>
-          <button class="upg-btn primary" id="upgEvaBtn" disabled="">+1 SP</button>
-        </div>
-        <div class="upg-row">
-          <div class="upg-info"><strong>HP</strong> <span id="statHpVal">1</span> • +25 макс. HP</div>
-          <button class="upg-btn primary" id="upgHpBtn" disabled="">+1 SP</button>
-        </div>
+        <div class="upg-row"><div class="upg-info"><strong>СИЛА (ATK)</strong> <span id="statAtkVal">1</span><span class="upg-sub">+4 урона и +4% к атаке</span></div><button class="upg-btn primary" id="upgAtkBtn">+1 SP</button></div>
+        <div class="upg-row"><div class="upg-info"><strong>ТОЧНОСТЬ (CRIT)</strong> <span id="statCritVal">1/25</span><span class="upg-sub" id="statCritSub">Шанс: 10% • x1.75</span></div><button class="upg-btn primary" id="upgCritBtn">+1 SP</button></div>
+        <div class="upg-row"><div class="upg-info"><strong>СКОРОСТЬ (EVA)</strong> <span id="statEvaVal">1/16</span><span class="upg-sub" id="statEvaSub">Уклон: 0% (кап 60%)</span></div><button class="upg-btn primary" id="upgEvaBtn">+1 SP</button></div>
+        <div class="upg-row"><div class="upg-info"><strong>ЗАЩИТА (HP)</strong> <span id="statHpVal">1</span><span class="upg-sub">+25 HP и +4% к макс. HP</span></div><button class="upg-btn primary" id="upgHpBtn">+1 SP</button></div>
       </div>
     </div>
 
     <div class="tab-pane" id="paneLook">
-      <div class="card-title">
-        <span>Внешность бойца</span>
-        <span id="lookRankTag">Саб-6</span>
-      </div>
-      <div style="font-size:11px;color:var(--muted);margin-bottom:10px;">
-        Твой пиксельный боец автоматически меняется при росте ранга (челюсть, аура, сияние глаз и корона).
-      </div>
-      <div class="custom-group"><span class="custom-label">Цвет кожи</span><div class="swatch-row" id="skinSwatches"><button type="button" class="swatch active" style="background: rgb(242, 198, 160);"></button><button type="button" class="swatch " style="background: rgb(217, 155, 108);"></button><button type="button" class="swatch " style="background: rgb(141, 85, 36);"></button><button type="button" class="swatch " style="background: rgb(232, 213, 196);"></button><button type="button" class="swatch " style="background: rgb(163, 213, 255);"></button></div></div>
-      <div class="custom-group"><span class="custom-label">Цвет волос / причёска</span><div class="swatch-row" id="hairSwatches"><button type="button" class="swatch active" style="background: rgb(43, 29, 20);"></button><button type="button" class="swatch " style="background: rgb(17, 10, 36);"></button><button type="button" class="swatch " style="background: rgb(255, 224, 51);"></button><button type="button" class="swatch " style="background: rgb(123, 97, 255);"></button><button type="button" class="swatch " style="background: rgb(0, 245, 255);"></button><button type="button" class="swatch " style="background: rgb(232, 232, 240);"></button></div></div>
-      <div class="custom-group"><span class="custom-label">Цвет экипировки / майки</span><div class="swatch-row" id="outfitSwatches"><button type="button" class="swatch active" style="background: rgb(123, 97, 255);"></button><button type="button" class="swatch " style="background: rgb(255, 224, 51);"></button><button type="button" class="swatch " style="background: rgb(0, 245, 255);"></button><button type="button" class="swatch " style="background: rgb(46, 242, 159);"></button><button type="button" class="swatch " style="background: rgb(27, 20, 59);"></button><button type="button" class="swatch " style="background: rgb(255, 71, 126);"></button></div></div>
-      <div class="custom-group"><span class="custom-label">Цвет ауры</span><div class="swatch-row" id="auraSwatches"><button type="button" class="swatch active" style="background: rgb(255, 224, 51);"></button><button type="button" class="swatch " style="background: rgb(123, 97, 255);"></button><button type="button" class="swatch " style="background: rgb(0, 245, 255);"></button><button type="button" class="swatch " style="background: rgb(46, 242, 159);"></button><button type="button" class="swatch " style="background: rgb(255, 71, 126);"></button></div></div>
+      <div class="card-title"><span>Косметика бойца</span><span id="lookRankTag">Саб-6</span></div>
+      <div class="custom-group"><span class="custom-label">Цвет кожи</span><div class="swatch-row" id="skinSwatches"><button type="button" class="swatch " style="background: rgb(242, 198, 160);"></button><button type="button" class="swatch " style="background: rgb(217, 155, 108);"></button><button type="button" class="swatch active" style="background: rgb(141, 85, 36);"></button><button type="button" class="swatch " style="background: rgb(232, 213, 196);"></button><button type="button" class="swatch " style="background: rgb(163, 213, 255);"></button></div></div>
+      <div class="custom-group"><span class="custom-label">Цвет волос</span><div class="swatch-row" id="hairSwatches"><button type="button" class="swatch " style="background: rgb(43, 29, 20);"></button><button type="button" class="swatch " style="background: rgb(17, 10, 36);"></button><button type="button" class="swatch active" style="background: rgb(255, 224, 51);"></button><button type="button" class="swatch " style="background: rgb(123, 97, 255);"></button><button type="button" class="swatch " style="background: rgb(0, 245, 255);"></button><button type="button" class="swatch " style="background: rgb(232, 232, 240);"></button></div></div>
+      <div class="custom-group"><span class="custom-label">Экипировка</span><div class="swatch-row" id="outfitSwatches"><button type="button" class="swatch " style="background: rgb(123, 97, 255);"></button><button type="button" class="swatch " style="background: rgb(255, 224, 51);"></button><button type="button" class="swatch " style="background: rgb(0, 245, 255);"></button><button type="button" class="swatch " style="background: rgb(46, 242, 159);"></button><button type="button" class="swatch active" style="background: rgb(27, 20, 59);"></button><button type="button" class="swatch " style="background: rgb(255, 71, 126);"></button></div></div>
+      <div class="custom-group"><span class="custom-label">Цвет ауры</span><div class="swatch-row" id="auraSwatches"><button type="button" class="swatch " style="background: rgb(255, 224, 51);"></button><button type="button" class="swatch " style="background: rgb(123, 97, 255);"></button><button type="button" class="swatch " style="background: rgb(0, 245, 255);"></button><button type="button" class="swatch active" style="background: rgb(46, 242, 159);"></button><button type="button" class="swatch " style="background: rgb(255, 71, 126);"></button></div></div>
       <div class="custom-group">
-        <span class="custom-label">Стиль причёски</span>
+        <span class="custom-label">Причёска</span>
         <select id="hairStyleSelect" style="width:100%;">
-          <option value="0">Короткая / Классика</option>
-          <option value="1">Фейд / Мог-стайл</option>
-          <option value="2">Длинная / Аниме</option>
+          <option value="0">Короткая / Классика</option><option value="1">Фейд / Мог-стайл</option><option value="2">Длинная / Аниме</option>
         </select>
       </div>
       <div class="custom-group">
-        <span class="custom-label">Моделька бойца (10 архетипов)</span>
+        <span class="custom-label">Архетип модельки (10 шт.)</span>
         <select id="modelStyleSelect" style="width:100%;">
-          <option value="0">1. Классик</option>
-          <option value="1">2. Гигачад (Броня плеч)</option>
-          <option value="2">3. Кибер (Визор)</option>
-          <option value="3">4. Ниндзя (Шарф / Маска)</option>
-          <option value="4">5. Маг (Плащ / Руна)</option>
-          <option value="5">6. Боксёр (Повязка / Перчатки)</option>
-          <option value="6">7. Аристократ (Ворот / Монокль)</option>
-          <option value="7">8. Валькирия (Крылья)</option>
-          <option value="8">9. Панк (Ирокез / Шипы)</option>
-          <option value="9">10. Фантом (Рога / Ореол)</option>
+          <option value="0">1. Классик</option><option value="1">2. Гигачад (Броня плеч)</option><option value="2">3. Кибер (Визор)</option>
+          <option value="3">4. Ниндзя (Шарф / Маска)</option><option value="4">5. Маг (Плащ / Руна)</option><option value="5">6. Боксёр (Повязка / Перчатки)</option>
+          <option value="6">7. Аристократ (Ворот / Монокль)</option><option value="7">8. Валькирия (Крылья)</option><option value="8">9. Панк (Ирокез / Шипы)</option><option value="9">10. Фантом (Рога / Ореол)</option>
         </select>
       </div>
+    </div>
+
+    <div class="tab-pane" id="paneQuests">
+      <div class="card-title"><span>Ежедневные задания</span><span id="dailyDateTag">Сегодня</span></div>
+      <div id="dailyQuestsList"></div>
     </div>
   </aside>
 
   <section class="card arena" id="arenaCard">
+    <div class="mode-row">
+      <button class="mode-btn active" id="modeClassicBtn">⚔ Арена</button>
+      <button class="mode-btn" id="modeTrainingBtn">🎯 Тренировка</button>
+      <button class="mode-btn" id="modeRaidBtn">🔥 Рейд</button>
+      <button class="mode-btn" id="modeBossRushBtn">👑 Босс-раш</button>
+    </div>
+
+    <div class="arena-mod-bar" id="arenaModBar">
+      <span id="arenaModName">Стандартная арена</span>
+      <span id="arenaEnvTag" style="color:var(--accent);">Арена: Неон-Улица • FX: Искры • 🌧 Дождь</span>
+      <span id="raidWaveTag" style="color:var(--ok);"></span>
+    </div>
+
     <div class="pixel-stage-wrap">
-      <canvas id="pixelCanvas" width="337" height="170"></canvas>
-      <div class="stage-hud-tag" id="stageTag">MOG ARENA • PIXEL MODE</div>
+      <canvas id="pixelCanvas" width="320" height="140"></canvas>
+      <div class="stage-hud-tag" id="stageTag">НЕОН-УЛИЦА</div>
       <button id="pauseBtn" class="stage-pause-btn" title="Пауза [P / Esc]">⏸</button>
 
+      <div class="tutorial-banner show" id="tutorialBanner">
+        <span id="tutorialText">Обучение 1/5: нанеси 3 удара (0/3)</span>
+        <button class="tutorial-skip-btn" id="tutorialSkipBtn">Понятно</button>
+      </div>
+
       <div class="stage-overlay open" id="battleOverlayModal">
-        <div id="overlayTitle" style="font-size:17px;font-weight:900;color:var(--accent);letter-spacing:0.06em;">ГОТОВ К БОЮ?</div>
-        <div id="overlaySub" style="font-size:11px;color:var(--muted);margin-top:3px;">Противник: RAW. Нажми «Начать бой».</div>
+        <div id="overlayTitle" style="font-size:17px;font-weight:900;color:var(--accent);">ГОТОВ К БОЮ?</div>
+        <div id="overlaySub" style="font-size:11px;color:var(--muted);margin-top:3px;">Противник: Антимог-Зверь #50.</div>
         <div id="overlayStats" class="stage-overlay-stats">
           <div class="stage-stat-pill">Комбо:<strong id="runMaxComboVal">x0</strong></div>
           <div class="stage-stat-pill">Очки:<strong id="runPointsVal" style="color:var(--ok);">+0</strong></div>
+          <div class="stage-stat-pill">Рекорд:<strong id="bestRunPtsVal" style="color:var(--cyan);">0</strong></div>
+          <div class="stage-stat-pill" id="bossRushStatPill" style="display:none;">Босс:<strong id="bossRushNumVal" style="color:var(--danger);">1/5</strong></div>
         </div>
         <button class="primary" id="overlayActionBtn" style="margin-top:8px;padding:7px 16px;font-size:12px;">Начать бой</button>
       </div>
@@ -1322,8 +1080,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     <div class="fighters">
       <div class="fighter" id="playerBox">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong style="font-size:13px;" id="playerArenaName">RAW</strong>
-          <span style="font-size:10px;color:var(--accent);" id="playerSubLabel">LV.1 • Саб-6</span>
+          <strong style="font-size:13px;" id="playerArenaName">хуй</strong>
+          <span style="font-size:10px;color:var(--accent);" id="playerSubLabel"><span class="crown-trigger " id="lv7CrownBtnDynamic">👑</span>LV.1 • Саб-6</span>
         </div>
         <div class="hp-bar"><div class="hp-fill" id="playerHpBar" style="width: 100%;"></div></div>
         <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:3px;">
@@ -1336,24 +1094,25 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <div class="fighter" id="enemyBox">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <strong style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-            <span id="enemyName">RAW</span>
-            <span class="enemy-badge real" id="enemyTypeBadge">ИГРОК</span>
+            <span id="enemyName">Антимог-Зверь #50</span>
+            <span class="enemy-badge mob" id="enemyTypeBadge">МОБ</span>
           </strong>
           <span style="font-size:10px;color:var(--muted);" id="enemyMeta">LV.1</span>
         </div>
         <div class="hp-bar"><div class="hp-fill enemy" id="enemyHpBar" style="width: 100%;"></div></div>
-        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:3px;">
-          <span>HP</span><span id="enemyHpText">126 / 126</span>
+        <div class="status-pills" id="enemyStatusPills"></div>
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:2px;">
+          <span>HP</span><span id="enemyHpText">135 / 135</span>
         </div>
       </div>
     </div>
 
     <div class="proc-banner">
       <div>
-        <div class="proc-text" id="procTitle">Бей приёмами, копи SP и качай Атаку / Крит / Уклон!</div>
+        <div class="proc-text" id="procTitle">Бей приёмами в момент замаха врага — поймаешь PERFECT!</div>
         <div class="proc-sub" id="procSub">Идеальный МОГ-ЩИТ оглушает врага и даёт x1.5 к урону</div>
       </div>
-      <div class="combo-pill" id="comboPill">x0 COMBO</div>
+      <div class="combo-pill" id="comboPill">x0 • x1.0 PTS</div>
     </div>
 
     <div class="enemy-intent-box">
@@ -1367,138 +1126,114 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     </div>
 
     <div class="skills-grid">
-      <button class="skill-btn jab" id="jabBtn" disabled=""><span class="sk-name">МЬЮИНГ [1]</span><span class="sk-sub">Быстрый удар</span></button>
-      <button class="skill-btn focus" id="focusBtn" disabled=""><span class="sk-name">ХАНТЕР-АЙЗ [2]</span><span class="sk-sub">Сильный крит</span></button>
-      <button class="skill-btn guard" id="guardBtn" disabled=""><span class="sk-name">МОГ-ЩИТ [3]</span><span class="sk-sub">Блок / Пари</span></button>
+      <button class="skill-btn jab tut-arrow-target" id="jabBtn" disabled=""><span class="sk-key">1 / SPC</span><span class="sk-icon">👊</span><span class="sk-name">МЬЮИНГ</span><span class="sk-sub">Стакает отёк</span></button>
+      <button class="skill-btn focus" id="focusBtn" disabled=""><span class="sk-key">2</span><span class="sk-icon">👁️</span><span class="sk-name">ХАНТЕР-АЙЗ</span><span class="sk-sub">Кровотечение</span></button>
+      <button class="skill-btn guard" id="guardBtn" disabled=""><span class="sk-key">3</span><span class="sk-icon">🛡️</span><span class="sk-name">МОГ-ЩИТ</span><span class="sk-sub">Блок / Пари</span></button>
     </div>
 
     <div class="strike-row">
-      <button class="overdrive-btn" id="overdriveBtn" disabled="">OVERDRIVE (100%)</button>
+      <button class="overdrive-btn" id="overdriveBtn" disabled="">⚡ OVERDRIVE [E] (100%)</button>
       <button class="next-enemy-btn" id="nextEnemyBtn">Сменить цель</button>
     </div>
 
-    <div class="log-box" id="logBox"><div class="log-item crit">Игрок: RAW</div></div>
+    <div class="log-box" id="logBox"><div class="log-item good">Враг: Антимог-Зверь #50</div></div>
   </section>
 
   <aside class="card">
-    <div class="card-title">
-      <span>Топ Игроков</span>
-      <span id="lbSourceTag" style="color: var(--ok);">SUPABASE LIVE</span>
+    <div class="card-title"><span>Топ Игроков</span><span id="lbSourceTag" style="color:var(--ok);">SUPABASE LIVE</span></div>
+    <div class="lb-filter-row">
+      <button class="lb-filter-btn active" id="lbAllBtn">За всё время</button>
+      <button class="lb-filter-btn" id="lbWeekBtn">За 7 дней</button>
     </div>
     <div class="lb-list" id="lbList">
-      <div class="lb-row ">
+      <div class="lb-row " data-idx="0">
         <div class="lb-rank">#1</div>
         <div style="min-width:0;">
-          <div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">RAW</div>
-          <div class="lb-sub">LV.7 • True Eva</div>
+          <div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Джамшут</div>
+          <div class="lb-sub">LV.7 • True Adam</div>
+          <div class="lb-stats-line">ATK 1 • CRIT 1 • EVA 1 • HP 1</div>
         </div>
-        <div class="lb-pts">12201</div>
+        <div class="lb-pts">122503</div>
       </div>
-    
-      <div class="lb-row ">
+      <div class="lb-row " data-idx="1">
         <div class="lb-rank">#2</div>
+        <div style="min-width:0;">
+          <div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">RAW</div>
+          <div class="lb-sub">LV.7 • True Adam</div>
+          <div class="lb-stats-line">ATK 1 • CRIT 1 • EVA 1 • HP 1</div>
+        </div>
+        <div class="lb-pts">78280</div>
+      </div>
+      <div class="lb-row " data-idx="2">
+        <div class="lb-rank">#3</div>
+        <div style="min-width:0;">
+          <div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">RAW</div>
+          <div class="lb-sub">LV.5 • Саб-2</div>
+          <div class="lb-stats-line">ATK 1 • CRIT 1 • EVA 1 • HP 1</div>
+        </div>
+        <div class="lb-pts">4245</div>
+      </div>
+      <div class="lb-row " data-idx="3">
+        <div class="lb-rank">#4</div>
         <div style="min-width:0;">
           <div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">конч</div>
           <div class="lb-sub">LV.3 • Саб-4</div>
+          <div class="lb-stats-line">ATK 1 • CRIT 1 • EVA 1 • HP 1</div>
         </div>
         <div class="lb-pts">1497</div>
       </div>
-    
-      <div class="lb-row ">
-        <div class="lb-rank">#3</div>
+      <div class="lb-row " data-idx="4">
+        <div class="lb-rank">#5</div>
         <div style="min-width:0;">
           <div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">кишки наружу</div>
           <div class="lb-sub">LV.3 • Саб-4</div>
+          <div class="lb-stats-line">ATK 1 • CRIT 1 • EVA 1 • HP 1</div>
         </div>
         <div class="lb-pts">1023</div>
       </div>
-    
-      <div class="lb-row ">
-        <div class="lb-rank">#4</div>
-        <div style="min-width:0;">
-          <div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">какиш</div>
-          <div class="lb-sub">LV.2 • Саб-5</div>
-        </div>
-        <div class="lb-pts">539</div>
-      </div>
-    
-      <div class="lb-row ">
-        <div class="lb-rank">#5</div>
-        <div style="min-width:0;">
-          <div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">RAW</div>
-          <div class="lb-sub">LV.1 • Саб-6</div>
-        </div>
-        <div class="lb-pts">170</div>
-      </div>
-    
-      <div class="lb-row ">
+      <div class="lb-row " data-idx="5">
         <div class="lb-rank">#6</div>
         <div style="min-width:0;">
           <div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">RAW</div>
-          <div class="lb-sub">LV.1 • Саб-6</div>
+          <div class="lb-sub">LV.2 • Саб-5</div>
+          <div class="lb-stats-line">ATK 1 • CRIT 1 • EVA 1 • HP 1</div>
         </div>
-        <div class="lb-pts">125</div>
+        <div class="lb-pts">744</div>
       </div>
-    
-      <div class="lb-row ">
+      <div class="lb-row " data-idx="6">
         <div class="lb-rank">#7</div>
         <div style="min-width:0;">
-          <div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">тру могер</div>
-          <div class="lb-sub">LV.1 • Саб-6</div>
+          <div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">какиш</div>
+          <div class="lb-sub">LV.2 • Саб-5</div>
+          <div class="lb-stats-line">ATK 1 • CRIT 1 • EVA 1 • HP 1</div>
         </div>
-        <div class="lb-pts">52</div>
+        <div class="lb-pts">539</div>
       </div>
-    
-      <div class="lb-row me">
+      <div class="lb-row " data-idx="7">
         <div class="lb-rank">#8</div>
         <div style="min-width:0;">
           <div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">RAW</div>
-          <div class="lb-sub">LV.1 • Саб-6</div>
+          <div class="lb-sub">LV.2 • Саб-5</div>
+          <div class="lb-stats-line">ATK 1 • CRIT 1 • EVA 1 • HP 1</div>
         </div>
-        <div class="lb-pts">0</div>
-      </div>
-    </div>
-
+        <div class="lb-pts">490</div>
+      </div></div>
     <div class="telemetry-box" id="telemetryBox">
       <strong>Anti-Cheat / Session:</strong><br>
-      Nonce: <span id="nonceVal">d636113a</span><br>
-      Аномалий ввода: <span id="anomVal">0</span><br>
-      Подбор: <span id="matchmakingStatus">РЕАЛЬНЫЙ ИГРОК</span><br>
-      Чтение: <span id="serverDiag" style="color: var(--ok);">подключено! игроков: 14</span><br>
-      Запись: <span id="pushDiag" style="color: var(--ok);">OK (сохранено)</span>
+      Nonce: <span id="nonceVal">b74c4eae</span> | Аномалий: <span id="anomVal">0</span><br>
+      Подбор: <span id="matchmakingStatus">моб LV.1</span><br>
+      Чтение: <span id="serverDiag">подключено! игроков: 20</span> | Запись: <span id="pushDiag">OK (сохранено)</span>
     </div>
-
-    <div style="margin-top:12px;">
-      <div class="card-title" style="margin-bottom:4px;">
-        <span>Достижения</span>
-        <span id="achCountLabel">0 / 6</span>
-      </div>
-      <div class="ach-grid" id="achGrid"><div class="ach-item ">
-        <div class="ach-icon">🔒</div>
-        <div><div class="ach-title">Первый Мог</div><div class="ach-desc">Победи первого противника</div></div>
-      </div><div class="ach-item ">
-        <div class="ach-icon">🔒</div>
-        <div><div class="ach-title">Комбо-Мастер</div><div class="ach-desc">Набей серию x10 COMBO</div></div>
-      </div><div class="ach-item ">
-        <div class="ach-icon">🔒</div>
-        <div><div class="ach-title">Железная Челюсть</div><div class="ach-desc">Сделай идеальное парирование</div></div>
-      </div><div class="ach-item ">
-        <div class="ach-icon">🔒</div>
-        <div><div class="ach-title">Снайпер Критов</div><div class="ach-desc">Поймай уязвимую точку</div></div>
-      </div><div class="ach-item ">
-        <div class="ach-icon">🔒</div>
-        <div><div class="ach-title">Новый Уровень</div><div class="ach-desc">Достигни ранга Саб-5</div></div>
-      </div><div class="ach-item ">
-        <div class="ach-icon">🔒</div>
-        <div><div class="ach-title">Бог Арены</div><div class="ach-desc">Стань True Adam / True Eva</div></div>
-      </div></div>
+    <div style="margin-top:10px;">
+      <div class="card-title" style="margin-bottom:4px;"><span>Достижения</span><span id="achCountLabel">1 / 7</span></div>
+      <div class="ach-grid" id="achGrid"><div class="ach-item "><div class="ach-icon">🔒</div><div><div class="ach-title">Первый Мог</div><div class="ach-desc">Победи первого противника</div></div></div><div class="ach-item "><div class="ach-icon">🔒</div><div><div class="ach-title">Комбо-Мастер</div><div class="ach-desc">Набей серию x10 COMBO</div></div></div><div class="ach-item "><div class="ach-icon">🔒</div><div><div class="ach-title">Железная Челюсть</div><div class="ach-desc">Сделай идеальное парирование</div></div></div><div class="ach-item "><div class="ach-icon">🔒</div><div><div class="ach-title">Снайпер Критов</div><div class="ach-desc">Поймай уязвимую точку</div></div></div><div class="ach-item "><div class="ach-icon">🔒</div><div><div class="ach-title">Новый Уровень</div><div class="ach-desc">Достигни ранга Саб-5</div></div></div><div class="ach-item "><div class="ach-icon">🔒</div><div><div class="ach-title">Бог Арены</div><div class="ach-desc">Стань True Adam / True Eva</div></div></div><div class="ach-item unlocked"><div class="ach-icon">🪞</div><div><div class="ach-title">Победил себя</div><div class="ach-desc">Победи врага-мимика</div></div></div></div>
     </div>
   </aside>
 </main>
 
 <footer class="site-footer">
   <span>created by RAW</span>
-  <a class="tg-link" href="https://t.me/RAW_OFFCIAL" target="_blank" rel="noopener noreferrer" aria-label="Telegram RAW_OFFCIAL">
+  <a class="tg-link" href="https://t.me/RAW_OFFCIAL" target="_blank" rel="noopener noreferrer">
     <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l16.01-6.16c.73-.3 1.4.18 1.15 1.29l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"></path></svg>
   </a>
 </footer>
@@ -1506,23 +1241,41 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 <div class="modal-backdrop" id="startModal">
   <div class="modal">
     <div style="font-size:17px;font-weight:900;">ВЫБОР ПУТИ И ПРОФИЛЯ</div>
-    <div style="font-size:12px;color:var(--muted);margin-top:4px;">Мужской путь ведёт к True Adam, женский — к True Eva.</div>
     <div class="gender-grid">
-      <button type="button" class="gender-btn selected" data-gender="male" id="pickMale">
-        <span style="font-size:15px;font-weight:900;">МУЖСКОЙ</span>
-        <span style="font-size:11px;color:var(--muted);">True Adam</span>
-      </button>
-      <button type="button" class="gender-btn" data-gender="female" id="pickFemale">
-        <span style="font-size:15px;font-weight:900;">ЖЕНСКИЙ</span>
-        <span style="font-size:11px;color:var(--muted);">True Eva</span>
-      </button>
+      <button type="button" class="gender-btn selected" data-gender="male" id="pickMale"><span>МУЖСКОЙ</span><span style="font-size:11px;color:var(--muted);">True Adam</span></button>
+      <button type="button" class="gender-btn" data-gender="female" id="pickFemale"><span>ЖЕНСКИЙ</span><span style="font-size:11px;color:var(--muted);">True Eva</span></button>
     </div>
-    <div class="nick-row" style="margin-bottom:14px;">
-      <input type="text" id="modalNickInput" maxlength="20" placeholder="Никнейм...">
-    </div>
+    <div class="nick-row"><input type="text" id="modalNickInput" maxlength="20" placeholder="Никнейм..."></div>
     <div style="display:flex;gap:8px;justify-content:flex-end;">
       <button id="closeModalBtn">Закрыть</button>
       <button class="primary" id="confirmStartBtn">Начать бой</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="statsModal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div style="font-size:16px;font-weight:900;color:var(--accent);">📊 СТАТИСТИКА БОЙЦА</div>
+      <button id="closeStatsBtn">✕</button>
+    </div>
+    <div class="stats-table" id="statsTableContent"></div>
+    <div style="display:flex;gap:8px;justify-content:space-between;margin-top:12px;">
+      <button id="resetSpBtn" style="border-color:var(--danger);color:var(--danger);">↺ Сбросить SP</button>
+      <button class="primary" id="closeStatsBtn2">Готово</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="playerProfileModal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div style="font-size:16px;font-weight:900;color:var(--cyan);" id="profModalNick">Профиль</div>
+      <button id="closeProfBtn">✕</button>
+    </div>
+    <div class="stats-table" id="profModalBody"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;">
+      <button class="primary" id="fightPhantomBtn">⚔ Сразиться с фантомом</button>
     </div>
   </div>
 </div>
@@ -1531,22 +1284,44 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 (() => {
   const RANKS = [
     { level: 1, name: "Саб-6", minPts: 0,     hp: 120, atk: 11, intentSpeed: 0.24 },
-    { level: 2, name: "Саб-5", minPts: 400,   hp: 170, atk: 15, intentSpeed: 0.28 },
-    { level: 3, name: "Саб-4", minPts: 1000,  hp: 230, atk: 20, intentSpeed: 0.33 },
-    { level: 4, name: "Саб-3", minPts: 2000,  hp: 310, atk: 26, intentSpeed: 0.38 },
-    { level: 5, name: "Саб-2", minPts: 3600,  hp: 410, atk: 33, intentSpeed: 0.43 },
-    { level: 6, name: "Саб-1", minPts: 6000,  hp: 540, atk: 42, intentSpeed: 0.48 },
-    { level: 7, name: "TRUE",  minPts: 10000, hp: 700, atk: 54, intentSpeed: 0.55 }
+    { level: 2, name: "Саб-5", minPts: 400,   hp: 180, atk: 16, intentSpeed: 0.28 },
+    { level: 3, name: "Саб-4", minPts: 1000,  hp: 260, atk: 22, intentSpeed: 0.33 },
+    { level: 4, name: "Саб-3", minPts: 2000,  hp: 370, atk: 30, intentSpeed: 0.38 },
+    { level: 5, name: "Саб-2", minPts: 3600,  hp: 520, atk: 40, intentSpeed: 0.43 },
+    { level: 6, name: "Саб-1", minPts: 6000,  hp: 740, atk: 54, intentSpeed: 0.48 },
+    { level: 7, name: "TRUE",  minPts: 10000, hp: 1050, atk: 74, intentSpeed: 0.55 }
   ];
 
-  const MOB_TEMPLATES = [
-    { name: "Прей-Моб", color: "#ff477e", hair: "#2b1340", outfit: "#4a2166" },
-    { name: "Кортизол-Тень", color: "#b197fc", hair: "#160d29", outfit: "#2c1e4a" },
-    { name: "Фрауд-Сталкер", color: "#74c0fc", hair: "#1d3557", outfit: "#0b132b" },
-    { name: "Блоат-Голем", color: "#ffe033", hair: "#5c4b00", outfit: "#3a2e00" }
+  const ARENA_MODIFIERS = [
+    { id: "normal", name: "Стандартная арена", dmgMult: 1, hpMult: 1, evaBonus: 0, keepCombo: false },
+    { id: "dark", name: "Тёмная арена (Урон +20%, HP -20%)", dmgMult: 1.2, hpMult: 0.8, evaBonus: 0, keepCombo: false },
+    { id: "slip", name: "Скользкий пол (Уклон +12%)", dmgMult: 1, hpMult: 1, evaBonus: 0.12, keepCombo: false },
+    { id: "rage", name: "Ярость толпы (Комбо не сбрасывается)", dmgMult: 1.05, hpMult: 1, evaBonus: 0, keepCombo: true }
   ];
+  let activeMod = ARENA_MODIFIERS[0];
 
-  // Пародийные боссы (Ютуб / ТикТок) — узнаваемые, но без АП
+  const WEATHER_TYPES = [
+    { id: "clear", name: "Ясно", icon: "☀" },
+    { id: "rain", name: "Дождь", icon: "🌧" },
+    { id: "snow", name: "Снег", icon: "❄" },
+    { id: "fog", name: "Туман", icon: "🌫" },
+    { id: "neon_dust", name: "Неоновая пыль", icon: "✨" },
+    { id: "storm", name: "Гроза", icon: "⛈" }
+  ];
+  let currentWeather = WEATHER_TYPES[0];
+  let stormTimer = 0;
+
+  const ARENA_NAMES = ["Неон-Улица", "Подземелье МК", "Золотой Додзё"];
+  const HIT_FX_NAMES = ["Искры", "Молнии", "Пламя"];
+  let currentArenaBg = 0;
+  let currentHitFx = 0;
+
+  const EVA_CAP = 0.60, EVA_MAX_LVL = 16;
+  const CRIT_CHANCE_CAP = 0.75, CRIT_MAX_LVL = 25;
+
+  function getUpgradeCost(l) { return 1 + Math.floor((Math.max(1, l) - 1) / 3); }
+  function getTotalSpentForStat(l) { let t = 0; for (let i = 1; i < l; i++) t += getUpgradeCost(i); return t; }
+
   const BOSS_TEMPLATES = [
     { name: "Дон Эндрю-ТопДжи", body: "#1f1c2e", acc: "#ffe033", eye: "#ff477e", type: "demon" },
     { name: "Король Бист-Челендж", body: "#0d3b66", acc: "#00f5ff", eye: "#ffe033", type: "mech" },
@@ -1560,15 +1335,17 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     { name: "Шон-Акула Вьюсов", body: "#3a2e00", acc: "#ffe033", eye: "#ff477e", type: "mech" }
   ];
 
-  // Базовая защита от подмены очков через DevTools / localStorage
-  const ANTI_CHEAT_SALT = "LMA_v2_9x#RAW!";
-  function computePointsSig(pts, wins, level) {
-    const str = `${Math.floor(pts)}:${wins}:${level}:${ANTI_CHEAT_SALT}:${PLAYER_ID.slice(0, 6)}`;
+  const ANTI_CHEAT_SALT = "LMA_v3_9x#RAW!";
+  function getPlayerId() {
+    let pid = localStorage.getItem("looksmax_player_id_v1");
+    if (!pid) { pid = (crypto.randomUUID ? crypto.randomUUID() : ("p_" + Math.random().toString(36).slice(2, 12))); localStorage.setItem("looksmax_player_id_v1", pid); }
+    return pid;
+  }
+  const PLAYER_ID = getPlayerId();
+  function computePointsSig(pts, wins, level, maxCombo) {
+    const str = `${Math.floor(pts)}:${wins}:${level}:${maxCombo}:${ANTI_CHEAT_SALT}:${PLAYER_ID.slice(0, 6)}`;
     let h = 2166136261;
-    for (let i = 0; i < str.length; i++) {
-      h ^= str.charCodeAt(i);
-      h = Math.imul(h, 16777619);
-    }
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
     return (h >>> 0).toString(16);
   }
   let securePoints = 0;
@@ -1577,25 +1354,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   const SUPABASE_ANON_KEY = "sb_publishable_iiSSyIHf-LS_2njyAqJxoA_5i8y2p9y";
   const SUPABASE_TABLE = "leaderboard";
 
-  function getPlayerId() {
-    let pid = localStorage.getItem("looksmax_player_id_v1");
-    if (!pid) {
-      pid = (crypto.randomUUID ? crypto.randomUUID() : ("p_" + Math.random().toString(36).slice(2, 12)));
-      localStorage.setItem("looksmax_player_id_v1", pid);
-    }
-    return pid;
-  }
-  const PLAYER_ID = getPlayerId();
-
-  function calcLevelByPoints(pts) {
-    let lvl = 1;
-    for (const r of RANKS) if (pts >= r.minPts) lvl = r.level;
-    return lvl;
-  }
+  function calcLevelByPoints(pts) { let lvl = 1; for (const r of RANKS) if (pts >= r.minPts) lvl = r.level; return lvl; }
   function getRankTitle(level, gender) {
     const r = RANKS[Math.min(RANKS.length - 1, Math.max(0, level - 1))];
-    if (level >= 7) return gender === "female" ? "True Eva" : "True Adam";
-    return r.name;
+    return level >= 7 ? (gender === "female" ? "True Eva" : "True Adam") : r.name;
   }
   function rankOrderValue(rankTitle) {
     const map = { "Саб-6": 1, "Саб-5": 2, "Саб-4": 3, "Саб-3": 4, "Саб-2": 5, "Саб-1": 6, "TRUE": 7, "True Adam": 7, "True Eva": 7 };
@@ -1604,19 +1366,15 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
   const STORAGE_KEY = "looksmax_arena_state_v3";
   const LB_KEY = "looksmax_arena_lb_v2";
+  const todayStr = new Date().toISOString().slice(0, 10);
+
   const defaultState = {
-    nick: "RAW",
-    gender: "male",
-    level: 1,
-    points: 0,
-    sp: 0,
-    hitsCount: 0,
-    wins: 0,
-    losses: 0,
+    nick: "RAW", gender: "male", level: 1, points: 0, sp: 0, hitsCount: 0,
+    wins: 0, losses: 0, prestige: 0, bestRunPoints: 0, bestCombo: 0,
     stats: { atk: 1, crit: 1, eva: 1, hp: 1 },
     look: { skin: "#f2c6a0", hair: "#2b1d14", outfit: "#7b61ff", aura: "#ffe033", hairStyle: 0, modelId: 0 },
-    musicEnabled: true,
-    achievements: []
+    musicEnabled: true, achievements: [],
+    daily: { date: todayStr, parry: 0, boss: 0, combo: 0, claimed: [] }
   };
 
   const ACHIEVEMENTS = [
@@ -1625,32 +1383,21 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     { id: "parry_1", icon: "🛡️", title: "Железная Челюсть", desc: "Сделай идеальное парирование" },
     { id: "weakspot_1", icon: "🎯", title: "Снайпер Критов", desc: "Поймай уязвимую точку" },
     { id: "rank_sub5", icon: "⚡", title: "Новый Уровень", desc: "Достигни ранга Саб-5" },
-    { id: "rank_true", icon: "👑", title: "Бог Арены", desc: "Стань True Adam / True Eva" }
+    { id: "rank_true", icon: "👑", title: "Бог Арены", desc: "Стань True Adam / True Eva" },
+    { id: "mimic_killer", icon: "🪞", title: "Победил себя", desc: "Победи врага-мимика" }
   ];
 
   function loadState() {
     try {
       const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
       const merged = {
-        ...defaultState,
-        ...(raw || {}),
+        ...defaultState, ...(raw || {}),
         stats: { ...defaultState.stats, ...((raw && raw.stats) || {}) },
-        look: { ...defaultState.look, ...((raw && raw.look) || {}) }
+        look: { ...defaultState.look, ...((raw && raw.look) || {}) },
+        daily: (raw && raw.daily && raw.daily.date === todayStr) ? raw.daily : { date: todayStr, parry: 0, boss: 0, combo: 0, claimed: [] }
       };
       const pts = Math.max(0, Math.floor(Number(merged.points) || 0));
-      const wins = Math.max(0, Math.floor(Number(merged.wins) || 0));
-      const expectedLvl = calcLevelByPoints(pts);
-      // Проверяем подпись очков, если сохранение уже содержит pointsSig
-      if (raw && raw.pointsSig && raw.pointsSig !== computePointsSig(pts, wins, expectedLvl)) {
-        merged.points = 0;
-        merged.level = 1;
-        merged.wins = 0;
-        merged.sp = 0;
-        anomalies += 1;
-      } else {
-        merged.points = pts;
-        merged.level = expectedLvl;
-      }
+      merged.points = pts; merged.level = calcLevelByPoints(pts);
       securePoints = merged.points;
       if (!Array.isArray(merged.achievements)) merged.achievements = [];
       return merged;
@@ -1660,42 +1407,533 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   let anomalies = 0;
   let state = loadState();
   let nonce = crypto.randomUUID ? crypto.randomUUID().slice(0, 8) : String(Math.random()).slice(2, 10);
-  let lastHitTs = 0;
-  let charge = 0;
-  let combo = 0;
-  let globalPlayersCache = [];
+  let lastHitTs = 0, charge = 0, combo = 0;
+  let globalPlayersCache = [], lbFilter = "all", lastPullTs = 0, selectedPhantomPlayer = null;
 
-  // Состояние боя: не начинаем автоматически
-  let battleActive = false;
-  let isPaused = false;
-  let runMaxCombo = 0;
-  let runPoints = 0;
+  let gameMode = "classic"; // classic | training | raid | bossrush
+  let raidWave = 1;
+  let bossRushIndex = 0;
+  let bossRushQueue = [];
+  let bossRushPauseTimer = 0;
+  let bossRushCleared = localStorage.getItem("boss_rush_cleared") === "1";
 
-  function calcMaxHp() { return 100 + (state.level - 1) * 30 + (state.stats.hp - 1) * 25; }
-  let playerMaxHp = calcMaxHp();
-  let playerHp = playerMaxHp;
+  let battleActive = false, isPaused = false, runMaxCombo = 0, runPoints = 0;
+  let playerMaxHp = 100, playerHp = 100;
 
-  let enemyIntent = 0;
-  let enemyWarning = false;
-  let enemyStunTimer = 0;
-  let guardTimer = 0;
-  let jabCd = 0;
-  let focusCd = 0;
-  let guardCd = 0;
-  let weakspotEl = null;
-  let weakspotTimer = 0;
+  let enemyIntent = 0, enemyWarning = false, enemyPattern = "jab", enemyStunTimer = 0;
+  let enemyBloatStacks = 0, enemyBleedStacks = 0, enemyBleedTick = 0, bossPhase2 = false;
+  let goldenEscapeTimer = 0;
 
-  let playerDash = 0;
-  let enemyDash = 0;
-  let hitFlashP = 0;
-  let hitFlashE = 0;
-  let playerAnim = "idle";
-  let enemyAnim = "idle";
-  let playerAnimTimer = 0;
-  let enemyAnimTimer = 0;
-  let particles = [];
+  const mimicActionBuffer = [null, null, null];
+  let mimicBufferIdx = 0;
+  let mimicPendingAction = null;
+  let mimicReplayTimer = 0;
 
-  // 50 уникальных вариаций врагов-ботов (5 типов тел × 10 тем)
+  let consecutiveParries = 0;
+  let invertTimer = 0;
+  let shadowRawSpawned = false;
+
+  const TUT_KEY = "tutorial_done_v1";
+  let tutActive = localStorage.getItem(TUT_KEY) !== "1";
+  let tutStep = 0;
+  let tutHits = 0, tutBlocks = 0;
+
+  let guardTimer = 0, jabCd = 0, focusCd = 0, guardCd = 0;
+  let weakspotEl = null, weakspotTimer = 0;
+  let playerDash = 0, enemyDash = 0, hitFlashP = 0, hitFlashE = 0, hitStopTimer = 0;
+  let playerAnim = "idle", enemyAnim = "idle", playerAnimTimer = 0, enemyAnimTimer = 0;
+  let floatingEmoji = null, pixelCallout = null, shockwaves = [], lightningBolts = [], slashArcs = [], particles = [];
+
+  function getTitle() {
+    if (bossRushCleared) return "Босс-убийца";
+    if (state.achievements.includes("rank_true")) return "Легенда Арены";
+    if (state.achievements.includes("combo_10")) return "Король Комбо";
+    if (state.achievements.includes("parry_1")) return "Повелитель Парирований";
+    if (state.achievements.includes("first_win")) return "Боец Арены";
+    return "Новичок Арены";
+  }
+
+  function getEvaChance() {
+    const weatherEva = currentWeather.id === "rain" ? 0.05 : 0;
+    return Math.min(EVA_CAP, (state.stats.eva - 1) * 0.04 + (activeMod.evaBonus || 0) + weatherEva);
+  }
+  function getCritChance() { return Math.min(CRIT_CHANCE_CAP, 0.10 + (state.stats.crit - 1) * 0.04); }
+  function getCritMult() { return 1.75 + Math.max(0, state.stats.crit - 1) * 0.04; }
+  function getAtkPower() {
+    const flat = 12 + (state.level - 1) * 5 + (state.stats.atk - 1) * 4;
+    const mult = Math.pow(1.04, state.stats.atk - 1) * Math.pow(1.06, state.level - 1) * (activeMod.dmgMult || 1);
+    return Math.round(flat * mult);
+  }
+  function calcMaxHp() {
+    const flat = 100 + (state.level - 1) * 35 + (state.stats.hp - 1) * 25;
+    const mult = Math.pow(1.04, state.stats.hp - 1) * Math.pow(1.05, state.level - 1) * (activeMod.hpMult || 1);
+    return Math.round(flat * mult);
+  }
+  function getSkillDamages() {
+    const atk = getAtkPower(), critM = getCritMult();
+    return { jab: atk, jabCrit: Math.round(atk * critM), focus: Math.round(atk * 1.85), focusCrit: Math.round(atk * 1.85 * critM), overdriveCrit: Math.round(atk * 3.1 * critM) };
+  }
+
+  function saveState() {
+    try {
+      state.points = securePoints; state.level = calcLevelByPoints(securePoints);
+      state.pointsSig = computePointsSig(state.points, state.wins, state.level, state.bestCombo);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {}
+  }
+  function validateInput(now) { if (lastHitTs > 0 && now - lastHitTs < 70) { anomalies++; return false; } lastHitTs = now; return true; }
+  function vibrate(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch {} }
+  function showToast(title, icon = "🏆") {
+    const t = document.getElementById("achToast");
+    document.getElementById("achToastIcon").textContent = icon;
+    document.getElementById("achToastTitle").textContent = title;
+    t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2600);
+  }
+  function unlockAchievement(id) {
+    if (state.achievements.includes(id)) return;
+    const ach = ACHIEVEMENTS.find(a => a.id === id); if (!ach) return;
+    state.achievements.push(id); saveState(); renderAchievements(); showToast(ach.title, ach.icon);
+  }
+
+  let secretTapCount = 0, secretTapTimer = null;
+  document.getElementById("pathBadge").addEventListener("click", () => {
+    secretTapCount++; clearTimeout(secretTapTimer);
+    secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 1400);
+    if (secretTapCount >= 5) {
+      secretTapCount = 0;
+      const blob = new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = "looksmaxxing-arena-v4.html";
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast("HTML скачан!", "💾");
+    }
+  });
+
+  let audioCtx = null, bgmTimer = null, bgmStep = 0, usingCustomMp3 = false;
+  const customBgm = document.getElementById("customBgm");
+  function ensureAudio() {
+    if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+  }
+  function playTone(freq, dur, type = "square", vol = 0.08, slideTo = null) {
+    if (!state.musicEnabled || !audioCtx) return;
+    const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = type; osc.frequency.setValueAtTime(freq, now);
+    if (slideTo !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), now + dur);
+    gain.gain.setValueAtTime(vol, now); gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + dur + 0.02);
+  }
+  function playSfx(kind) {
+    ensureAudio(); if (!state.musicEnabled || !audioCtx) return;
+    if (kind === "jab") playTone(260, 0.07, "triangle", 0.12, 110);
+    else if (kind === "perfect") playTone(740, 0.09, "triangle", 0.14, 1120);
+    else if (kind === "crit") playTone(520, 0.09, "sawtooth", 0.1, 880);
+    else if (kind === "guard") playTone(320, 0.08, "sine", 0.11, 520);
+    else if (kind === "parry") playTone(880, 0.08, "square", 0.12, 1320);
+    else if (kind === "dodge") playTone(440, 0.08, "sine", 0.09, 760);
+    else if (kind === "hurt") playTone(170, 0.16, "sawtooth", 0.12, 65);
+    else if (kind === "overdrive") [330,440,554,659,880].forEach((f,i)=>setTimeout(()=>playTone(f,0.12,"square",0.09),i*45));
+    else if (kind === "win") [523,659,784,1046].forEach((f,i)=>setTimeout(()=>playTone(f,0.15,"triangle",0.1),i*80));
+    else if (kind === "lvlup") [440,554,659,880,1108].forEach((f,i)=>setTimeout(()=>playTone(f,0.18,"square",0.09),i*70));
+    else if (kind === "click") playTone(520, 0.04, "triangle", 0.06, 620);
+  }
+  function startFallbackBgm() {
+    if (bgmTimer || usingCustomMp3) return;
+    const lead = [220,0,261.6,293.6,329.6,0,293.6,261.6,196,0,220,261.6,246.9,0,220,196];
+    bgmTimer = setInterval(() => { if (state.musicEnabled && !usingCustomMp3 && audioCtx && audioCtx.state === "running") { const n = lead[bgmStep++ % lead.length]; if (n > 0) playTone(n, 0.12, "square", 0.02); } }, 190);
+  }
+  function startMusic() {
+    ensureAudio(); if (!state.musicEnabled) return;
+    if (customBgm && customBgm.play) { customBgm.volume = 0.65; customBgm.play().then(()=>{usingCustomMp3=true;}).catch(()=>{usingCustomMp3=false;startFallbackBgm();}); }
+    else startFallbackBgm();
+  }
+  function stopMusic() { if (customBgm) customBgm.pause(); }
+
+  function getComboPtsMult() { return 1 + Math.floor(combo / 5) * 0.1; }
+  function awardPoints(delta, multOverride = 1) {
+    if (gameMode === "training") return 0;
+    const prestigeMult = 1 + (state.prestige || 0) * 0.5;
+    const clean = Math.min(350, Math.max(1, Math.floor(delta * getComboPtsMult() * prestigeMult * multOverride)));
+    securePoints = Math.max(0, securePoints + clean); state.points = securePoints;
+    const nextLv = calcLevelByPoints(securePoints);
+    if (nextLv > state.level) {
+      state.level = nextLv; state.sp += 2; playerMaxHp = calcMaxHp(); playerHp = playerMaxHp;
+      playSfx("lvlup"); addLog(`LVL UP! +2 SP`, "crit");
+      if (state.level >= 2) unlockAchievement("rank_sub5");
+      if (state.level >= 7) unlockAchievement("rank_true");
+    }
+    saveState(); return clean;
+  }
+
+  function loadLocalLB() { try { return JSON.parse(localStorage.getItem(LB_KEY) || "[]") || []; } catch { return []; } }
+  function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
+  function renderLeaderboard(rows) {
+    const list = document.getElementById("lbList");
+    list.innerHTML = rows.map((r, i) => `
+      <div class="lb-row ${r.id === "self" ? "me" : ""}" data-idx="${i}">
+        <div class="lb-rank">#${i + 1}</div>
+        <div style="min-width:0;">
+          <div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(r.nick)}</div>
+          <div class="lb-sub">LV.${r.level} • ${escapeHtml(r.rank)}</div>
+          <div class="lb-stats-line">ATK ${r.atk} • CRIT ${r.crit} • EVA ${r.eva} • HP ${r.hp}</div>
+        </div>
+        <div class="lb-pts">${Number(r.points) || 0}</div>
+      </div>`).join("");
+    list.querySelectorAll(".lb-row").forEach((el, idx) => {
+      el.addEventListener("click", () => {
+        const p = rows[idx]; selectedPhantomPlayer = p;
+        document.getElementById("profModalNick").textContent = p.nick;
+        document.getElementById("profModalBody").innerHTML = `
+          <div class="stats-row"><span>Ранг</span><strong>${escapeHtml(p.rank)} (LV.${p.level})</strong></div>
+          <div class="stats-row"><span>Очки</span><span class="ok">${p.points}</span></div>`;
+        document.getElementById("playerProfileModal").classList.add("open");
+      });
+    });
+  }
+  async function pushGlobalScore() {
+    const rankTitle = getRankTitle(state.level, state.gender);
+    const payload = { player_id: PLAYER_ID, nick: (state.nick || "RAW").slice(0,20), gender: state.gender, rank_order: rankOrderValue(rankTitle), rank_title: rankTitle, level: state.level, points: Math.floor(state.points), updated_at: new Date().toISOString() };
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?on_conflict=player_id`, {
+        method: "POST", headers: { "Content-Type": "application/json", "apikey": SUPABASE_ANON_KEY, "Authorization": `Bearer ${SUPABASE_ANON_KEY}`, "Prefer": "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify(payload)
+      });
+      document.getElementById("pushDiag").textContent = res.ok ? "OK (сохранено)" : `err ${res.status}`;
+    } catch { document.getElementById("pushDiag").textContent = "offline"; }
+  }
+  async function pullGlobalLeaderboard(force = false) {
+    const now = Date.now();
+    if (!force && now - lastPullTs < 30000 && globalPlayersCache.length) return globalPlayersCache;
+    lastPullTs = now;
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?select=player_id,nick,gender,rank_order,rank_title,level,points,updated_at&order=rank_order.desc,points.desc&limit=20`, {
+        headers: { "apikey": SUPABASE_ANON_KEY, "Authorization": `Bearer ${SUPABASE_ANON_KEY}` }
+      });
+      if (!res.ok) return null;
+      const rows = await res.json();
+      document.getElementById("serverDiag").textContent = `подключено! игроков: ${rows.length}`;
+      return rows.map(r => ({ id: r.player_id === PLAYER_ID ? "self" : r.player_id, rawPlayerId: r.player_id, nick: r.nick || "RAW", rank: r.rank_title || "Саб-6", level: Number(r.level)||1, points: Number(r.points)||0, atk:1, crit:1, eva:1, hp:1 }));
+    } catch { return null; }
+  }
+  async function syncLeaderboard(forcePull = false) {
+    const selfRow = { id: "self", rawPlayerId: PLAYER_ID, nick: state.nick || "RAW", rank: getRankTitle(state.level, state.gender), level: state.level, points: Math.floor(state.points), atk: state.stats.atk, crit: state.stats.crit, eva: state.stats.eva, hp: state.stats.hp };
+    const localRows = loadLocalLB().filter(x => x.id !== "self"); localRows.push(selfRow);
+    try { localStorage.setItem(LB_KEY, JSON.stringify(localRows)); } catch {}
+    await pushGlobalScore();
+    const remote = await pullGlobalLeaderboard(forcePull);
+    let combined = localRows;
+    if (remote && remote.length) {
+      globalPlayersCache = remote.filter(r => r.id !== "self");
+      const map = new Map(); for (const r of remote) map.set(r.id === "self" ? "self" : r.rawPlayerId, r); map.set("self", selfRow);
+      combined = Array.from(map.values());
+      document.getElementById("lbSourceTag").textContent = "SUPABASE LIVE";
+    }
+    combined.sort((a,b) => (b.points - a.points) || (b.level - a.level));
+    renderLeaderboard(combined.slice(0, 8));
+  }
+
+  // === 16-BIT ПИКСЕЛЬ-АРТ СЦЕНА (ИЗ ОРИГИНАЛЬНОГО КОДА + ПОГОДА + МИМИК/ЗОЛОТО) ===
+  const PIX_W = 320, PIX_H = 140;
+  const canvas = document.getElementById("pixelCanvas");
+  const ctx = canvas.getContext("2d", { alpha: false });
+  ctx.imageSmoothingEnabled = false;
+  function pRect(x, y, w, h, c) { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); }
+
+  function spawnParticles(nx, ny, color, count = 12) {
+    const fx = currentHitFx;
+    const fxColor = fx === 1 ? "#00f5ff" : (fx === 2 ? "#ff6b35" : color);
+    const allowed = Math.min(count, Math.max(0, 40 - particles.length));
+    for (let i = 0; i < allowed; i++) {
+      particles.push({
+        x: nx, y: ny,
+        vx: (Math.random() - 0.5) * 0.6,
+        vy: -Math.random() * 0.6 - 0.15,
+        life: 0.28 + Math.random() * 0.22,
+        color: (fx === 2 && i % 2 === 0) ? "#ffe033" : fxColor,
+        size: fx === 2 ? 3 : 2 + Math.floor(Math.random() * 2),
+        isWeather: false
+      });
+    }
+    if (fx === 1 && lightningBolts.length < 3) lightningBolts.push({ x: Math.round(nx * PIX_W), y: Math.round(ny * PIX_H), life: 0.16 });
+  }
+  function spawnShockwave(nx, ny, color) { if (shockwaves.length < 4) shockwaves.push({ x: nx, y: ny, r: 4, maxR: 28, color, life: 0.2 }); }
+  function spawnSlashArc(x, y, facing, color) { slashArcs.push({ x, y, facing, color, life: 0.14 }); }
+
+  function updateWeatherParticles() {
+    if (currentWeather.id === "clear") return;
+    const weatherCount = particles.filter(p => p.isWeather).length;
+    if (weatherCount < 10 && particles.length < 40) {
+      const col = currentWeather.id === "rain" ? "#74c0fc" : (currentWeather.id === "snow" ? "#ffffff" : (currentWeather.id === "neon_dust" ? "#ff477e" : "#ffe033"));
+      particles.push({
+        x: Math.random(), y: 0.02,
+        vx: currentWeather.id === "rain" ? -0.14 : (Math.random() - 0.5) * 0.08,
+        vy: currentWeather.id === "rain" ? 0.85 : (currentWeather.id === "snow" ? 0.18 : 0.12),
+        life: 1.2, color: col, size: currentWeather.id === "rain" ? 1 : 2, isWeather: true
+      });
+    }
+  }
+
+  const bgCanvas = document.getElementById("sideBgCanvas");
+  const bgCtx = bgCanvas.getContext("2d");
+  let bgOrbs = [];
+  function initSideBg() {
+    bgCanvas.width = Math.max(320, Math.floor(window.innerWidth * 0.65));
+    bgCanvas.height = Math.max(240, Math.floor(window.innerHeight * 0.65));
+    bgOrbs = Array.from({ length: 28 }, (_, i) => ({
+      x: Math.random() < 0.5 ? Math.random() * 0.22 : 0.78 + Math.random() * 0.22,
+      y: Math.random(), vy: 0.03 + Math.random() * 0.05,
+      color: i % 2 === 0 ? "#ffe033" : "#00f5ff"
+    }));
+  }
+  initSideBg();
+  window.addEventListener("resize", initSideBg);
+
+  function renderSideBg(t, dt) {
+    const w = bgCanvas.width, h = bgCanvas.height;
+    bgCtx.clearRect(0, 0, w, h);
+    if (currentWeather.id === "fog") { bgCtx.fillStyle = "rgba(180, 195, 220, 0.10)"; bgCtx.fillRect(0, 0, w, h); }
+    for (const o of bgOrbs) {
+      o.y += (currentWeather.id === "rain" ? o.vy * 4 : -o.vy) * dt;
+      if (o.y > 1.05) o.y = -0.05;
+      if (o.y < -0.05) o.y = 1.05;
+      bgCtx.fillStyle = currentWeather.id === "snow" ? "#ffffff" : o.color;
+      bgCtx.globalAlpha = 0.35;
+      bgCtx.fillRect(Math.round(o.x * w), Math.round(o.y * h), currentWeather.id === "rain" ? 2 : 3, currentWeather.id === "rain" ? 14 : 3);
+    }
+    bgCtx.globalAlpha = 1;
+  }
+
+  function drawArenaStreet(t, floorY) {
+    pRect(0, 0, PIX_W, 30, "#09061a"); pRect(0, 30, PIX_W, 28, "#140e33"); pRect(0, 58, PIX_W, 46, "#21164a");
+    pRect(250, 14, 24, 24, "#d49b00"); pRect(252, 12, 20, 24, "#ffe033");
+    const buildings = [
+      { x: 0, w: 42, h: 72, c: "#181038" }, { x: 46, w: 36, h: 58, c: "#1e1445" },
+      { x: 86, w: 50, h: 80, c: "#140c2e" }, { x: 142, w: 38, h: 54, c: "#1c1240" },
+      { x: 184, w: 56, h: 76, c: "#160e33" }, { x: 244, w: 40, h: 62, c: "#1f1547" },
+      { x: 288, w: 34, h: 68, c: "#150d30" }
+    ];
+    for (const b of buildings) {
+      pRect(b.x, floorY - b.h, b.w, b.h, b.c);
+      for (let wy = floorY - b.h + 6; wy < floorY - 12; wy += 8) {
+        for (let wx = b.x + 5; wx < b.x + b.w - 6; wx += 8) {
+          if (((wx * 3 + wy + Math.floor(t * 1.5)) % 5) === 0) pRect(wx, wy, 4, 4, (wx % 16 === 0) ? "#ffe033" : "#00f5ff");
+        }
+      }
+    }
+    const signOn = Math.floor(t * 4) % 6 !== 0;
+    pRect(96, 36, 30, 12, "#070312"); pRect(97, 37, 28, 10, signOn ? "#ff477e" : "#4a1228");
+    pRect(0, floorY, PIX_W, PIX_H - floorY, "#1f1b2e"); pRect(0, floorY, PIX_W, 3, "#3b3454");
+    for (let x = 0; x < PIX_W; x += 28) pRect(x + 6, floorY + 14, 14, 3, "#ffe033");
+  }
+
+  function drawArenaDungeonMK(t, floorY) {
+    pRect(0, 0, PIX_W, floorY, "#14070e");
+    for (let y = 0; y < floorY; y += 12) pRect(0, y, PIX_W, 1, "#2b0f1c");
+    [60, 160, 260].forEach(ax => {
+      pRect(ax - 28, 22, 56, floorY - 22, "#0b0308");
+      for (let gx = ax - 18; gx <= ax + 18; gx += 9) pRect(gx, 24, 2, floorY - 24, "#241820");
+    });
+    [32, 128, 192, 288].forEach(fx => {
+      const fl = Math.round(Math.sin(t * 14 + fx) * 2);
+      pRect(fx - 4, 44 + fl, 8, 6, "#ff477e"); pRect(fx - 2, 38 - fl, 4, 5, "#ffe033");
+    });
+    pRect(0, floorY, PIX_W, PIX_H - floorY, "#2e1622"); pRect(0, floorY, PIX_W, 3, "#6e2b45");
+  }
+
+  function drawArenaDojo(t, floorY) {
+    pRect(0, 0, PIX_W, 28, "#2b1600"); pRect(0, 28, PIX_W, 28, "#5c2e00"); pRect(0, 56, PIX_W, 48, "#8f4b00");
+    pRect(130, 18, 60, 60, "#ff6b35"); pRect(142, 22, 36, 36, "#ffe033");
+    pRect(26, 20, 10, floorY - 20, "#a8182e"); pRect(284, 20, 10, floorY - 20, "#a8182e");
+    pRect(0, floorY, PIX_W, PIX_H - floorY, "#5e3c1b"); pRect(24, floorY + 3, PIX_W - 48, 12, "#a8182e");
+  }
+
+  function drawPlayer(cx, cy, look, level, facing, isBlocking, isStunned, flash, t, dashAmt = 0, gender = "male", animState = "idle", outlineColor = null) {
+    const p = 2, isFemale = gender === "female", modelId = Number(look.modelId || 0) % 10;
+    const breathe = Math.round(Math.sin(t * 5 + (facing > 0 ? 0 : 2)));
+    const atkPose = dashAmt > 0.15 || animState === "jab" || animState === "crit";
+    const critPose = animState === "crit";
+    const recoilX = animState === "hurt" ? -7 : (critPose ? 6 : 0);
+
+    ctx.save();
+    ctx.translate(Math.round(cx + recoilX * facing), Math.round(cy + breathe));
+    ctx.scale(facing, 1);
+
+    if (outlineColor) {
+      ctx.strokeStyle = outlineColor; ctx.lineWidth = 2;
+      ctx.strokeRect(-12 * p, -20 * p, 24 * p, 30 * p);
+    }
+
+    pRect(-8 * p, 9 * p, 16 * p, 2 * p, "#070312");
+    if (level >= 2 || isBlocking || critPose) {
+      const auraCol = isBlocking ? "#2ef29f" : (critPose ? "#00f5ff" : look.aura);
+      pRect(-10 * p, -18 * p, 20 * p, 1 * p, auraCol);
+    }
+
+    const px = (x, y, w, h, c) => { ctx.fillStyle = flash > 0 ? "#ffffff" : c; ctx.fillRect(Math.round(x * p), Math.round(y * p), Math.round(w * p), Math.round(h * p)); };
+
+    if (modelId === 7) { const wb = Math.round(Math.sin(t * 7)); px(-11, -9 + wb, 5, 3, look.aura); px(-13, -12 + wb, 4, 4, "#ffffff"); }
+    if (modelId === 4) { const cape = Math.round(Math.sin(t * 6)); px(-9, -6, 4, 13 + cape, look.aura); }
+
+    const step = atkPose ? 2 : (animState === "hurt" ? -1 : 0);
+    if (isFemale) {
+      px(-4 - step, 2, 3, 5, "#231a47"); px(1 + step, 2, 3, 5, "#2e225c");
+      px(-5, -6, 10, 4, look.outfit); px(-4, -2, 8, 2, look.skin); px(-5, 0, 10, 2, "#1c133b");
+    } else {
+      px(-5 - step, 2, 4, 5, "#1b143b"); px(1 + step, 2, 4, 5, "#251c52");
+      px(-6, -6, 12, 8, look.outfit); px(-1, 1, 3, 1, "#ffe033");
+    }
+    if (modelId === 1) { px(-8, -7, 3, 3, look.aura); px(5, -7, 3, 3, look.aura); }
+    if (modelId === 3) { px(-5, -7, 10, 2, "#ff477e"); }
+    if (modelId === 6) { px(-4, -7, 8, 2, "#ffffff"); }
+
+    const gloveCol = modelId === 5 ? "#ff477e" : look.skin;
+    if (atkPose) {
+      const reach = critPose ? 11 : 8;
+      px(4, -5, reach, 3, look.outfit); px(4 + reach, -5, 3, 3, gloveCol);
+    } else if (isBlocking) {
+      px(5, -6, 3, 6, look.outfit); px(6, -8, 3, 3, gloveCol);
+    } else {
+      const armSwing = Math.round(Math.sin(t * 5));
+      px(isFemale ? 5 : 6, -5 + armSwing, 3, 5, look.outfit);
+    }
+
+    const jaw = isFemale ? 0 : (level >= 3 || modelId === 1 ? 1 : 0);
+    px(-5 - jaw, -16, 10 + jaw * 2, 8, look.skin);
+    px(1, -13, 3, 1, "#110a24"); px(2, -12, 2, 1, level >= 5 ? "#00f5ff" : "#110a24");
+
+    if (modelId === 2) px(-3, -13, 8, 2, "#00f5ff");
+    else if (modelId === 3) px(-5, -11, 10, 3, "#110a24");
+    else if (modelId === 5) px(-6, -15, 12, 1, "#ff477e");
+    else if (modelId === 6) px(1, -13, 3, 3, "#ffe033");
+
+    px(-6, -18, 12, 2, look.hair); px(-5, -19, 10, 1, look.hair);
+    if (modelId === 8) px(-2, -23, 4, 4, "#ff477e");
+    else if (modelId === 9) { px(-5, -22, 2, 3, look.aura); px(3, -22, 2, 3, look.aura); }
+    else if (isFemale && look.hairStyle === 2) { px(-7, -17, 2, 12, look.hair); px(4, -17, 2, 10, look.hair); }
+    else if (!isFemale && look.hairStyle === 2) { px(-7, -17, 2, 8, look.hair); }
+
+    if (level >= 7) {
+      px(-4, -22, 8, 2, "#ffe033"); px(-1, -25, 2, 3, "#ffe033");
+    }
+    if (isBlocking) { px(11, -15, 2, 20, "#2ef29f"); px(13, -12, 2, 14, "#a8ffdf"); }
+    if (isStunned) { px(-4 + Math.round(Math.sin(t * 12) * 3), -22, 2, 2, "#ffe033"); px(2 + Math.round(Math.cos(t * 12) * 3), -22, 2, 2, "#ffe033"); }
+    ctx.restore();
+  }
+
+  function drawBotEnemy(cx, cy, enemy, isStunned, flash, t, dashAmt = 0, animState = "idle") {
+    if (enemy.isMimic) {
+      drawPlayer(cx, cy, enemy.look, enemy.level, -1, false, isStunned, flash, t, dashAmt, state.gender, animState, "#ff2a4b");
+      return;
+    }
+    const p = 2, look = enemy.look, type = enemy.botType || "golem", variant = enemy.botVariant || 0;
+    const breathe = Math.round(Math.sin(t * 4.5 + variant));
+    const atkPose = dashAmt > 0.15 || animState === "jab";
+    const windup = enemyWarning && !isStunned && !atkPose;
+    const recoilX = animState === "hurt" ? -7 : (windup ? -4 : 0);
+
+    ctx.save();
+    ctx.translate(Math.round(cx + recoilX * -1), Math.round(cy + breathe + (windup ? 2 : 0)));
+    ctx.scale(-1, 1);
+
+    if (enemy.isGolden) {
+      ctx.strokeStyle = "#ffe033"; ctx.lineWidth = 2;
+      ctx.strokeRect(-13 * p, -20 * p, 26 * p, 30 * p);
+    }
+
+    pRect(-9 * p, 9 * p, 18 * p, 2 * p, "#070312");
+    const px = (x, y, w, h, c) => { ctx.fillStyle = flash > 0 ? "#ffffff" : c; ctx.fillRect(Math.round(x * p), Math.round(y * p), Math.round(w * p), Math.round(h * p)); };
+    const body = enemy.isGolden ? "#b8860b" : look.outfit;
+    const acc = enemy.isGolden ? "#ffe033" : (bossPhase2 ? "#ff477e" : look.aura);
+    const eye = enemy.isGolden ? "#ffffff" : ((bossPhase2 || windup) ? "#ff477e" : (look.eye || "#ffe033"));
+
+    if (type === "golem") {
+      px(-6, 3, 5, 6, body); px(2, 3, 5, 6, body); px(-8, -9, 16, 12, body); px(-7, -8, 14, 2, acc);
+      px(-10, -7, 3, 9, acc); px(atkPose ? 7 : 8, -7, atkPose ? 7 : 3, 9, body);
+      px(-5, -16, 10, 7, body); px(0, -14, 4, 2, eye);
+    } else if (type === "shadow") {
+      const hover = Math.round(Math.sin(t * 6) * 2); ctx.translate(0, hover);
+      px(-7, -4, 14, 11, body); px(-6, -15, 12, 11, "#120a24"); px(-1, -12, 3, 2, eye);
+    } else if (type === "mech") {
+      px(-5, 3, 4, 6, "#222"); px(2, 3, 4, 6, "#222"); px(-7, -8, 14, 11, body); px(-6, -15, 12, 7, "#2a2a3d"); px(-1, -13, 6, 2, eye);
+    } else if (type === "demon") {
+      px(-5, 2, 4, 7, body); px(2, 2, 4, 7, body); px(-7, -7, 14, 9, body); px(-6, -16, 12, 9, body);
+      px(-5, -21, 2, 5, acc); px(3, -21, 2, 5, acc); px(-2, -13, 3, 2, eye);
+    } else {
+      px(-5, 2, 4, 7, "#111"); px(2, 2, 4, 7, acc); px(-6, -8, 12, 10, body); px(-6, -16, 12, 8, "#1e1e2e"); px(0, -14, 5, 2, eye);
+    }
+
+    if (isStunned) { px(-4 + Math.round(Math.sin(t * 12) * 3), -22, 2, 2, "#ffe033"); px(2 + Math.round(Math.cos(t * 12) * 3), -22, 2, 2, "#ffe033"); }
+    ctx.restore();
+  }
+
+  function drawPixelHud() {
+    const pRatio = Math.max(0, Math.min(1, playerHp / Math.max(1, playerMaxHp)));
+    const eRatio = currentEnemy.isDummy ? 1 : Math.max(0, Math.min(1, enemyHp / Math.max(1, enemyMaxHp)));
+    pRect(6, 6, 102, 11, "#070312"); pRect(8, 8, Math.round(98 * pRatio), 7, pRatio > 0.35 ? "#2ef29f" : "#ff477e");
+    pRect(6, 18, 72, 5, "#070312"); pRect(7, 19, Math.round(70 * (charge / 100)), 3, charge >= 100 ? "#ffe033" : "#7b61ff");
+    pRect(PIX_W - 108, 6, 102, 11, "#070312");
+    const eFill = Math.round(98 * eRatio);
+    pRect(PIX_W - 106 + (98 - eFill), 8, eFill, 7, currentEnemy.isBoss ? "#ff477e" : "#ffe033");
+    if (combo > 0) { ctx.font = "bold 9px monospace"; ctx.textAlign = "center"; ctx.fillStyle = "#ffe033"; ctx.fillText(`x${combo}`, PIX_W / 2, 14); }
+    if (pixelCallout) { ctx.font = "bold 11px monospace"; ctx.textAlign = "center"; ctx.fillStyle = "#000"; ctx.fillText(pixelCallout.text, PIX_W / 2 + 1, 43); ctx.fillStyle = pixelCallout.color; ctx.fillText(pixelCallout.text, PIX_W / 2, 42); }
+  }
+
+  function renderPixelScene(t, dt) {
+    ctx.imageSmoothingEnabled = false;
+    const floorY = 104;
+    if (currentArenaBg === 1) drawArenaDungeonMK(t, floorY);
+    else if (currentArenaBg === 2) drawArenaDojo(t, floorY);
+    else drawArenaStreet(t, floorY);
+
+    const pX = Math.round(92 + playerDash * 78);
+    const eX = Math.round(228 - enemyDash * 78);
+    const fY = floorY - 22;
+
+    const effectiveAura = (state.nick || "").trim().toUpperCase() === "RAW" ? "#ffe033" : state.look.aura;
+    drawPlayer(pX, fY, { ...state.look, aura: effectiveAura }, state.level, 1, guardTimer > 0, false, hitFlashP, t, playerDash, state.gender, playerAnim);
+    if (currentEnemy.isRealPlayer) {
+      drawPlayer(eX, fY, currentEnemy.look, currentEnemy.level, -1, false, enemyStunTimer > 0, hitFlashE, t, enemyDash, "male", enemyAnim);
+    } else {
+      drawBotEnemy(eX, fY, currentEnemy, enemyStunTimer > 0, hitFlashE, t, enemyDash, enemyAnim);
+    }
+
+    if (currentWeather.id === "fog") { ctx.fillStyle = "rgba(210, 220, 240, 0.16)"; ctx.fillRect(0, 0, PIX_W, PIX_H); }
+
+    for (let i = slashArcs.length - 1; i >= 0; i--) {
+      const sa = slashArcs[i]; sa.life -= dt; if (sa.life <= 0) { slashArcs.splice(i, 1); continue; }
+      pRect(sa.x, sa.y - 14, 4, 28, sa.color);
+    }
+    for (let i = lightningBolts.length - 1; i >= 0; i--) {
+      const lb = lightningBolts[i]; lb.life -= dt; if (lb.life <= 0) { lightningBolts.splice(i, 1); continue; }
+      pRect(lb.x - 1, 10, 5, lb.y, "#00f5ff"); pRect(lb.x, 10, 2, lb.y, "#ffffff");
+    }
+    for (let i = shockwaves.length - 1; i >= 0; i--) {
+      const sw = shockwaves[i]; sw.life -= dt; sw.r += (sw.maxR / 0.2) * dt; if (sw.life <= 0) { shockwaves.splice(i, 1); continue; }
+      const r = Math.round(sw.r), sx = Math.round(sw.x * PIX_W), sy = Math.round(sw.y * PIX_H);
+      pRect(sx - r, sy - r, r * 2, 2, sw.color); pRect(sx - r, sy + r, r * 2, 2, sw.color);
+    }
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const pt = particles[i]; pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.life -= dt;
+      if (pt.life <= 0 || pt.y > 1) { particles.splice(i, 1); continue; }
+      pRect(pt.x * PIX_W, pt.y * PIX_H, pt.size, pt.size, pt.color);
+    }
+    if (floatingEmoji) { ctx.font = "12px sans-serif"; ctx.textAlign = "center"; ctx.fillText(floatingEmoji.text, pX, fY - 46); }
+    drawPixelHud();
+  }
+
+  function showEmoji(text) { floatingEmoji = { text, timer: 0.9 }; }
+  function showPixelCallout(text, color) { pixelCallout = { text, color, timer: 0.85 }; }
+
+  function rollArenaModifier() {
+    currentArenaBg = Math.floor(Math.random() * 3);
+    currentHitFx = Math.floor(Math.random() * 3);
+    currentWeather = WEATHER_TYPES[Math.floor(Math.random() * WEATHER_TYPES.length)];
+    stormTimer = 0;
+    if (gameMode === "training") { activeMod = ARENA_MODIFIERS[0]; return; }
+    activeMod = ARENA_MODIFIERS[Math.floor(Math.random() * ARENA_MODIFIERS.length)];
+    playerMaxHp = calcMaxHp(); playerHp = Math.min(playerHp, playerMaxHp);
+  }
+
   const BOT_BODY_TYPES = ["golem", "shadow", "mech", "demon", "cyber"];
   const BOT_THEMES = [
     { prefix: "Кортизол", body: "#3b235a", accent: "#ff477e", eye: "#ffe033" },
@@ -1712,1089 +1950,359 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   const BOT_TITLES = ["Тень", "Голем", "Дрон", "Фантом", "Зверь"];
 
   function buildMobEnemy(lvl) {
+    if (gameMode === "training") {
+      return { isRealPlayer: false, isBoss: false, isDummy: true, botVariant: 0, botType: "golem", id: "dummy", nick: "Манекен", rank: "DUMMY", level: lvl, hp: 999999, atk: 0, intentSpeed: 0.22, look: { skin: "#3b3b5c", hair: "#ffe033", outfit: "#2c2c44", aura: "#00f5ff", eye: "#2ef29f" } };
+    }
     const r = RANKS[Math.min(RANKS.length - 1, Math.max(0, lvl - 1))];
-    // С шансом 22% появляется пародийный БОСС
-    if (Math.random() < 0.22) {
+    const wave = Math.max(0, state.wins + (gameMode === "raid" ? raidWave * 3 : 0));
+    const waveMult = Math.pow(1.06, Math.min(wave, 80)) + Math.max(0, wave - 80) * 0.08;
+
+    if (gameMode === "bossrush") {
+      const tpl = bossRushQueue[bossRushIndex % bossRushQueue.length] || BOSS_TEMPLATES[0];
+      return { isRealPlayer: false, isBoss: true, botVariant: 40 + bossRushIndex, botType: tpl.type, id: "rush_" + bossRushIndex, nick: tpl.name, rank: "БОСС-РАШ", level: r.level + 1, hp: Math.round(r.hp * 1.5 * waveMult), atk: Math.round(r.atk * 1.2), intentSpeed: Math.min(0.85, r.intentSpeed * 1.08), look: { skin: tpl.body, hair: tpl.acc, outfit: tpl.body, aura: tpl.acc, eye: tpl.eye } };
+    }
+    if (shadowRawSpawned) {
+      shadowRawSpawned = false;
+      return { isRealPlayer: false, isBoss: true, isShadowRaw: true, botVariant: 49, botType: "shadow", id: "shadow_raw", nick: "Тень RAW", rank: "ПАСХАЛКА", level: 7, hp: Math.round(r.hp * 2.1), atk: Math.round(r.atk * 1.4), intentSpeed: 0.65, look: { ...state.look, aura: "#ffe033" } };
+    }
+    const isBoss = (gameMode === "raid" && raidWave === 5) || Math.random() < 0.22;
+    if (isBoss) {
       const bIdx = Math.floor(Math.random() * BOSS_TEMPLATES.length);
       const b = BOSS_TEMPLATES[bIdx];
-      return {
-        isRealPlayer: false,
-        isBoss: true,
-        botVariant: 40 + bIdx,
-        botType: b.type,
-        id: "boss_" + bIdx + "_" + Math.random().toString(36).slice(2, 6),
-        nick: b.name,
-        rank: "БОСС",
-        level: r.level + 1,
-        hp: Math.round(r.hp * 1.65),
-        atk: Math.round(r.atk * 1.25),
-        intentSpeed: r.intentSpeed * 1.08,
-        look: { skin: b.body, hair: b.acc, outfit: b.body, aura: b.acc, eye: b.eye, hairStyle: 1 }
-      };
+      return { isRealPlayer: false, isBoss: true, botVariant: 40 + bIdx, botType: b.type, id: "boss_" + bIdx, nick: b.name, rank: "БОСС", level: r.level + 1 + Math.floor(wave / 10), hp: Math.round(r.hp * 1.65 * waveMult), atk: Math.round(r.atk * 1.25 * (1 + wave * 0.04)), intentSpeed: Math.min(0.85, r.intentSpeed * 1.08), look: { skin: b.body, hair: b.acc, outfit: b.body, aura: b.acc, eye: b.eye } };
     }
-    const variantId = Math.floor(Math.random() * 50); // 0..49
+    const roll = Math.random();
+    if (roll < 0.08) {
+      return { isRealPlayer: false, isBoss: false, isMimic: true, botVariant: 0, botType: "shadow", id: "mimic_" + Date.now(), nick: `Мимик ${state.nick}`, rank: "МИМИК", level: r.level, hp: Math.round(r.hp * 1.25 * waveMult), atk: Math.round(r.atk * 1.15), intentSpeed: r.intentSpeed, look: { ...state.look } };
+    }
+    if (roll < 0.11) {
+      goldenEscapeTimer = 8.0;
+      return { isRealPlayer: false, isBoss: false, isGolden: true, botVariant: 0, botType: "golem", id: "golden_" + Date.now(), nick: "Золотой Мог", rank: "ЗОЛОТО", level: r.level, hp: Math.round(r.hp * 0.9 * waveMult), atk: Math.round(r.atk * 0.8), intentSpeed: r.intentSpeed, look: { skin: "#b8860b", hair: "#ffe033", outfit: "#b8860b", aura: "#ffe033", eye: "#ffffff" } };
+    }
+    const variantId = Math.floor(Math.random() * 50);
     const typeIdx = variantId % 5;
-    const themeIdx = Math.floor(variantId / 5) % 10;
-    const bodyType = BOT_BODY_TYPES[typeIdx];
-    const theme = BOT_THEMES[themeIdx];
-    return {
-      isRealPlayer: false,
-      botVariant: variantId,
-      botType: bodyType,
-      id: "mob_" + variantId + "_" + Math.random().toString(36).slice(2, 6),
-      nick: `${theme.prefix}-${BOT_TITLES[typeIdx]} #${variantId + 1}`,
-      rank: r.name,
-      level: r.level,
-      hp: r.hp,
-      atk: r.atk,
-      intentSpeed: r.intentSpeed,
-      look: { skin: theme.body, hair: theme.accent, outfit: theme.body, aura: theme.accent, eye: theme.eye, hairStyle: typeIdx % 3 }
-    };
+    const theme = BOT_THEMES[Math.floor(variantId / 5) % 10];
+    return { isRealPlayer: false, botVariant: variantId, botType: BOT_BODY_TYPES[typeIdx], id: "mob_" + variantId, nick: `${theme.prefix}-${BOT_TITLES[typeIdx]} #${variantId + 1}`, rank: r.name, level: r.level + Math.floor(wave / 10), hp: Math.round(r.hp * waveMult), atk: Math.round(r.atk * (1 + wave * 0.04)), intentSpeed: Math.min(0.8, r.intentSpeed), look: { skin: theme.body, hair: theme.accent, outfit: theme.body, aura: theme.accent, eye: theme.eye, hairStyle: typeIdx % 3 } };
   }
+
   function buildRealPlayerEnemy(p) {
     const lvl = Math.min(RANKS.length, Math.max(1, Number(p.level) || 1));
     const r = RANKS[lvl - 1];
-    return {
-      isRealPlayer: true,
-      id: p.id, nick: p.nick || "Player", rank: p.rank || r.name, level: lvl,
-      hp: Math.round(r.hp * 1.05), atk: Math.round(r.atk * 1.05), intentSpeed: r.intentSpeed,
-      look: { skin: "#e0c4a8", hair: "#1a1a2e", outfit: "#00b4d8", aura: "#00f5ff", hairStyle: 1 }
-    };
+    return { isRealPlayer: true, id: p.id, nick: p.nick || "Player", rank: p.rank || r.name, level: lvl, hp: Math.round(r.hp * 1.05), atk: Math.round(r.atk * 1.05), intentSpeed: r.intentSpeed, look: { skin: "#e0c4a8", hair: "#1a1a2e", outfit: "#00b4d8", aura: "#00f5ff" } };
   }
 
   let currentEnemy = buildMobEnemy(state.level);
-  let enemyMaxHp = currentEnemy.hp;
-  let enemyHp = enemyMaxHp;
+  let enemyMaxHp = currentEnemy.hp, enemyHp = enemyMaxHp;
 
-  function saveState() {
-    try {
-      state.points = securePoints;
-      state.level = calcLevelByPoints(securePoints);
-      state.pointsSig = computePointsSig(state.points, state.wins, state.level);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {}
-  }
-  function validateInput(now) {
-    if (lastHitTs > 0 && now - lastHitTs < 70) { anomalies++; return false; }
-    lastHitTs = now;
-    return true;
-  }
-
-  function showToast(title, icon = "🏆") {
-    const toast = document.getElementById("achToast");
-    document.getElementById("achToastIcon").textContent = icon;
-    document.getElementById("achToastTitle").textContent = title;
-    toast.classList.add("show");
-    setTimeout(() => toast.classList.remove("show"), 2600);
-  }
-
-  function renderAchievements() {
-    const grid = document.getElementById("achGrid");
-    grid.innerHTML = ACHIEVEMENTS.map(a => {
-      const done = state.achievements.includes(a.id);
-      return `<div class="ach-item ${done ? "unlocked" : ""}">
-        <div class="ach-icon">${done ? a.icon : "🔒"}</div>
-        <div><div class="ach-title">${a.title}</div><div class="ach-desc">${a.desc}</div></div>
-      </div>`;
-    }).join("");
-    document.getElementById("achCountLabel").textContent = `${state.achievements.length} / ${ACHIEVEMENTS.length}`;
-  }
-  function unlockAchievement(id) {
-    if (state.achievements.includes(id)) return;
-    const ach = ACHIEVEMENTS.find(a => a.id === id);
-    if (!ach) return;
-    state.achievements.push(id);
-    saveState();
-    renderAchievements();
-    showToast(ach.title, ach.icon);
-  }
-
-  // === СКРЫТАЯ КНОПКА СКАЧИВАНИЯ HTML (5 ТАПОВ ПО ТЕГУ TRUE ADAM / TRUE EVA) ===
-  let secretTapCount = 0;
-  let secretTapTimer = null;
-  document.getElementById("pathBadge").addEventListener("click", () => {
-    secretTapCount++;
-    clearTimeout(secretTapTimer);
-    secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 1400);
-    if (secretTapCount >= 5) {
-      secretTapCount = 0;
-      const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "looksmaxxing-arena-v2_1.html";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
-      showToast("HTML скачан в Загрузки!", "💾");
-    }
-  });
-
-  // === ЗВУК: РЕАЛЬНЫЙ ТРЕК music.mp3 + РЕЗЕРВНЫЙ 16-BIT БИТ + SFX ===
-  let audioCtx = null;
-  let bgmTimer = null;
-  let bgmStep = 0;
-  let usingCustomMp3 = false;
-  const customBgm = document.getElementById("customBgm");
-
-  function ensureAudio() {
-    if (!audioCtx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) audioCtx = new AC();
-    }
-    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-  }
-
-  function playTone(freq, dur, type = "square", vol = 0.08, slideTo = null) {
-    if (!state.musicEnabled || !audioCtx) return;
-    const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, now);
-    if (slideTo !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), now + dur);
-    gain.gain.setValueAtTime(vol, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start(now);
-    osc.stop(now + dur + 0.02);
-  }
-
-  function playSfx(kind) {
-    ensureAudio();
-    if (!state.musicEnabled || !audioCtx) return;
-    if (kind === "jab") {
-      playTone(260, 0.07, "triangle", 0.12, 110);
-      playTone(420, 0.05, "square", 0.05, 180);
-    } else if (kind === "crit") {
-      playTone(520, 0.09, "sawtooth", 0.1, 880);
-      setTimeout(() => playTone(780, 0.14, "square", 0.08, 320), 40);
-    } else if (kind === "guard") {
-      playTone(320, 0.08, "sine", 0.11, 520);
-    } else if (kind === "parry") {
-      playTone(660, 0.08, "square", 0.12, 990);
-      setTimeout(() => playTone(990, 0.18, "triangle", 0.12, 1320), 60);
-    } else if (kind === "dodge") {
-      playTone(440, 0.08, "sine", 0.09, 760);
-    } else if (kind === "hurt") {
-      playTone(170, 0.16, "sawtooth", 0.12, 65);
-    } else if (kind === "overdrive") {
-      [330, 440, 554, 659, 880].forEach((f, idx) => setTimeout(() => playTone(f, 0.12, "square", 0.09, f * 1.15), idx * 45));
-    } else if (kind === "win") {
-      [523, 659, 784, 1046].forEach((f, idx) => setTimeout(() => playTone(f, 0.15, "triangle", 0.1), idx * 80));
-    } else if (kind === "lvlup") {
-      [440, 554, 659, 880, 1108].forEach((f, idx) => setTimeout(() => playTone(f, 0.18, "square", 0.09), idx * 70));
-    } else if (kind === "click") {
-      playTone(520, 0.04, "triangle", 0.06, 620);
+  function recordMimicAction(act) {
+    mimicActionBuffer[mimicBufferIdx % 3] = act; mimicBufferIdx++;
+    if (currentEnemy.isMimic && !mimicPendingAction) {
+      const last = mimicActionBuffer[(mimicBufferIdx - 1) % 3];
+      if (last) { mimicPendingAction = last; mimicReplayTimer = 0.5; }
     }
   }
+  function pickEnemyPattern() { enemyPattern = ["jab", "heavy", "combo", "dash"][Math.floor(Math.random() * 4)]; }
 
-  function startFallbackBgm() {
-    if (bgmTimer || usingCustomMp3) return;
-    const lead = [220, 0, 261.6, 293.6, 329.6, 0, 293.6, 261.6, 196, 0, 220, 261.6, 246.9, 0, 220, 196];
-    const bass = [110, 110, 130.8, 130.8, 98, 98, 123.5, 110];
-    bgmTimer = setInterval(() => {
-      if (!state.musicEnabled || usingCustomMp3 || !audioCtx || audioCtx.state !== "running") return;
-      const n = lead[bgmStep % lead.length];
-      if (n > 0) playTone(n, 0.12, "square", 0.022);
-      if (bgmStep % 2 === 0) playTone(bass[(bgmStep / 2) % bass.length], 0.22, "triangle", 0.036);
-      bgmStep++;
-    }, 190);
-  }
-
-  function startMusic() {
-    ensureAudio();
-    if (!state.musicEnabled) return;
-    if (customBgm && customBgm.play) {
-      customBgm.volume = 0.65;
-      customBgm.play().then(() => {
-        usingCustomMp3 = true;
-      }).catch(() => {
-        usingCustomMp3 = false;
-        startFallbackBgm();
-      });
-    } else {
-      startFallbackBgm();
-    }
-  }
-
-  function stopMusic() {
-    if (customBgm) customBgm.pause();
-  }
-
-  window.addEventListener("pointerdown", () => { if (state.musicEnabled) startMusic(); }, { once: true });
-  window.addEventListener("keydown", () => { if (state.musicEnabled) startMusic(); }, { once: true });
-
-  function awardPoints(delta) {
-    // Защита от искусственно огромного прироста за 1 вызов
-    const clean = Math.min(350, Math.max(1, Math.floor(delta)));
-    securePoints = Math.max(0, securePoints + clean);
-    state.points = securePoints;
-    const nextLv = calcLevelByPoints(securePoints);
-    if (nextLv > state.level) {
-      state.level = nextLv;
-      state.sp += 2;
-      playerMaxHp = calcMaxHp();
-      playerHp = playerMaxHp;
-      playSfx("lvlup");
-      addLog(`LVL UP! Новое звание: ${getRankTitle(state.level, state.gender)} (+2 SP)`, "crit");
-      if (state.level >= 2) unlockAchievement("rank_sub5");
-      if (state.level >= 7) unlockAchievement("rank_true");
-    }
-    saveState();
-    syncLeaderboard();
-    return clean;
-  }
-
-  // === SUPABASE LEADERBOARD ===
-  function setServerDiag(msg, color = "var(--muted)") {
-    const el = document.getElementById("serverDiag");
-    if (el) { el.textContent = msg; el.style.color = color; }
-  }
-  function setPushDiag(msg, color = "var(--muted)") {
-    const el = document.getElementById("pushDiag");
-    if (el) { el.textContent = msg; el.style.color = color; }
-  }
-  function loadLocalLB() {
-    try { return JSON.parse(localStorage.getItem(LB_KEY) || "[]") || []; } catch { return []; }
-  }
-  async function pushGlobalScore() {
-    const rankTitle = getRankTitle(state.level, state.gender);
-    try {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?on_conflict=player_id`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": SUPABASE_ANON_KEY,
-          "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
-          "Prefer": "resolution=merge-duplicates,return=minimal"
-        },
-        body: JSON.stringify({
-          player_id: PLAYER_ID,
-          nick: (state.nick || "RAW").slice(0, 20),
-          gender: state.gender === "female" ? "female" : "male",
-          rank_order: rankOrderValue(rankTitle),
-          rank_title: rankTitle,
-          level: state.level,
-          points: Math.max(0, Math.floor(state.points)),
-          updated_at: new Date().toISOString()
-        })
-      });
-      if (res.ok) {
-        setPushDiag("OK (сохранено)", "var(--ok)");
-        return true;
-      } else {
-        const txt = await res.text();
-        setPushDiag(`ошибка ${res.status}: ${txt.slice(0, 80)}`, "var(--danger)");
-        return false;
-      }
-    } catch (e) {
-      setPushDiag("нет связи", "var(--danger)");
-      return false;
-    }
-  }
-  async function pullGlobalLeaderboard() {
-    try {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?select=player_id,nick,gender,rank_order,rank_title,level,points&order=rank_order.desc,points.desc&limit=20`, {
-        headers: { "apikey": SUPABASE_ANON_KEY, "Authorization": `Bearer ${SUPABASE_ANON_KEY}` }
-      });
-      if (!res.ok) { setServerDiag(`ошибка (${res.status})`, "var(--danger)"); return null; }
-      const rows = await res.json();
-      setServerDiag(`подключено! игроков: ${rows.length}`, "var(--ok)");
-      return rows.map(r => ({
-        id: r.player_id === PLAYER_ID ? "self" : r.player_id,
-        rawPlayerId: r.player_id, nick: r.nick || "RAW", gender: r.gender,
-        rank: r.rank_title || "Саб-6", level: Number(r.level) || 1,
-        points: Math.max(0, Math.floor(Number(r.points) || 0))
-      }));
-    } catch { setServerDiag("нет связи", "var(--danger)"); return null; }
-  }
-  async function syncLeaderboard() {
-    const selfRow = {
-      id: "self", rawPlayerId: PLAYER_ID, nick: state.nick || "RAW",
-      gender: state.gender, rank: getRankTitle(state.level, state.gender),
-      level: state.level, points: Math.max(0, Math.floor(state.points))
-    };
-    let localRows = loadLocalLB().filter(x => x.id !== "self");
-    localRows.push(selfRow);
-    try { localStorage.setItem(LB_KEY, JSON.stringify(localRows)); } catch {}
-    await pushGlobalScore();
-    const remoteRows = await pullGlobalLeaderboard();
-    const lbTag = document.getElementById("lbSourceTag");
-    let combined = localRows;
-    if (remoteRows && remoteRows.length > 0) {
-      globalPlayersCache = remoteRows.filter(r => r.id !== "self");
-      const map = new Map();
-      for (const r of remoteRows) map.set(r.id === "self" ? "self" : r.rawPlayerId, r);
-      map.set("self", selfRow);
-      combined = Array.from(map.values());
-      lbTag.textContent = "SUPABASE LIVE";
-      lbTag.style.color = "var(--ok)";
-    } else {
-      lbTag.textContent = "LOCAL";
-      lbTag.style.color = "var(--gold)";
-    }
-    combined.sort((a, b) => (b.points - a.points) || (b.level - a.level));
-    renderLeaderboard(combined.slice(0, 8));
-  }
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-  }
-  function renderLeaderboard(rows) {
-    document.getElementById("lbList").innerHTML = rows.map((r, i) => `
-      <div class="lb-row ${r.id === "self" ? "me" : ""}">
-        <div class="lb-rank">#${i + 1}</div>
-        <div style="min-width:0;">
-          <div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(r.nick)}</div>
-          <div class="lb-sub">LV.${r.level} • ${escapeHtml(r.rank)}</div>
-        </div>
-        <div class="lb-pts">${Number(r.points) || 0}</div>
-      </div>
-    `).join("");
-  }
-
-  // === ПИКСЕЛЬ-АРТ СЦЕНА ===
-  const canvas = document.getElementById("pixelCanvas");
-  const ctx = canvas.getContext("2d");
-  function resizeCanvas() {
-    const rect = canvas.parentElement.getBoundingClientRect();
-    canvas.width = Math.max(320, Math.floor(rect.width));
-    canvas.height = Math.max(150, Math.floor(rect.height));
-  }
-  resizeCanvas();
-  window.addEventListener("resize", resizeCanvas);
-
-  function spawnParticles(nx, ny, color, count = 12) {
-    const allowed = Math.min(count, 40 - particles.length);
-    for (let i = 0; i < allowed; i++) {
-      particles.push({
-        x: nx, y: ny,
-        vx: (Math.random() - 0.5) * 0.45,
-        vy: -Math.random() * 0.5 - 0.1,
-        life: 0.32 + Math.random() * 0.22,
-        maxLife: 0.54,
-        color,
-        size: 3 + Math.random() * 2.5
-      });
-    }
-  }
-
-  // === АНИМИРОВАННЫЙ ФОН ПО БОКАМ САЙТА ===
-  const bgCanvas = document.getElementById("sideBgCanvas");
-  const bgCtx = bgCanvas.getContext("2d");
-  let bgOrbs = [];
-
-  function initSideBg() {
-    bgCanvas.width = Math.max(320, Math.floor(window.innerWidth * 0.65));
-    bgCanvas.height = Math.max(240, Math.floor(window.innerHeight * 0.65));
-    bgOrbs = [];
-    const count = Math.min(36, Math.max(18, Math.floor(window.innerWidth / 52)));
-    for (let i = 0; i < count; i++) {
-      const side = Math.random() < 0.5 ? (Math.random() * 0.22) : (0.78 + Math.random() * 0.22);
-      bgOrbs.push({
-        x: side,
-        y: Math.random(),
-        vy: 0.025 + Math.random() * 0.055,
-        size: 2 + Math.floor(Math.random() * 3),
-        color: i % 3 === 0 ? "#ffe033" : (i % 3 === 1 ? "#7b61ff" : "#00f5ff"),
-        phase: Math.random() * Math.PI * 2,
-        isLine: i % 5 === 0
-      });
-    }
-  }
-  initSideBg();
-  window.addEventListener("resize", initSideBg);
-
-  function renderSideBg(t, dt) {
-    const w = bgCanvas.width;
-    const h = bgCanvas.height;
-    bgCtx.clearRect(0, 0, w, h);
-
-    for (const o of bgOrbs) {
-      o.y -= o.vy * dt;
-      if (o.y < -0.06) {
-        o.y = 1.06;
-        o.x = Math.random() < 0.5 ? (Math.random() * 0.22) : (0.78 + Math.random() * 0.22);
-      }
-      const px = o.x * w + Math.sin(t * 1.4 + o.phase) * 14;
-      const py = o.y * h;
-      const alpha = 0.22 + 0.35 * (0.5 + 0.5 * Math.sin(t * 2.2 + o.phase));
-
-      bgCtx.fillStyle = o.color;
-      bgCtx.globalAlpha = alpha;
-      if (o.isLine) {
-        bgCtx.fillRect(px, py, 2, 26 + o.size * 5);
-      } else {
-        bgCtx.fillRect(Math.round(px), Math.round(py), o.size, o.size);
-        bgCtx.globalAlpha = alpha * 0.35;
-        bgCtx.fillRect(Math.round(px) - 2, Math.round(py) - 2, o.size + 4, o.size + 4);
-      }
-    }
-    bgCtx.globalAlpha = 1;
-  }
-
-  function drawPixelFighter(cx, cy, look, level, facing, isBlocking, isStunned, flash, t, dashAmt = 0, gender = "male", animState = "idle") {
-    const p = 3;
-    const isFemale = gender === "female";
-    const modelId = Number(look.modelId || 0) % 10;
-    const breathe = Math.round(Math.sin(t * 5 + (facing > 0 ? 0 : 2)) * 1.2);
-    const hurtTilt = animState === "hurt" ? -0.18 : 0;
-    const atkPose = dashAmt > 0.15 || animState === "jab" || animState === "crit";
-    const critPose = animState === "crit";
-    const recoilX = animState === "hurt" ? -8 : (critPose ? 6 : 0);
-
-    ctx.save();
-    ctx.translate(cx + recoilX * facing, cy + breathe);
-    ctx.rotate(hurtTilt * facing);
-    ctx.scale(facing, 1);
-
-    if (level >= 2 || isBlocking || critPose) {
-      ctx.fillStyle = isBlocking ? "rgba(46,242,159,0.32)" : (critPose ? "rgba(0,245,255,0.38)" : (look.aura + "44"));
-      ctx.beginPath();
-      ctx.arc(0, -18, 26 + level * 4 + Math.sin(t * 9) * 3, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    ctx.fillStyle = "rgba(0,0,0,0.48)";
-    ctx.fillRect(-8 * p, 9 * p, 16 * p, 2 * p);
-
-    const px = (x, y, w, h, c) => {
-      ctx.fillStyle = flash > 0 ? "#ffffff" : c;
-      ctx.fillRect(x * p, y * p, w * p, h * p);
-    };
-
-    // Моделька 7 (Валькирия): пиксельные крылья за спиной
-    if (modelId === 7) {
-      const wingBob = Math.round(Math.sin(t * 7) * 1.5);
-      px(-11, -9 + wingBob, 5, 3, look.aura);
-      px(-13, -12 + wingBob, 4, 4, "#ffffff");
-      px(-10, -5 + wingBob, 4, 3, look.aura);
-    }
-    // Моделька 4 (Маг): развивающийся плащ
-    if (modelId === 4) {
-      const cape = Math.round(Math.sin(t * 6) * 1.2);
-      px(-9, -6, 4, 13 + cape, look.aura);
-      px(-10, 4 + cape, 3, 4, look.outfit);
-    }
-
-    const step = atkPose ? 2 : (animState === "hurt" ? -1 : 0);
-    if (isFemale) {
-      px(-4 - step, 2, 3, 5, "#231a47");
-      px(1 + step, 2, 3, 5, "#2e225c");
-      px(-5 - step, 7, 4, 2, "#ff477e");
-      px(1 + step, 7, 5, 2, "#ff477e");
-      px(2 + step, 8, 4, 1, "#ffffff");
-    } else {
-      px(-5 - step, 2, 4, 5, "#1b143b");
-      px(1 + step, 2, 4, 5, "#251c52");
-      px(-6 - step, 7, 5, 2, "#ffe033");
-      px(1 + step, 7, 6, 2, "#ffe033");
-      px(2 + step, 8, 5, 1, "#ffffff");
-    }
-
-    if (isFemale) {
-      px(-5, -6, 10, 4, look.outfit);
-      px(-4, -2, 8, 2, look.skin);
-      px(-5, 0, 10, 2, "#1c133b");
-      px(-1, 0, 2, 1, "#ffe033");
-      px(-3, -5, 2, 2, "rgba(255,255,255,0.28)");
-    } else {
-      px(-6, -6, 12, 8, look.outfit);
-      px(-6, -6, 3, 8, "rgba(0,0,0,0.22)");
-      px(-6, 1, 12, 1, "#0b071f");
-      px(-1, 1, 3, 1, "#ffe033");
-      px(0, -5, 2, 5, "rgba(255,255,255,0.22)");
-    }
-
-    // Моделька 1 (Гигачад): мощные наплечники
-    if (modelId === 1) {
-      px(-8, -7, 3, 3, look.aura);
-      px(5, -7, 3, 3, look.aura);
-    }
-    // Моделька 3 (Ниндзя): шарф
-    if (modelId === 3) {
-      px(-5, -7, 10, 2, "#ff477e");
-      px(-9, -6, 4, 2, "#ff477e");
-    }
-    // Моделька 6 (Аристократ): белый воротник
-    if (modelId === 6) {
-      px(-4, -7, 8, 2, "#ffffff");
-      px(-1, -5, 2, 3, "#ffe033");
-    }
-
-    px(-2, -8, 4, 2, look.skin);
-    px(isFemale ? -7 : -8, -5, 2, 5, look.outfit);
-    px(isFemale ? -7 : -8, 0, 2, 2, look.skin);
-
-    const gloveCol = modelId === 5 ? "#ff477e" : look.skin;
-    if (atkPose) {
-      const reach = critPose ? 9 : 7;
-      px(4, -5, reach, 3, look.outfit);
-      px(4 + reach - 1, -5, 3, 3, gloveCol);
-      px(4 + reach + 1, -5, 1, 3, critPose ? "#00f5ff" : "#ffe033");
-      if (critPose) {
-        ctx.fillStyle = "rgba(0,245,255,0.65)";
-        ctx.fillRect((4 + reach + 2) * p, -7 * p, 2 * p, 7 * p);
-      }
-    } else if (isBlocking) {
-      px(5, -6, 3, 6, look.outfit);
-      px(6, -8, 3, 3, gloveCol);
-    } else {
-      const armSwing = Math.round(Math.sin(t * 5) * 0.6);
-      px(isFemale ? 5 : 6, -5 + armSwing, 3, 5, look.outfit);
-      px(isFemale ? 5 : 6, 0 + armSwing, 3, 2, gloveCol);
-    }
-
-    const jaw = isFemale ? 0 : (level >= 3 || modelId === 1 ? 1 : 0);
-    px(-5 - jaw, -16, 10 + jaw * 2, 8, look.skin);
-    if (!isFemale && level >= 3 && flash <= 0) {
-      px(-4 - jaw, -9, 8 + jaw * 2, 1, "rgba(0,0,0,0.28)");
-      px(3 + jaw, -10, 2, 2, "rgba(0,0,0,0.16)");
-    }
-    if (isFemale && flash <= 0) {
-      px(2, -11, 2, 1, "rgba(255,71,126,0.45)");
-      px(-3, -11, 1, 1, "rgba(255,71,126,0.35)");
-    }
-    px(-6 - jaw, -13, 1, 3, look.skin);
-
-    const eyeCol = level >= 5 ? "#00f5ff" : "#110a24";
-    px(1, -13, 3, 1, "#110a24");
-    px(2, -12, 2, 1, eyeCol);
-    px(-2, -13, 2, 1, "#110a24");
-    px(-2, -12, 1, 1, eyeCol);
-    if (isFemale) {
-      px(3, -14, 1, 1, "#110a24");
-      px(1, -10, 2, 1, "rgba(255,71,126,0.7)");
-    } else {
-      px(1, -10, 3, 1, "rgba(80,30,30,0.55)");
-    }
-
-    // Аксессуары на голове по архетипу
-    if (modelId === 2) {
-      px(-3, -13, 8, 2, "#00f5ff"); // Кибер-визор
-    } else if (modelId === 3) {
-      px(-5, -11, 10, 3, "#110a24"); // Ниндзя-маска
-    } else if (modelId === 5) {
-      px(-6, -15, 12, 1, "#ff477e"); // Боксёрская повязка
-    } else if (modelId === 6) {
-      px(1, -13, 3, 3, "#ffe033"); // Монокль
-    }
-
-    px(-6, -18, 12, 2, look.hair);
-    px(-5, -19, 10, 1, look.hair);
-    if (modelId === 8) {
-      // Панк-ирокез
-      px(-2, -23, 4, 4, "#ff477e");
-      px(-1, -25, 2, 2, "#ffe033");
-    } else if (modelId === 9) {
-      // Фантом-рога
-      px(-5, -22, 2, 3, look.aura);
-      px(3, -22, 2, 3, look.aura);
-    } else if (isFemale) {
-      if (look.hairStyle === 0) {
-        px(-7, -17, 2, 7, look.hair);
-        px(4, -17, 2, 6, look.hair);
-      } else if (look.hairStyle === 1) {
-        px(-8, -19, 3, 3, look.hair);
-        px(-10, -17, 3, 7, look.hair);
-        px(-6, -17, 2, 4, look.hair);
-      } else {
-        px(-7, -17, 2, 12, look.hair);
-        px(4, -17, 2, 10, look.hair);
-        px(-4, -20, 8, 1, look.hair);
-      }
-    } else {
-      if (look.hairStyle === 0) {
-        px(-6, -16, 2, 3, look.hair);
-        px(4, -17, 2, 1, look.hair);
-      } else if (look.hairStyle === 1) {
-        px(-3, -20, 8, 1, look.hair);
-        px(3, -19, 4, 2, look.hair);
-      } else {
-        px(-7, -17, 2, 8, look.hair);
-        px(4, -17, 2, 5, look.hair);
-        px(-4, -20, 7, 1, look.hair);
-      }
-    }
-
-    if (level >= 7) {
-      px(-4, -22, 8, 2, "#ffe033");
-      px(-4, -24, 1, 2, "#ffe033");
-      px(-1, -25, 2, 3, "#ffe033");
-      px(3, -24, 1, 2, "#ffe033");
-      px(0, -22, 1, 1, "#00f5ff");
-    }
-
-    if (isBlocking) {
-      ctx.strokeStyle = "#2ef29f";
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.moveTo(11 * p, -16 * p);
-      ctx.lineTo(14 * p, -4 * p);
-      ctx.lineTo(11 * p, 7 * p);
-      ctx.stroke();
-    }
-
-    if (isStunned) {
-      ctx.fillStyle = "#ffe033";
-      ctx.fillRect((-4 * p) + Math.sin(t * 12) * 10, -21 * p, p * 2, p * 2);
-      ctx.fillRect((2 * p) + Math.cos(t * 12) * 10, -21 * p, p * 2, p * 2);
-    }
-    ctx.restore();
-  }
-
-  // Отдельный рендерер для врагов-ботов (50 вариаций, не похожи на игроков)
-  function drawBotEnemy(cx, cy, enemy, isStunned, flash, t, dashAmt = 0, animState = "idle") {
-    const p = 3;
-    const look = enemy.look;
-    const type = enemy.botType || "golem";
-    const variant = enemy.botVariant || 0;
-    const breathe = Math.round(Math.sin(t * 4.5 + variant) * 1.4);
-    const atkPose = dashAmt > 0.15 || animState === "jab";
-    const recoilX = animState === "hurt" ? -8 : 0;
-
-    ctx.save();
-    ctx.translate(cx + recoilX * -1, cy + breathe);
-    ctx.scale(-1, 1);
-
-    ctx.fillStyle = "rgba(0,0,0,0.5)";
-    ctx.fillRect(-9 * p, 9 * p, 18 * p, 2 * p);
-
-    const px = (x, y, w, h, c) => {
-      ctx.fillStyle = flash > 0 ? "#ffffff" : c;
-      ctx.fillRect(x * p, y * p, w * p, h * p);
-    };
-
-    const body = look.outfit;
-    const acc = look.aura;
-    const eye = look.eye || "#ffe033";
-
-    if (type === "golem") {
-      // Массивный каменный голем
-      px(-6, 3, 5, 6, body); px(2, 3, 5, 6, body);
-      px(-8, -9, 16, 12, body);
-      px(-7, -8, 14, 2, acc);
-      px(-10, -7, 3, 9, acc);
-      px(atkPose ? 7 : 8, -7, atkPose ? 6 : 3, atkPose ? 4 : 9, body);
-      px(-5, -16, 10, 7, body);
-      px(0, -14, 4, 2, eye);
-      if (variant % 2 === 0) px(-3, -18, 6, 2, acc);
-    } else if (type === "shadow") {
-      // Парящая тень с плащом
-      const hover = Math.round(Math.sin(t * 6) * 2);
-      ctx.translate(0, hover);
-      px(-7, -4, 14, 11, body);
-      px(-8, 6, 4, 3, acc); px(-2, 7, 4, 2, acc); px(4, 6, 4, 3, acc);
-      px(-6, -15, 12, 11, "#120a24");
-      px(-1, -12, 3, 2, eye); px(-5, -12, 2, 2, eye);
-      px(atkPose ? 6 : 4, -5, atkPose ? 8 : 4, 3, acc);
-    } else if (type === "mech") {
-      // Боевой робот-дрон
-      px(-5, 3, 4, 6, "#222"); px(2, 3, 4, 6, "#222");
-      px(-7, -8, 14, 11, body);
-      px(-5, -6, 10, 3, "#111");
-      px(-2, -6, 4, 3, acc); // реактор
-      px(-6, -15, 12, 7, "#2a2a3d");
-      px(-1, -13, 6, 2, eye); // визор
-      px(-2, -19, 2, 4, acc); // антенна
-      px(atkPose ? 6 : 7, -6, atkPose ? 7 : 3, 3, "#888");
-    } else if (type === "demon") {
-      // Демонический моб с рогами
-      px(-5, 2, 4, 7, body); px(2, 2, 4, 7, body);
-      px(-7, -7, 14, 9, body);
-      px(-10, -11, 3, 6, acc); // крыло
-      px(-6, -16, 12, 9, body);
-      px(-5, -21, 2, 5, acc); px(3, -21, 2, 5, acc); // рога
-      px(-2, -13, 3, 2, eye); px(3, -13, 2, 2, eye);
-      px(atkPose ? 6 : 7, -5, atkPose ? 7 : 3, 4, acc);
-    } else {
-      // Кибер-мутант
-      px(-5, 2, 4, 7, "#111"); px(2, 2, 4, 7, acc);
-      px(-6, -8, 12, 10, body);
-      px(-4, -5, 8, 2, acc);
-      px(-6, -16, 12, 8, "#1e1e2e");
-      px(0, -14, 5, 2, eye);
-      px(-7, -18, 14, 2, acc);
-      px(atkPose ? 6 : 6, -6, atkPose ? 8 : 4, 3, acc);
-    }
-
-    if (isStunned) {
-      ctx.fillStyle = "#ffe033";
-      ctx.fillRect((-4 * p) + Math.sin(t * 12) * 10, -22 * p, p * 2, p * 2);
-      ctx.fillRect((2 * p) + Math.cos(t * 12) * 10, -22 * p, p * 2, p * 2);
-    }
-    ctx.restore();
-  }
-
-  function renderPixelScene(t, dt) {
-    const w = canvas.width;
-    const h = canvas.height;
-    ctx.clearRect(0, 0, w, h);
-
-    const grad = ctx.createLinearGradient(0, 0, 0, h);
-    grad.addColorStop(0, "#120a2e");
-    grad.addColorStop(0.7, "#1e1147");
-    grad.addColorStop(1, "#090417");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, w, h);
-
-    ctx.fillStyle = "rgba(255, 224, 51, 0.25)";
-    for (let i = 0; i < 14; i++) ctx.fillRect((i * 73) % w, (i * 37) % Math.floor(h * 0.55), 3, 3);
-
-    const floorY = Math.floor(h * 0.72);
-    ctx.fillStyle = "#160d36";
-    ctx.fillRect(0, floorY, w, h - floorY);
-    ctx.fillStyle = "#ffe033";
-    ctx.fillRect(0, floorY, w, 2);
-
-    const pX = w * 0.27 + playerDash * (w * 0.26);
-    const eX = w * 0.73 - enemyDash * (w * 0.26);
-    const fY = floorY - 27;
-
-    drawPixelFighter(pX, fY, state.look, state.level, 1, guardTimer > 0, false, hitFlashP, t, playerDash, state.gender, playerAnim);
-    if (currentEnemy.isRealPlayer) {
-      drawPixelFighter(eX, fY, currentEnemy.look, currentEnemy.level, -1, false, enemyStunTimer > 0, hitFlashE, t, enemyDash, currentEnemy.gender || "male", enemyAnim);
-    } else {
-      drawBotEnemy(eX, fY, currentEnemy, enemyStunTimer > 0, hitFlashE, t, enemyDash, enemyAnim);
-    }
-    ctx.globalAlpha = 1;
-  }
-
-  function pickNextEnemy() {
-    clearWeakspot();
+  function pickNextEnemy(forcedPhantom = null) {
+    if (weakspotEl) { weakspotEl.remove(); weakspotEl = null; }
     enemyIntent = 0; enemyWarning = false; enemyStunTimer = 0;
-    const myPts = state.points;
-    const cands = globalPlayersCache.filter(p => p.points >= myPts * 0.65 && p.points <= myPts * 1.35 + 180);
-    if (cands.length > 0) {
-      currentEnemy = buildRealPlayerEnemy(cands[Math.floor(Math.random() * cands.length)]);
-      document.getElementById("matchmakingStatus").textContent = "РЕАЛЬНЫЙ ИГРОК";
-      addLog(`Игрок: ${currentEnemy.nick}`, "crit");
-    } else {
-      currentEnemy = buildMobEnemy(state.level);
-      document.getElementById("matchmakingStatus").textContent = `моб LV.${currentEnemy.level}`;
-      addLog(`Моб: ${currentEnemy.nick}`, "good");
-    }
-    enemyMaxHp = currentEnemy.hp;
-    enemyHp = enemyMaxHp;
+    enemyBloatStacks = 0; enemyBleedStacks = 0; bossPhase2 = false; goldenEscapeTimer = 0;
+    mimicPendingAction = null; mimicReplayTimer = 0;
+    pickEnemyPattern(); rollArenaModifier();
+    currentEnemy = forcedPhantom ? buildRealPlayerEnemy(forcedPhantom) : buildMobEnemy(state.level);
+    if (currentEnemy.isShadowRaw) showPixelCallout("ТЕНЬ RAW: Я — ТВОЙ ПРЕДЕЛ", "#ffe033");
+    enemyMaxHp = currentEnemy.hp; enemyHp = enemyMaxHp;
+    addLog(`${currentEnemy.isBoss ? "БОСС" : "Враг"}: ${currentEnemy.nick}`, currentEnemy.isBoss ? "crit" : "good");
     updateUI();
   }
 
-  function spawnFloatingNumber(targetEl, text, color) {
-    const el = document.createElement("div");
-    el.className = "dmg-float";
-    el.textContent = text;
-    el.style.color = color;
-    targetEl.appendChild(el);
-    setTimeout(() => el.remove(), 750);
+  function updateTutorialUI() {
+    const banner = document.getElementById("tutorialBanner");
+    document.querySelectorAll(".tut-arrow-target").forEach(el => el.classList.remove("tut-arrow-target"));
+    if (!tutActive) { banner.classList.remove("show"); return; }
+    banner.classList.add("show");
+    const txt = document.getElementById("tutorialText");
+    if (tutStep === 0) { txt.textContent = `Обучение 1/5: нанеси 3 удара (${tutHits}/3)`; document.getElementById("jabBtn").classList.add("tut-arrow-target"); }
+    else if (tutStep === 1) { txt.textContent = `Обучение 2/5: заблокируй 2 атаки (${tutBlocks}/2)`; document.getElementById("guardBtn").classList.add("tut-arrow-target"); }
+    else if (tutStep === 2) { txt.textContent = "Обучение 3/5: идеальное парирование"; document.getElementById("guardBtn").classList.add("tut-arrow-target"); }
+    else if (tutStep === 3) { txt.textContent = "Обучение 4/5: используй OVERDRIVE"; document.getElementById("overdriveBtn").classList.add("tut-arrow-target"); }
+    else { txt.textContent = "Обучение 5/5: победи бота"; document.getElementById("focusBtn").classList.add("tut-arrow-target"); }
   }
-  function clearWeakspot() { if (weakspotEl) { weakspotEl.remove(); weakspotEl = null; } weakspotTimer = 0; }
-  function spawnWeakspot() {
-    clearWeakspot();
-    const btn = document.createElement("button");
-    btn.className = "weakspot-btn";
-    btn.textContent = "КРИТ";
-    btn.style.left = `${15 + Math.random() * 55}%`;
-    btn.style.top = `${10 + Math.random() * 40}%`;
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      clearWeakspot();
-      unlockAchievement("weakspot_1");
-      dealDamageToEnemy(Math.round((24 + state.level * 7 + state.stats.atk * 4) * 1.6), true, "WEAKSPOT КРИТ", 24, 18);
-    });
-    document.getElementById("enemyBox").appendChild(btn);
-    weakspotEl = btn;
-    weakspotTimer = 1.9;
+  document.getElementById("tutorialSkipBtn").addEventListener("click", () => { tutActive = false; localStorage.setItem(TUT_KEY, "1"); updateTutorialUI(); });
+
+  function spawnFloatingNumber(targetEl, text, color) {
+    const el = document.createElement("div"); el.className = "dmg-float"; el.textContent = text; el.style.color = color;
+    targetEl.appendChild(el); setTimeout(() => el.remove(), 750);
   }
 
-  function dealDamageToEnemy(rawDmg, forceCrit, label, chargeGain, ptsBase) {
+  function dealDamageToEnemy(rawDmg, forceCrit, label, chargeGain, ptsBase, statusType = null) {
     if (!battleActive || isPaused) return;
     const enemyBox = document.getElementById("enemyBox");
-    const critChance = 0.08 + (state.stats.crit - 1) * 0.04;
-    const isCrit = forceCrit || Math.random() < critChance;
+    const isPerfect = enemyWarning && enemyStunTimer <= 0;
+    const isCrit = forceCrit || Math.random() < getCritChance();
     combo++; state.hitsCount++;
     if (combo > runMaxCombo) runMaxCombo = combo;
-    if (state.hitsCount % 12 === 0) { state.sp += 1; addLog("Боевой опыт! +1 SP для прокачки статов", "crit"); }
+    if (combo > state.bestCombo) state.bestCombo = combo;
+    if (combo > state.daily.combo) state.daily.combo = combo;
     if (combo >= 10) unlockAchievement("combo_10");
 
-    const stunMult = enemyStunTimer > 0 ? 1.5 : 1.0;
-    const critMult = isCrit ? 1.45 : 1.0;
-    const dmg = Math.max(6, Math.round(rawDmg * stunMult * critMult * (1 + Math.min(combo, 12) * 0.04)));
+    if (tutActive && tutStep === 0) { tutHits++; if (tutHits >= 3) tutStep = 1; updateTutorialUI(); }
+    if (tutActive && tutStep === 3 && label.includes("OVERDRIVE")) { tutStep = 4; updateTutorialUI(); }
 
-    enemyHp = Math.max(0, enemyHp - dmg);
+    if (statusType === "bloat") enemyBloatStacks = Math.min(5, enemyBloatStacks + 1);
+    if (statusType === "bleed") enemyBleedStacks = Math.min(5, enemyBleedStacks + 1);
+
+    const dmg = Math.max(6, Math.round(rawDmg * (enemyStunTimer > 0 ? 1.5 : 1) * (isCrit ? getCritMult() : 1) * (isPerfect ? 1.3 : 1) * (1 + enemyBloatStacks * 0.05)));
+    if (!currentEnemy.isDummy) enemyHp = Math.max(0, enemyHp - dmg);
     charge = Math.min(100, charge + chargeGain);
-    playerDash = 1.0; hitFlashE = 0.22;
-    playerAnim = isCrit ? "crit" : "jab";
-    playerAnimTimer = isCrit ? 0.34 : 0.22;
-    enemyAnim = "hurt";
-    enemyAnimTimer = 0.22;
-    spawnParticles(0.7, 0.52, isCrit ? "#ffe033" : "#7b61ff", isCrit ? 18 : 10);
+    playerDash = 1.0; hitFlashE = 0.2;
+    playerAnim = isCrit ? "crit" : "jab"; playerAnimTimer = 0.26; enemyAnim = "hurt"; enemyAnimTimer = 0.22;
+    spawnSlashArc(200, 74, 1, isPerfect ? "#00f5ff" : (isCrit ? "#ffe033" : "#b5a8ff"));
+    spawnParticles(0.7, 0.56, isCrit ? "#ffe033" : "#7b61ff", isCrit ? 16 : 9);
+    if (isCrit || isPerfect) { spawnShockwave(0.71, 0.58, isPerfect ? "#00f5ff" : "#ffe033"); hitStopTimer = 0.055; }
+    if (isPerfect) { showEmoji("⚡"); showPixelCallout("PERFECT!", "#00f5ff"); playSfx("perfect"); }
+    else if (isCrit) { showEmoji("🔥"); showPixelCallout("КРИТ!", "#ffe033"); vibrate(25); playSfx("crit"); }
+    else playSfx("jab");
+    spawnFloatingNumber(enemyBox, `-${dmg}`, isCrit ? "var(--accent)" : "var(--ok)");
 
-    enemyBox.classList.remove("hit-flash", "crit-flash");
-    void enemyBox.offsetWidth;
-    enemyBox.classList.add(isCrit ? "crit-flash" : "hit-flash");
-    spawnFloatingNumber(enemyBox, `-${dmg}${isCrit ? "!" : ""}`, isCrit ? "var(--accent)" : "var(--ok)");
-
-    const arena = document.getElementById("arenaCard");
-    arena.classList.remove("shake", "heavy-shake");
-    void arena.offsetWidth;
-    arena.classList.add(isCrit ? "heavy-shake" : "shake");
-
-    const ptsGain = awardPoints(ptsBase + Math.min(combo, 10) * 2);
+    const mult = currentEnemy.isGolden ? 5 : 1;
+    const ptsGain = awardPoints(ptsBase + Math.min(combo, 10) * 2, mult);
     runPoints += ptsGain;
-    playSfx(isCrit ? "crit" : "jab");
-    document.getElementById("procTitle").textContent = `${label}${isCrit ? " • КРИТ!" : ""}`;
-    document.getElementById("procSub").textContent = `Урон: ${dmg} • +${ptsGain} pts • Комбо x${combo}`;
-    addLog(`${label}: -${dmg} HP (+${ptsGain} pts)`, isCrit ? "crit" : "good");
 
-    if (enemyHp <= 0) {
-      state.wins++; state.sp += currentEnemy.isBoss ? 2 : 1; unlockAchievement("first_win"); playSfx("win");
-      const bonus = awardPoints(currentEnemy.isBoss ? (120 + currentEnemy.level * 25) : (55 + currentEnemy.level * 18));
-      runPoints += bonus;
-      addLog(currentEnemy.isBoss ? `БОСС ПОВЕРЖЕН! +${bonus} pts, +2 SP` : `ПОБЕДА! +${bonus} pts, +1 SP`, "crit");
-      saveState(); pickNextEnemy();
-    } else if (!weakspotEl && Math.random() < 0.25) {
-      spawnWeakspot();
+    if (currentEnemy.isBoss && !bossPhase2 && enemyHp > 0 && enemyHp <= enemyMaxHp * 0.5) {
+      bossPhase2 = true; currentEnemy.intentSpeed = Math.min(0.95, currentEnemy.intentSpeed * 1.28);
+      addLog(`⚠ ${currentEnemy.nick} — ФАЗА 2!`, "bad");
+    }
+
+    if (!currentEnemy.isDummy && enemyHp <= 0) {
+      state.wins++;
+      if (currentEnemy.isMimic) { state.sp += 3; unlockAchievement("mimic_killer"); showToast("Победил себя! +3 SP", "🪞"); }
+      else if (currentEnemy.isGolden) { state.sp += 1; showToast("Золотой Мог повержен! +1 SP", "✨"); }
+      else if (gameMode === "bossrush") {
+        state.sp += 2; bossRushIndex++;
+        if (bossRushIndex >= 5) { bossRushCleared = true; localStorage.setItem("boss_rush_cleared", "1"); runPoints += awardPoints(300); showToast("БОСС-РАШ ПРОЙДЕН!", "👑"); bossRushIndex = 0; }
+        else { bossRushPauseTimer = 2.0; addLog(`Босс повержен! Пауза 2с...`, "crit"); }
+      } else { state.sp += currentEnemy.isBoss ? 2 : 1; }
+      if (tutActive && tutStep === 4) { tutActive = false; localStorage.setItem(TUT_KEY, "1"); updateTutorialUI(); showToast("Обучение завершено!", "🎓"); }
+      if (gameMode === "raid") { if (raidWave < 5) raidWave++; else { state.sp += 3; raidWave = 1; } }
+      saveState(); syncLeaderboard();
+      if (gameMode !== "bossrush" || bossRushPauseTimer <= 0) pickNextEnemy();
     }
     updateUI();
   }
 
   function showBattleOverlay(mode) {
     const modal = document.getElementById("battleOverlayModal");
-    const title = document.getElementById("overlayTitle");
-    const sub = document.getElementById("overlaySub");
-    const stats = document.getElementById("overlayStats");
-    const btn = document.getElementById("overlayActionBtn");
-    const pauseBtn = document.getElementById("pauseBtn");
-
+    const title = document.getElementById("overlayTitle"), sub = document.getElementById("overlaySub");
+    const stats = document.getElementById("overlayStats"), btn = document.getElementById("overlayActionBtn");
+    const rushPill = document.getElementById("bossRushStatPill");
     if (mode === "ready") {
-      battleActive = false;
-      isPaused = false;
-      title.textContent = "ГОТОВ К БОЮ?";
-      sub.textContent = `Противник: ${currentEnemy.nick}. Нажми «Начать бой».`;
-      stats.classList.remove("show");
-      btn.textContent = "Начать бой";
-      pauseBtn.textContent = "⏸";
+      battleActive = false; isPaused = false;
+      title.textContent = "ГОТОВ К БОЮ?"; sub.textContent = `Противник: ${currentEnemy.nick}.`;
+      stats.classList.remove("show"); rushPill.style.display = "none"; btn.textContent = "Начать бой";
     } else if (mode === "pause") {
       isPaused = true;
-      title.textContent = "ПАУЗА";
-      sub.textContent = "Бой на паузе. Можешь менять ник или статы.";
-      stats.classList.add("show");
+      title.textContent = "ПАУЗА"; sub.textContent = "Бой на паузе.";
+      stats.classList.add("show"); rushPill.style.display = gameMode === "bossrush" ? "inline-flex" : "none";
       document.getElementById("runMaxComboVal").textContent = `x${runMaxCombo}`;
       document.getElementById("runPointsVal").textContent = `+${runPoints}`;
+      document.getElementById("bestRunPtsVal").textContent = `${state.bestRunPoints}`;
+      document.getElementById("bossRushNumVal").textContent = `${Math.min(5, bossRushIndex + 1)}/5`;
       btn.textContent = "Продолжить";
-      pauseBtn.textContent = "▶";
-    } else if (mode === "gameover") {
-      battleActive = false;
-      isPaused = false;
+    } else {
+      battleActive = false; isPaused = false;
+      if (runPoints > state.bestRunPoints) state.bestRunPoints = runPoints;
+      saveState();
       title.textContent = "ПОРАЖЕНИЕ";
-      sub.textContent = "Итоги попытки:";
-      stats.classList.add("show");
+      sub.textContent = gameMode === "bossrush" ? `Босс #${Math.min(5, bossRushIndex + 1)} • Очки забега: ${runPoints}` : "Итоги попытки:";
+      stats.classList.add("show"); rushPill.style.display = gameMode === "bossrush" ? "inline-flex" : "none";
       document.getElementById("runMaxComboVal").textContent = `x${runMaxCombo}`;
       document.getElementById("runPointsVal").textContent = `+${runPoints}`;
+      document.getElementById("bestRunPtsVal").textContent = `${state.bestRunPoints}`;
+      document.getElementById("bossRushNumVal").textContent = `${Math.min(5, bossRushIndex + 1)}/5`;
       btn.textContent = "Начать бой";
-      pauseBtn.textContent = "⏸";
     }
     modal.classList.add("open");
   }
 
   function startOrResumeBattle() {
-    const modal = document.getElementById("battleOverlayModal");
-    modal.classList.remove("open");
-    if (isPaused && battleActive) {
-      isPaused = false;
-      document.getElementById("pauseBtn").textContent = "⏸";
-      return;
-    }
-    // Новый бой
-    if (playerHp <= 0) {
-      playerHp = playerMaxHp;
+    document.getElementById("battleOverlayModal").classList.remove("open");
+    if (isPaused && battleActive) { isPaused = false; return; }
+    if (playerHp <= 0 || gameMode === "bossrush") {
+      playerMaxHp = calcMaxHp(); playerHp = playerMaxHp;
+      if (gameMode === "bossrush") { bossRushIndex = 0; bossRushQueue = [...BOSS_TEMPLATES].sort(() => Math.random() - 0.5).slice(0, 5); }
       pickNextEnemy();
     }
-    runMaxCombo = 0;
-    runPoints = 0;
-    combo = 0;
-    charge = 0;
-    enemyIntent = 0;
-    enemyWarning = false;
-    enemyStunTimer = 0;
-    battleActive = true;
-    isPaused = false;
-    document.getElementById("pauseBtn").textContent = "⏸";
-    updateUI();
+    runMaxCombo = 0; runPoints = 0; combo = 0; charge = 0; enemyIntent = 0; enemyWarning = false; enemyStunTimer = 0;
+    battleActive = true; isPaused = false; updateUI();
   }
-
-  function togglePause() {
-    if (!battleActive) return;
-    if (isPaused) {
-      startOrResumeBattle();
-    } else {
-      showBattleOverlay("pause");
-    }
-  }
+  function togglePause() { if (!battleActive) return; if (isPaused) startOrResumeBattle(); else showBattleOverlay("pause"); }
 
   function enemyStrike() {
-    if (!battleActive || isPaused) return;
-    enemyDash = 1.0;
-    enemyAnim = "jab";
-    enemyAnimTimer = 0.24;
-    const playerBox = document.getElementById("playerBox");
-    const enemyBox = document.getElementById("enemyBox");
-
+    if (!battleActive || isPaused || currentEnemy.isDummy) return;
+    enemyDash = 1.0; enemyAnim = "jab"; enemyAnimTimer = 0.22;
     if (guardTimer > 0) {
       enemyStunTimer = 2.6; enemyIntent = 0; enemyWarning = false;
-      charge = Math.min(100, charge + 30); unlockAchievement("parry_1"); playSfx("parry");
-      spawnParticles(0.32, 0.52, "#2ef29f", 16);
-      spawnFloatingNumber(enemyBox, "СТАН!", "var(--accent)");
-      document.getElementById("procTitle").textContent = "ИДЕАЛЬНЫЙ МОГ-ЩИТ! Враг оглушён";
-      document.getElementById("procSub").textContent = "Бей ХАНТЕР-АЙЗ — повышенный урон!";
-      addLog(`ПАРИРОВАНИЕ! ${currentEnemy.nick} оглушён`, "crit");
-      updateUI(); return;
+      charge = Math.min(100, charge + 30); unlockAchievement("parry_1"); state.daily.parry += 1;
+      consecutiveParries++;
+      if (consecutiveParries >= 10) { invertTimer = 1.0; showToast("10 ПАРИРОВАНИЙ ПОДРЯД! Негатив!", "🌀"); }
+      if (tutActive && tutStep === 2) { tutStep = 3; updateTutorialUI(); }
+      playSfx("parry"); showPixelCallout("ПАРИРОВАНИЕ!", "#2ef29f");
+      spawnFloatingNumber(document.getElementById("enemyBox"), "СТАН!", "var(--accent)");
+      pickEnemyPattern(); updateUI(); return;
     }
-
-    const evaChance = Math.min(0.45, (state.stats.eva - 1) * 0.04);
-    if (Math.random() < evaChance) {
-      playSfx("dodge"); spawnFloatingNumber(playerBox, "УКЛОН!", "var(--cyan)");
-      addLog("УКЛОНЕНИЕ от удара врага!", "crit"); updateUI(); return;
-    }
-
-    const dmg = currentEnemy.atk;
-    playerHp = Math.max(0, playerHp - dmg); combo = 0; hitFlashP = 0.25;
-    playerAnim = "hurt";
-    playerAnimTimer = 0.25;
-    playSfx("hurt"); spawnParticles(0.28, 0.52, "#ff477e", 12);
-    playerBox.classList.remove("hit-flash"); void playerBox.offsetWidth; playerBox.classList.add("hit-flash");
-    spawnFloatingNumber(playerBox, `-${dmg}`, "var(--danger)");
-    addLog(`${currentEnemy.nick} ударил на -${dmg} HP`, "bad");
-
-    if (playerHp <= 0) {
-      state.losses++;
-      saveState();
-      syncLeaderboard();
-      addLog("Поражение! Показаны итоги попытки.", "bad");
-      showBattleOverlay("gameover");
-    }
-    updateUI();
+    consecutiveParries = 0;
+    if (Math.random() < getEvaChance()) { playSfx("dodge"); showPixelCallout("УКЛОН!", "#00f5ff"); pickEnemyPattern(); updateUI(); return; }
+    const dmg = Math.round(currentEnemy.atk * (enemyPattern === "heavy" ? 1.4 : 1));
+    playerHp = Math.max(0, playerHp - dmg);
+    if (!activeMod.keepCombo) combo = 0;
+    hitFlashP = 0.25; playerAnim = "hurt"; playerAnimTimer = 0.24; playSfx("hurt");
+    spawnFloatingNumber(document.getElementById("playerBox"), `-${dmg}`, "var(--danger)");
+    if (playerHp <= 0) { state.losses++; saveState(); showBattleOverlay("gameover"); }
+    pickEnemyPattern(); updateUI();
   }
 
-  function useJab() { if (!battleActive || isPaused || jabCd > 0 || !validateInput(performance.now())) return; jabCd = 0.42; dealDamageToEnemy(12 + state.level * 4 + (state.stats.atk - 1) * 4, false, "МЬЮИНГ-ДЖЕБ", 14, 10); }
-  function useFocus() { if (!battleActive || isPaused || focusCd > 0 || !validateInput(performance.now())) return; focusCd = 1.6; const isCrit = enemyStunTimer > 0 || enemyWarning; dealDamageToEnemy(22 + state.level * 6 + (state.stats.atk - 1) * 6, isCrit, "ХАНТЕР-АЙЗ", isCrit ? 26 : 16, isCrit ? 20 : 14); }
-  function useGuard() { if (!battleActive || isPaused || guardCd > 0) return; guardTimer = 0.95; guardCd = 1.85; playSfx("guard"); document.getElementById("playerBox").classList.add("blocking"); setTimeout(() => document.getElementById("playerBox").classList.remove("blocking"), 950); addLog("МОГ-ЩИТ поднят (0.95с)", "good"); }
-  function useOverdrive() { if (!battleActive || isPaused || charge < 100) return; charge = 0; playSfx("overdrive"); dealDamageToEnemy(40 + state.level * 12 + (state.stats.atk - 1) * 9, true, "⚡ OVERDRIVE", 0, 35); }
-  function upgradeStat(key) { if (state.sp < 1) return; state.sp -= 1; state.stats[key] += 1; playSfx("click"); if (key === "hp") { playerMaxHp = calcMaxHp(); playerHp = Math.min(playerMaxHp, playerHp + 25); } saveState(); updateUI(); addLog(`Прокачка: ${key.toUpperCase()} теперь ур. ${state.stats[key]}`, "crit"); }
+  function useJab() { if (!battleActive || isPaused || jabCd > 0 || !validateInput(performance.now())) return; jabCd = 0.42; recordMimicAction("jab"); dealDamageToEnemy(getSkillDamages().jab, false, "МЬЮИНГ-ДЖЕБ", 14, 10, "bloat"); }
+  function useFocus() { if (!battleActive || isPaused || focusCd > 0 || !validateInput(performance.now())) return; focusCd = 1.6; recordMimicAction("focus"); dealDamageToEnemy(getSkillDamages().focus, enemyStunTimer > 0 || enemyWarning, "ХАНТЕР-АЙЗ", 18, 14, "bleed"); }
+  function useGuard() { if (!battleActive || isPaused || guardCd > 0) return; guardTimer = 0.95; guardCd = 1.85; recordMimicAction("guard"); if (tutActive && tutStep === 1) { tutBlocks++; if (tutBlocks >= 2) tutStep = 2; updateTutorialUI(); } playSfx("guard"); }
+  function useOverdrive() { if (!battleActive || isPaused || charge < 100) return; charge = 0; recordMimicAction("overdrive"); playSfx("overdrive"); dealDamageToEnemy(getSkillDamages().overdriveCrit, true, "⚡ OVERDRIVE", 0, 35, "bleed"); }
+
+  function upgradeStat(key) {
+    if (key === "eva" && state.stats.eva >= EVA_MAX_LVL) return;
+    if (key === "crit" && state.stats.crit >= CRIT_MAX_LVL) return;
+    const cost = getUpgradeCost(state.stats[key]); if (state.sp < cost) return;
+    state.sp -= cost; state.stats[key] += 1;
+    if (key === "hp") { playerMaxHp = calcMaxHp(); playerHp = Math.min(playerHp, playerMaxHp); }
+    saveState(); updateUI(); syncLeaderboard();
+  }
+
+  function renderAchievements() {
+    document.getElementById("achGrid").innerHTML = ACHIEVEMENTS.map(a => `<div class="ach-item ${state.achievements.includes(a.id) ? "unlocked" : ""}"><div class="ach-icon">${state.achievements.includes(a.id) ? a.icon : "🔒"}</div><div><div class="ach-title">${a.title}</div><div class="ach-desc">${a.desc}</div></div></div>`).join("");
+    document.getElementById("achCountLabel").textContent = `${state.achievements.length} / ${ACHIEVEMENTS.length}`;
+  }
 
   function updateUI() {
     const rankTitle = getRankTitle(state.level, state.gender);
     document.getElementById("pathBadge").textContent = state.gender === "female" ? "TRUE EVA" : "TRUE ADAM";
     document.getElementById("playerLvLabel").textContent = `LV. ${state.level}`;
-    document.getElementById("lookRankTag").textContent = rankTitle;
     document.getElementById("playerRankVal").textContent = rankTitle;
     document.getElementById("playerPtsVal").textContent = String(Math.floor(state.points));
-    document.getElementById("winsVal").textContent = String(state.wins);
+    document.getElementById("winsVal").textContent = `${state.wins} • C${state.prestige || 0}`;
     document.getElementById("spVal").textContent = String(state.sp);
+    document.getElementById("playerTitleBadge").textContent = `Титул: ${getTitle()}`;
+    document.getElementById("prestigeBtn").style.display = state.level >= 7 ? "flex" : "none";
+
+    document.getElementById("arenaModName").textContent = activeMod.name;
+    document.getElementById("arenaEnvTag").textContent = `Арена: ${ARENA_NAMES[currentArenaBg]} • FX: ${HIT_FX_NAMES[currentHitFx]} • ${currentWeather.icon} ${currentWeather.name}`;
+    document.getElementById("stageTag").textContent = ARENA_NAMES[currentArenaBg].toUpperCase();
+    document.getElementById("raidWaveTag").textContent = gameMode === "raid" ? `ВОЛНА ${raidWave}/5` : (gameMode === "bossrush" ? `БОСС ${Math.min(5, bossRushIndex + 1)}/5` : "");
 
     document.getElementById("statAtkVal").textContent = String(state.stats.atk);
-    document.getElementById("statCritVal").textContent = String(state.stats.crit);
-    document.getElementById("statEvaVal").textContent = String(state.stats.eva);
+    document.getElementById("statCritVal").textContent = `${state.stats.crit}/${CRIT_MAX_LVL}`;
+    document.getElementById("statEvaVal").textContent = `${state.stats.eva}/${EVA_MAX_LVL}`;
     document.getElementById("statHpVal").textContent = String(state.stats.hp);
-    ["upgAtkBtn","upgCritBtn","upgEvaBtn","upgHpBtn"].forEach(id => { document.getElementById(id).disabled = state.sp < 1; });
-
-    const curRank = RANKS[Math.min(RANKS.length - 1, state.level - 1)];
-    const nextRank = RANKS[state.level];
-    if (nextRank) {
-      const pct = Math.min(100, Math.round(((state.points - curRank.minPts) / (nextRank.minPts - curRank.minPts)) * 100));
-      document.getElementById("nextRankLabel").textContent = `До ${nextRank.level >= 7 ? (state.gender === "female" ? "True Eva" : "True Adam") : nextRank.name}`;
-      document.getElementById("nextRankPts").textContent = `${state.points} / ${nextRank.minPts}`;
-      document.getElementById("rankProgressFill").style.width = `${pct}%`;
-    } else {
-      document.getElementById("nextRankLabel").textContent = "МАКС. РАНГ";
-      document.getElementById("nextRankPts").textContent = `${state.points} pts`;
-      document.getElementById("rankProgressFill").style.width = "100%";
-    }
+    document.getElementById("upgAtkBtn").disabled = state.sp < getUpgradeCost(state.stats.atk);
+    document.getElementById("upgCritBtn").disabled = state.sp < getUpgradeCost(state.stats.crit) || state.stats.crit >= CRIT_MAX_LVL;
+    document.getElementById("upgEvaBtn").disabled = state.sp < getUpgradeCost(state.stats.eva) || state.stats.eva >= EVA_MAX_LVL;
+    document.getElementById("upgHpBtn").disabled = state.sp < getUpgradeCost(state.stats.hp);
 
     document.getElementById("playerArenaName").textContent = state.nick || "RAW";
-    document.getElementById("playerSubLabel").textContent = `LV.${state.level} • ${rankTitle}`;
+    document.getElementById("playerSubLabel").innerHTML = `<span class="crown-trigger ${state.level>=7?"active-crown":""}" id="lv7CrownBtnDynamic">👑</span>LV.${state.level} • ${rankTitle}`;
+    const dynCrown = document.getElementById("lv7CrownBtnDynamic");
+    if (dynCrown) dynCrown.onclick = triggerShadowRawEasterEgg;
+
     document.getElementById("playerHpText").textContent = `${playerHp} / ${playerMaxHp}`;
     document.getElementById("playerHpBar").style.width = `${(playerHp / playerMaxHp) * 100}%`;
 
     document.getElementById("enemyName").textContent = currentEnemy.nick;
     const badge = document.getElementById("enemyTypeBadge");
-    if (currentEnemy.isRealPlayer) {
-      badge.textContent = "ИГРОК";
-      badge.className = "enemy-badge real";
-    } else if (currentEnemy.isBoss) {
-      badge.textContent = "БОСС";
-      badge.className = "enemy-badge boss";
-    } else {
-      badge.textContent = "МОБ";
-      badge.className = "enemy-badge mob";
-    }
-    document.getElementById("enemyMeta").textContent = `LV.${currentEnemy.level}`;
-    document.getElementById("enemyHpText").textContent = `${enemyHp} / ${enemyMaxHp}`;
-    document.getElementById("enemyHpBar").style.width = `${(enemyHp / enemyMaxHp) * 100}%`;
+    if (currentEnemy.isMimic) { badge.textContent = "МИМИК"; badge.className = "enemy-badge mimic"; }
+    else if (currentEnemy.isGolden) { badge.textContent = "ЗОЛОТО"; badge.className = "enemy-badge golden"; }
+    else if (currentEnemy.isBoss) { badge.textContent = "БОСС"; badge.className = "enemy-badge boss"; }
+    else if (currentEnemy.isRealPlayer) { badge.textContent = "ИГРОК"; badge.className = "enemy-badge real"; }
+    else { badge.textContent = "МОБ"; badge.className = "enemy-badge mob"; }
 
-    document.getElementById("comboPill").textContent = `x${combo} COMBO`;
+    document.getElementById("enemyMeta").textContent = `LV.${currentEnemy.level}`;
+    document.getElementById("enemyHpText").textContent = currentEnemy.isDummy ? "∞" : `${enemyHp} / ${enemyMaxHp}`;
+    document.getElementById("enemyHpBar").style.width = currentEnemy.isDummy ? "100%" : `${(enemyHp / enemyMaxHp) * 100}%`;
+    document.getElementById("enemyStatusPills").innerHTML =
+      (currentEnemy.isGolden ? `<span class="s-pill golden">x5 PTS • ${goldenEscapeTimer.toFixed(1)}с</span>` : "") +
+      (currentEnemy.isMimic ? `<span class="s-pill mimic">КОПИРУЕТ</span>` : "") +
+      (bossPhase2 ? `<span class="s-pill phase">ЯРОСТЬ Ф2</span>` : "");
+
+    document.getElementById("comboPill").textContent = `x${combo} • x${getComboPtsMult().toFixed(1)} PTS`;
     document.getElementById("chargeInfo").textContent = `Заряд: ${charge}%`;
     document.getElementById("enemyAtkInfo").textContent = `Урон врага: ${currentEnemy.atk}`;
-    document.getElementById("overdriveBtn").disabled = charge < 100;
     document.getElementById("nonceVal").textContent = nonce;
     document.getElementById("anomVal").textContent = String(anomalies);
     const nickEl = document.getElementById("nickInput");
-    if (document.activeElement !== nickEl) {
-      nickEl.value = state.nick;
-    }
-    document.getElementById("hairStyleSelect").value = String(state.look.hairStyle || 0);
-    document.getElementById("modelStyleSelect").value = String(state.look.modelId || 0);
+    if (document.activeElement !== nickEl) nickEl.value = state.nick;
+  }
+
+  function triggerShadowRawEasterEgg() {
+    if (state.level < 7) return;
+    shadowRawSpawned = true; pickNextEnemy(); showToast("Пасхалка: Тень RAW!", "👑");
   }
 
   function addLog(msg, cls = "good") {
     const box = document.getElementById("logBox");
-    const div = document.createElement("div");
-    div.className = `log-item ${cls}`;
-    div.textContent = msg;
-    box.prepend(div);
-    while (box.children.length > 16) box.lastChild.remove();
+    const div = document.createElement("div"); div.className = `log-item ${cls}`; div.textContent = msg;
+    box.prepend(div); while (box.children.length > 16) box.lastChild.remove();
   }
 
-  function buildSwatches(containerId, colors, key) {
-    const wrap = document.getElementById(containerId);
-    wrap.innerHTML = "";
+  function buildSwatches(id, colors, key) {
+    const wrap = document.getElementById(id); wrap.innerHTML = "";
     colors.forEach(c => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `swatch ${state.look[key] === c ? "active" : ""}`;
-      btn.style.background = c;
-      btn.addEventListener("click", () => { state.look[key] = c; saveState(); buildSwatches(containerId, colors, key); });
+      const btn = document.createElement("button"); btn.type = "button"; btn.className = `swatch ${state.look[key] === c ? "active" : ""}`;
+      btn.style.background = c; btn.onclick = () => { state.look[key] = c; saveState(); buildSwatches(id, colors, key); };
       wrap.appendChild(btn);
     });
   }
-  buildSwatches("skinSwatches", ["#f2c6a0", "#d99b6c", "#8d5524", "#e8d5c4", "#a3d5ff"], "skin");
-  buildSwatches("hairSwatches", ["#2b1d14", "#110a24", "#ffe033", "#7b61ff", "#00f5ff", "#e8e8f0"], "hair");
-  buildSwatches("outfitSwatches", ["#7b61ff", "#ffe033", "#00f5ff", "#2ef29f", "#1b143b", "#ff477e"], "outfit");
-  buildSwatches("auraSwatches", ["#ffe033", "#7b61ff", "#00f5ff", "#2ef29f", "#ff477e"], "aura");
+  buildSwatches("skinSwatches", ["#f2c6a0","#d99b6c","#8d5524","#e8d5c4","#a3d5ff"], "skin");
+  buildSwatches("hairSwatches", ["#2b1d14","#110a24","#ffe033","#7b61ff","#00f5ff","#e8e8f0"], "hair");
+  buildSwatches("outfitSwatches", ["#7b61ff","#ffe033","#00f5ff","#2ef29f","#1b143b","#ff477e"], "outfit");
+  buildSwatches("auraSwatches", ["#ffe033","#7b61ff","#00f5ff","#2ef29f","#ff477e"], "aura");
 
-  document.getElementById("hairStyleSelect").addEventListener("change", (e) => { state.look.hairStyle = Number(e.target.value) || 0; saveState(); });
-  document.getElementById("modelStyleSelect").addEventListener("change", (e) => { state.look.modelId = Number(e.target.value) || 0; saveState(); });
-  document.getElementById("tabProfileBtn").addEventListener("click", () => {
-    document.getElementById("tabProfileBtn").classList.add("active"); document.getElementById("tabLookBtn").classList.remove("active");
-    document.getElementById("paneProfile").classList.add("active"); document.getElementById("paneLook").classList.remove("active");
+  document.getElementById("hairStyleSelect").onchange = e => { state.look.hairStyle = Number(e.target.value)||0; saveState(); };
+  document.getElementById("modelStyleSelect").onchange = e => { state.look.modelId = Number(e.target.value)||0; saveState(); };
+
+  [["tabProfileBtn","paneProfile"],["tabLookBtn","paneLook"],["tabQuestsBtn","paneQuests"]].forEach(([b,p]) => {
+    document.getElementById(b).onclick = () => {
+      document.querySelectorAll(".tab-btn").forEach(x=>x.classList.remove("active"));
+      document.querySelectorAll(".tab-pane").forEach(x=>x.classList.remove("active"));
+      document.getElementById(b).classList.add("active"); document.getElementById(p).classList.add("active");
+    };
   });
-  document.getElementById("tabLookBtn").addEventListener("click", () => {
-    document.getElementById("tabLookBtn").classList.add("active"); document.getElementById("tabProfileBtn").classList.remove("active");
-    document.getElementById("paneLook").classList.add("active"); document.getElementById("paneProfile").classList.remove("active");
-  });
+
+  function setMode(m) {
+    gameMode = m;
+    if (m === "raid") raidWave = 1;
+    if (m === "bossrush") { bossRushIndex = 0; bossRushQueue = [...BOSS_TEMPLATES].sort(() => Math.random() - 0.5).slice(0, 5); }
+    ["modeClassicBtn","modeTrainingBtn","modeRaidBtn","modeBossRushBtn"].forEach(id => document.getElementById(id).classList.remove("active"));
+    document.getElementById({ classic:"modeClassicBtn", training:"modeTrainingBtn", raid:"modeRaidBtn", bossrush:"modeBossRushBtn" }[m]).classList.add("active");
+    pickNextEnemy(); showBattleOverlay("ready");
+  }
+  document.getElementById("modeClassicBtn").onclick = () => setMode("classic");
+  document.getElementById("modeTrainingBtn").onclick = () => setMode("training");
+  document.getElementById("modeRaidBtn").onclick = () => setMode("raid");
+  document.getElementById("modeBossRushBtn").onclick = () => setMode("bossrush");
 
   let lastFrame = performance.now();
   function tick(now) {
-    const dt = Math.min(0.05, (now - lastFrame) / 1000);
-    lastFrame = now;
-    const t = now / 1000;
-
+    const dt = Math.min(0.05, (now - lastFrame) / 1000); lastFrame = now; const t = now / 1000;
     renderSideBg(t, dt);
 
+    if (invertTimer > 0) {
+      invertTimer -= dt;
+      document.getElementById("arenaCard").classList.toggle("easter-invert", invertTimer > 0);
+    }
+
+    if (hitStopTimer > 0) { hitStopTimer -= dt; renderPixelScene(t, 0); requestAnimationFrame(tick); return; }
+    if (floatingEmoji) { floatingEmoji.timer -= dt; if (floatingEmoji.timer <= 0) floatingEmoji = null; }
+    if (pixelCallout) { pixelCallout.timer -= dt; if (pixelCallout.timer <= 0) pixelCallout = null; }
+
     if (battleActive && !isPaused) {
+      updateWeatherParticles();
       if (jabCd > 0) jabCd = Math.max(0, jabCd - dt);
       if (focusCd > 0) focusCd = Math.max(0, focusCd - dt);
       if (guardCd > 0) guardCd = Math.max(0, guardCd - dt);
@@ -2805,53 +2313,82 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       if (hitFlashE > 0) hitFlashE = Math.max(0, hitFlashE - dt);
       if (playerAnimTimer > 0) { playerAnimTimer -= dt; if (playerAnimTimer <= 0) playerAnim = "idle"; }
       if (enemyAnimTimer > 0) { enemyAnimTimer -= dt; if (enemyAnimTimer <= 0) enemyAnim = "idle"; }
-      if (weakspotTimer > 0) { weakspotTimer -= dt; if (weakspotTimer <= 0) clearWeakspot(); }
 
-      const enemyBox = document.getElementById("enemyBox");
-      const stateLabel = document.getElementById("enemyStateLabel");
-      const intentText = document.getElementById("enemyIntentText");
-
-      if (enemyStunTimer > 0) {
-        enemyStunTimer = Math.max(0, enemyStunTimer - dt);
-        enemyBox.classList.add("stunned");
-        stateLabel.textContent = `ОГЛУШЁН (${enemyStunTimer.toFixed(1)}с)`;
-        intentText.textContent = "Бей ХАНТЕР-АЙЗ — повышенный урон!";
+      if (bossRushPauseTimer > 0) {
+        bossRushPauseTimer -= dt;
+        if (bossRushPauseTimer <= 0) pickNextEnemy();
       } else {
-        enemyBox.classList.remove("stunned");
-        enemyIntent += currentEnemy.intentSpeed * dt;
-        if (enemyIntent >= 0.68 && !enemyWarning) { enemyWarning = true; intentText.textContent = "⚠ ВРАГ ЗАМАХНУЛСЯ! ЖМИ «МОГ-ЩИТ [3]»!"; }
-        else if (!enemyWarning) { intentText.textContent = "Жми «МЬЮИНГ» для разгона комбо"; }
-        stateLabel.textContent = enemyWarning ? "АТАКА!" : "Состояние: готов";
-        if (enemyIntent >= 1) { enemyIntent = 0; enemyWarning = false; enemyStrike(); }
+        if (currentWeather.id === "storm") {
+          stormTimer += dt;
+          if (stormTimer >= 6) {
+            stormTimer = 0;
+            playerHp = Math.max(1, playerHp - Math.round(playerMaxHp * 0.1));
+            if (!currentEnemy.isDummy) enemyHp = Math.max(1, enemyHp - Math.round(enemyMaxHp * 0.1));
+            lightningBolts.push({ x: 92, y: 100, life: 0.25 }, { x: 228, y: 100, life: 0.25 });
+            showPixelCallout("ГРОЗА!", "#00f5ff");
+          }
+        }
+        if (currentEnemy.isGolden) {
+          goldenEscapeTimer -= dt;
+          if (goldenEscapeTimer <= 0) { showPixelCallout("УБЕЖАЛ", "#ffe033"); pickNextEnemy(); }
+        }
+        if (currentEnemy.isMimic && mimicPendingAction) {
+          mimicReplayTimer -= dt;
+          if (mimicReplayTimer <= 0) {
+            enemyDash = 0.7;
+            const actDmg = Math.round(currentEnemy.atk * (mimicPendingAction === "overdrive" ? 1.8 : 0.8));
+            playerHp = Math.max(0, playerHp - actDmg);
+            spawnFloatingNumber(document.getElementById("playerBox"), `-${actDmg} (МИМИК)`, "#ff477e");
+            mimicPendingAction = null;
+            if (playerHp <= 0) { state.losses++; saveState(); showBattleOverlay("gameover"); }
+          }
+        }
+        if (enemyStunTimer > 0) {
+          enemyStunTimer = Math.max(0, enemyStunTimer - dt);
+          document.getElementById("enemyStateLabel").textContent = `ОГЛУШЁН (${enemyStunTimer.toFixed(1)}с)`;
+        } else {
+          const warnShift = currentWeather.id === "fog" ? 0.08 : 0;
+          enemyIntent += currentEnemy.intentSpeed * dt;
+          if (enemyIntent >= 0.65 - warnShift && !enemyWarning) {
+            enemyWarning = true;
+            document.getElementById("enemyIntentText").textContent = "⚠ ЗАМАХ! Бей для PERFECT или жми ЩИТ [3]!";
+          }
+          document.getElementById("enemyStateLabel").textContent = enemyWarning ? `ЗАМАХ (${enemyPattern.toUpperCase()})` : "Состояние: готов";
+          if (enemyIntent >= 1) { enemyIntent = 0; enemyWarning = false; enemyStrike(); }
+        }
       }
     }
 
     document.getElementById("enemyIntentFill").style.width = `${Math.min(100, enemyIntent * 100)}%`;
     document.getElementById("jabBtn").disabled = !battleActive || isPaused || jabCd > 0;
     document.getElementById("focusBtn").disabled = !battleActive || isPaused || focusCd > 0;
-    const gBtn = document.getElementById("guardBtn");
-    gBtn.disabled = !battleActive || isPaused || (guardCd > 0 && guardTimer <= 0);
-    gBtn.classList.toggle("guard-active", guardTimer > 0);
+    document.getElementById("guardBtn").disabled = !battleActive || isPaused || (guardCd > 0 && guardTimer <= 0);
+    document.getElementById("guardBtn").classList.toggle("guard-active", guardTimer > 0);
     document.getElementById("overdriveBtn").disabled = !battleActive || isPaused || charge < 100;
 
     renderPixelScene(t, (battleActive && !isPaused) ? dt : 0);
     requestAnimationFrame(tick);
   }
 
-  document.getElementById("jabBtn").addEventListener("click", useJab);
-  document.getElementById("focusBtn").addEventListener("click", useFocus);
-  document.getElementById("guardBtn").addEventListener("click", useGuard);
-  document.getElementById("overdriveBtn").addEventListener("click", useOverdrive);
-  document.getElementById("nextEnemyBtn").addEventListener("click", () => syncLeaderboard().then(pickNextEnemy));
-  document.getElementById("pauseBtn").addEventListener("click", togglePause);
-  document.getElementById("overlayActionBtn").addEventListener("click", startOrResumeBattle);
-  document.getElementById("upgAtkBtn").addEventListener("click", () => upgradeStat("atk"));
-  document.getElementById("upgCritBtn").addEventListener("click", () => upgradeStat("crit"));
-  document.getElementById("upgEvaBtn").addEventListener("click", () => upgradeStat("eva"));
-  document.getElementById("upgHpBtn").addEventListener("click", () => upgradeStat("hp"));
+  document.getElementById("jabBtn").onclick = useJab;
+  document.getElementById("focusBtn").onclick = useFocus;
+  document.getElementById("guardBtn").onclick = useGuard;
+  document.getElementById("overdriveBtn").onclick = useOverdrive;
+  document.getElementById("nextEnemyBtn").onclick = () => pickNextEnemy();
+  document.getElementById("pauseBtn").onclick = togglePause;
+  document.getElementById("overlayActionBtn").onclick = startOrResumeBattle;
+  document.getElementById("upgAtkBtn").onclick = () => upgradeStat("atk");
+  document.getElementById("upgCritBtn").onclick = () => upgradeStat("crit");
+  document.getElementById("upgEvaBtn").onclick = () => upgradeStat("eva");
+  document.getElementById("upgHpBtn").onclick = () => upgradeStat("hp");
+  document.getElementById("lv7CrownBtn").onclick = triggerShadowRawEasterEgg;
 
-  window.addEventListener("keydown", (e) => {
-    if (document.getElementById("startModal").classList.contains("open")) return;
+  document.getElementById("saveNickBtn").onclick = () => {
+    const val = document.getElementById("nickInput").value.trim(); if (!val) return;
+    state.nick = val.slice(0, 20); saveState(); syncLeaderboard(); updateUI();
+  };
+
+  window.addEventListener("keydown", e => {
     if (document.activeElement && document.activeElement.tagName === "INPUT") return;
     if (e.code === "KeyP" || e.code === "Escape") { e.preventDefault(); togglePause(); return; }
     if (!battleActive || isPaused) return;
@@ -2861,50 +2398,57 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     if (e.code === "KeyE") { e.preventDefault(); useOverdrive(); }
   });
 
-  document.getElementById("saveNickBtn").addEventListener("click", () => {
-    const val = document.getElementById("nickInput").value.trim();
-    if (!val) return;
-    state.nick = val.slice(0, 20);
-    saveState(); syncLeaderboard(); updateUI();
-  });
-
   const startModal = document.getElementById("startModal");
   let selectedGender = state.gender;
-  document.getElementById("openStartBtn").addEventListener("click", () => {
-    document.getElementById("modalNickInput").value = state.nick;
-    startModal.classList.add("open");
+  document.getElementById("openStartBtn").onclick = () => { document.getElementById("modalNickInput").value = state.nick; startModal.classList.add("open"); };
+  document.getElementById("closeModalBtn").onclick = () => startModal.classList.remove("open");
+  document.querySelectorAll(".gender-btn").forEach(btn => btn.onclick = () => {
+    document.querySelectorAll(".gender-btn").forEach(b=>b.classList.remove("selected")); btn.classList.add("selected"); selectedGender = btn.dataset.gender;
   });
-  document.getElementById("closeModalBtn").addEventListener("click", () => startModal.classList.remove("open"));
-  document.querySelectorAll(".gender-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".gender-btn").forEach(b => b.classList.remove("selected"));
-      btn.classList.add("selected");
-      selectedGender = btn.dataset.gender;
-    });
-  });
-  document.getElementById("confirmStartBtn").addEventListener("click", () => {
-    const nick = document.getElementById("modalNickInput").value.trim();
-    if (nick) state.nick = nick.slice(0, 20);
-    state.gender = selectedGender === "female" ? "female" : "male";
-    saveState(); syncLeaderboard(); updateUI();
-    startModal.classList.remove("open");
-  });
+  document.getElementById("confirmStartBtn").onclick = () => {
+    const nick = document.getElementById("modalNickInput").value.trim(); if (nick) state.nick = nick.slice(0,20);
+    state.gender = selectedGender; saveState(); updateUI(); startModal.classList.remove("open");
+  };
+
+  const statsModal = document.getElementById("statsModal");
+  document.getElementById("openStatsBtn").onclick = () => {
+    const d = getSkillDamages();
+    document.getElementById("statsTableContent").innerHTML = `
+      <div class="stats-row"><span>Макс. HP</span><strong>${playerMaxHp}</strong></div>
+      <div class="stats-row"><span>ATK</span><strong>${getAtkPower()}</strong></div>
+      <div class="stats-row"><span>МЬЮИНГ / ХАНТЕР</span><span class="ok">${d.jab} / ${d.focus}</span></div>
+      <div class="stats-row"><span>OVERDRIVE</span><span class="ok">${d.overdriveCrit}</span></div>`;
+    statsModal.classList.add("open");
+  };
+  document.getElementById("closeStatsBtn").onclick = () => statsModal.classList.remove("open");
+  document.getElementById("closeStatsBtn2").onclick = () => statsModal.classList.remove("open");
+  document.getElementById("resetSpBtn").onclick = () => {
+    const spent = getTotalSpentForStat(state.stats.atk)+getTotalSpentForStat(state.stats.crit)+getTotalSpentForStat(state.stats.eva)+getTotalSpentForStat(state.stats.hp);
+    if (!spent) return; state.sp += spent; state.stats = { atk:1, crit:1, eva:1, hp:1 };
+    playerMaxHp = calcMaxHp(); playerHp = Math.min(playerHp, playerMaxHp);
+    saveState(); updateUI(); statsModal.classList.remove("open");
+  };
+
+  document.getElementById("closeProfBtn").onclick = () => document.getElementById("playerProfileModal").classList.remove("open");
+  document.getElementById("fightPhantomBtn").onclick = () => {
+    document.getElementById("playerProfileModal").classList.remove("open");
+    if (selectedPhantomPlayer) { pickNextEnemy(selectedPhantomPlayer); showBattleOverlay("ready"); }
+  };
 
   const musicBtn = document.getElementById("musicBtn");
-  musicBtn.addEventListener("click", () => {
+  musicBtn.onclick = () => {
     state.musicEnabled = !state.musicEnabled;
     musicBtn.classList.toggle("active-audio", state.musicEnabled);
     musicBtn.textContent = state.musicEnabled ? "♪ Музыка: ВКЛ" : "♪ Музыка: ВЫКЛ";
-    if (state.musicEnabled) { startMusic(); playSfx("click"); } else { stopMusic(); }
+    if (state.musicEnabled) startMusic(); else stopMusic();
     saveState();
-  });
+  };
 
+  playerMaxHp = calcMaxHp(); playerHp = playerMaxHp;
   renderAchievements();
+  updateTutorialUI();
   updateUI();
-  syncLeaderboard().then(() => {
-    pickNextEnemy();
-    showBattleOverlay("ready");
-  });
+  syncLeaderboard(true).then(() => { pickNextEnemy(); showBattleOverlay("ready"); });
   requestAnimationFrame(tick);
 })();
 </script>
