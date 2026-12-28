@@ -771,15 +771,15 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   @keyframes heavyShake { 0%,100%{transform:translate(0,0)} 20%{transform:translate(-9px,5px)} 45%{transform:translate(8px,-5px)} 75%{transform:translate(-6px,-3px)} }
 
   .pixel-stage-wrap {
-    position: relative; width: 100%; height: 192px; border-radius: 4px;
+    position: relative; width: 100%; height: 245px; border-radius: 6px;
     border: 3px solid var(--accent-2); border-bottom: 5px solid #060312;
     overflow: hidden; background: #09051a; margin-bottom: 10px;
-    box-shadow: 0 0 0 2px #09051a, 0 6px 0 rgba(0,0,0,0.55);
+    box-shadow: 0 0 0 2px #09051a, 0 8px 24px rgba(0, 245, 255, 0.18), 0 6px 0 rgba(0,0,0,0.55);
   }
   #pixelCanvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
   .stage-hud-tag {
     position: absolute; bottom: 6px; left: 8px; font-size: 9px; font-weight: 900;
-    color: var(--accent); background: #09051a; border: 2px solid var(--accent); padding: 1px 6px; z-index: 4;
+    color: var(--accent); background: rgba(9,5,26,0.88); border: 2px solid var(--accent); padding: 1px 6px; z-index: 4;
     box-shadow: 2px 2px 0 #000;
   }
   .stage-pause-btn {
@@ -986,9 +986,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
       <div class="stat-grid">
         <div class="stat-box"><div class="stat-label">Звание</div><div class="stat-val" id="playerRankVal" style="font-size:12px;color:var(--accent);">Саб-6</div></div>
-        <div class="stat-box"><div class="stat-label">Очки</div><div class="stat-val" id="playerPtsVal">386</div></div>
-        <div class="stat-box"><div class="stat-label">Победы / Престиж</div><div class="stat-val" id="winsVal">2 • C0</div></div>
-        <div class="stat-box"><div class="stat-label">Очки SP</div><div class="stat-val" id="spVal" style="color:var(--ok);">4</div></div>
+        <div class="stat-box"><div class="stat-label">Очки</div><div class="stat-val" id="playerPtsVal">0</div></div>
+        <div class="stat-box"><div class="stat-label">Победы / Престиж</div><div class="stat-val" id="winsVal">0 • C0</div></div>
+        <div class="stat-box"><div class="stat-label">Очки SP</div><div class="stat-val" id="spVal" style="color:var(--ok);">0</div></div>
       </div>
 
       <div class="rank-progress-wrap">
@@ -1005,19 +1005,19 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
       <div class="card-title" style="margin-top:10px;margin-bottom:4px;"><span>Ветки прокачки</span><span>скейл SP</span></div>
       <div class="upg-list">
-        <div class="upg-row"><div class="upg-info"><strong>СИЛА (ATK)</strong> <span id="statAtkVal">1</span><span class="upg-sub">+4 урона и +4% к атаке</span></div><button class="upg-btn primary" id="upgAtkBtn">+1 SP</button></div>
-        <div class="upg-row"><div class="upg-info"><strong>ТОЧНОСТЬ (CRIT)</strong> <span id="statCritVal">1/25</span><span class="upg-sub" id="statCritSub">Шанс: 10% • x1.75</span></div><button class="upg-btn primary" id="upgCritBtn">+1 SP</button></div>
-        <div class="upg-row"><div class="upg-info"><strong>СКОРОСТЬ (EVA)</strong> <span id="statEvaVal">1/16</span><span class="upg-sub" id="statEvaSub">Уклон: 0% (кап 60%)</span></div><button class="upg-btn primary" id="upgEvaBtn">+1 SP</button></div>
-        <div class="upg-row"><div class="upg-info"><strong>ЗАЩИТА (HP)</strong> <span id="statHpVal">1</span><span class="upg-sub">+25 HP и +4% к макс. HP</span></div><button class="upg-btn primary" id="upgHpBtn">+1 SP</button></div>
+        <div class="upg-row"><div class="upg-info"><strong>СИЛА (ATK)</strong> <span id="statAtkVal">1</span><span class="upg-sub">+4 урона и +4% к атаке</span></div><button class="upg-btn primary" id="upgAtkBtn" disabled="">+1 SP</button></div>
+        <div class="upg-row"><div class="upg-info"><strong>ТОЧНОСТЬ (CRIT)</strong> <span id="statCritVal">1/25</span><span class="upg-sub" id="statCritSub">Шанс: 10% • x1.75</span></div><button class="upg-btn primary" id="upgCritBtn" disabled="">+1 SP</button></div>
+        <div class="upg-row"><div class="upg-info"><strong>СКОРОСТЬ (EVA)</strong> <span id="statEvaVal">1/16</span><span class="upg-sub" id="statEvaSub">Уклон: 0% (кап 60%)</span></div><button class="upg-btn primary" id="upgEvaBtn" disabled="">+1 SP</button></div>
+        <div class="upg-row"><div class="upg-info"><strong>ЗАЩИТА (HP)</strong> <span id="statHpVal">1</span><span class="upg-sub">+25 HP и +4% к макс. HP</span></div><button class="upg-btn primary" id="upgHpBtn" disabled="">+1 SP</button></div>
       </div>
     </div>
 
     <div class="tab-pane" id="paneLook">
       <div class="card-title"><span>Косметика бойца</span><span id="lookRankTag">Саб-6</span></div>
-      <div class="custom-group"><span class="custom-label">Цвет кожи</span><div class="swatch-row" id="skinSwatches"><button type="button" class="swatch " style="background: rgb(242, 198, 160);"></button><button type="button" class="swatch " style="background: rgb(217, 155, 108);"></button><button type="button" class="swatch active" style="background: rgb(141, 85, 36);"></button><button type="button" class="swatch " style="background: rgb(232, 213, 196);"></button><button type="button" class="swatch " style="background: rgb(163, 213, 255);"></button></div></div>
-      <div class="custom-group"><span class="custom-label">Цвет волос</span><div class="swatch-row" id="hairSwatches"><button type="button" class="swatch " style="background: rgb(43, 29, 20);"></button><button type="button" class="swatch " style="background: rgb(17, 10, 36);"></button><button type="button" class="swatch active" style="background: rgb(255, 224, 51);"></button><button type="button" class="swatch " style="background: rgb(123, 97, 255);"></button><button type="button" class="swatch " style="background: rgb(0, 245, 255);"></button><button type="button" class="swatch " style="background: rgb(232, 232, 240);"></button></div></div>
-      <div class="custom-group"><span class="custom-label">Экипировка</span><div class="swatch-row" id="outfitSwatches"><button type="button" class="swatch " style="background: rgb(123, 97, 255);"></button><button type="button" class="swatch " style="background: rgb(255, 224, 51);"></button><button type="button" class="swatch " style="background: rgb(0, 245, 255);"></button><button type="button" class="swatch " style="background: rgb(46, 242, 159);"></button><button type="button" class="swatch active" style="background: rgb(27, 20, 59);"></button><button type="button" class="swatch " style="background: rgb(255, 71, 126);"></button></div></div>
-      <div class="custom-group"><span class="custom-label">Цвет ауры</span><div class="swatch-row" id="auraSwatches"><button type="button" class="swatch " style="background: rgb(255, 224, 51);"></button><button type="button" class="swatch " style="background: rgb(123, 97, 255);"></button><button type="button" class="swatch " style="background: rgb(0, 245, 255);"></button><button type="button" class="swatch active" style="background: rgb(46, 242, 159);"></button><button type="button" class="swatch " style="background: rgb(255, 71, 126);"></button></div></div>
+      <div class="custom-group"><span class="custom-label">Цвет кожи</span><div class="swatch-row" id="skinSwatches"><button type="button" class="swatch active" style="background: rgb(242, 198, 160);"></button><button type="button" class="swatch " style="background: rgb(217, 155, 108);"></button><button type="button" class="swatch " style="background: rgb(141, 85, 36);"></button><button type="button" class="swatch " style="background: rgb(232, 213, 196);"></button><button type="button" class="swatch " style="background: rgb(163, 213, 255);"></button></div></div>
+      <div class="custom-group"><span class="custom-label">Цвет волос</span><div class="swatch-row" id="hairSwatches"><button type="button" class="swatch active" style="background: rgb(43, 29, 20);"></button><button type="button" class="swatch " style="background: rgb(17, 10, 36);"></button><button type="button" class="swatch " style="background: rgb(255, 224, 51);"></button><button type="button" class="swatch " style="background: rgb(123, 97, 255);"></button><button type="button" class="swatch " style="background: rgb(0, 245, 255);"></button><button type="button" class="swatch " style="background: rgb(232, 232, 240);"></button></div></div>
+      <div class="custom-group"><span class="custom-label">Экипировка</span><div class="swatch-row" id="outfitSwatches"><button type="button" class="swatch active" style="background: rgb(123, 97, 255);"></button><button type="button" class="swatch " style="background: rgb(255, 224, 51);"></button><button type="button" class="swatch " style="background: rgb(0, 245, 255);"></button><button type="button" class="swatch " style="background: rgb(46, 242, 159);"></button><button type="button" class="swatch " style="background: rgb(27, 20, 59);"></button><button type="button" class="swatch " style="background: rgb(255, 71, 126);"></button></div></div>
+      <div class="custom-group"><span class="custom-label">Цвет ауры</span><div class="swatch-row" id="auraSwatches"><button type="button" class="swatch " style="background: rgb(255, 224, 51);"></button><button type="button" class="swatch " style="background: rgb(123, 97, 255);"></button><button type="button" class="swatch active" style="background: rgb(0, 245, 255);"></button><button type="button" class="swatch " style="background: rgb(46, 242, 159);"></button><button type="button" class="swatch " style="background: rgb(255, 71, 126);"></button></div></div>
       <div class="custom-group">
         <span class="custom-label">Причёска</span>
         <select id="hairStyleSelect" style="width:100%;">
@@ -1050,13 +1050,14 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
     <div class="arena-mod-bar" id="arenaModBar">
       <span id="arenaModName">Стандартная арена</span>
-      <span id="arenaEnvTag" style="color:var(--accent);">Арена: Неон-Улица • FX: Искры • 🌧 Дождь</span>
+      <span id="arenaEnvTag" style="color:var(--accent);">Арена: Подземелье МК • FX: Пламя • ❄ Снег</span>
       <span id="raidWaveTag" style="color:var(--ok);"></span>
     </div>
 
     <div class="pixel-stage-wrap">
-      <canvas id="pixelCanvas" width="320" height="140"></canvas>
-      <div class="stage-hud-tag" id="stageTag">НЕОН-УЛИЦА</div>
+      <!-- Увеличенное внутреннее разрешение для детального пиксель-арта как на референсе -->
+      <canvas id="pixelCanvas" width="480" height="210"></canvas>
+      <div class="stage-hud-tag" id="stageTag">ПОДЗЕМЕЛЬЕ МК</div>
       <button id="pauseBtn" class="stage-pause-btn" title="Пауза [P / Esc]">⏸</button>
 
       <div class="tutorial-banner show" id="tutorialBanner">
@@ -1064,7 +1065,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <button class="tutorial-skip-btn" id="tutorialSkipBtn">Понятно</button>
       </div>
 
-      <div class="stage-overlay open" id="battleOverlayModal">
+      <div class="stage-overlay" id="battleOverlayModal">
         <div id="overlayTitle" style="font-size:17px;font-weight:900;color:var(--accent);">ГОТОВ К БОЮ?</div>
         <div id="overlaySub" style="font-size:11px;color:var(--muted);margin-top:3px;">Противник: Антимог-Зверь #50.</div>
         <div id="overlayStats" class="stage-overlay-stats">
@@ -1080,7 +1081,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     <div class="fighters">
       <div class="fighter" id="playerBox">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong style="font-size:13px;" id="playerArenaName">хуй</strong>
+          <strong style="font-size:13px;" id="playerArenaName">RAW</strong>
           <span style="font-size:10px;color:var(--accent);" id="playerSubLabel"><span class="crown-trigger " id="lv7CrownBtnDynamic">👑</span>LV.1 • Саб-6</span>
         </div>
         <div class="hp-bar"><div class="hp-fill" id="playerHpBar" style="width: 100%;"></div></div>
@@ -1102,7 +1103,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <div class="hp-bar"><div class="hp-fill enemy" id="enemyHpBar" style="width: 100%;"></div></div>
         <div class="status-pills" id="enemyStatusPills"></div>
         <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:2px;">
-          <span>HP</span><span id="enemyHpText">135 / 135</span>
+          <span>HP</span><span id="enemyHpText">120 / 120</span>
         </div>
       </div>
     </div>
@@ -1119,16 +1120,16 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <div class="intent-meta">
         <span id="enemyStateLabel">Состояние: готов</span>
         <span id="chargeInfo">Заряд: 0%</span>
-        <span id="enemyAtkInfo">Урон врага: 12</span>
+        <span id="enemyAtkInfo">Урон врага: 11</span>
       </div>
-      <div class="intent-bar"><div class="intent-fill" id="enemyIntentFill" style="width: 0%;"></div></div>
+      <div class="intent-bar"><div class="intent-fill" id="enemyIntentFill" style="width: 52.5336%;"></div></div>
       <div class="intent-text" id="enemyIntentText">Жми «МЬЮИНГ» для разгона комбо</div>
     </div>
 
     <div class="skills-grid">
-      <button class="skill-btn jab tut-arrow-target" id="jabBtn" disabled=""><span class="sk-key">1 / SPC</span><span class="sk-icon">👊</span><span class="sk-name">МЬЮИНГ</span><span class="sk-sub">Стакает отёк</span></button>
-      <button class="skill-btn focus" id="focusBtn" disabled=""><span class="sk-key">2</span><span class="sk-icon">👁️</span><span class="sk-name">ХАНТЕР-АЙЗ</span><span class="sk-sub">Кровотечение</span></button>
-      <button class="skill-btn guard" id="guardBtn" disabled=""><span class="sk-key">3</span><span class="sk-icon">🛡️</span><span class="sk-name">МОГ-ЩИТ</span><span class="sk-sub">Блок / Пари</span></button>
+      <button class="skill-btn jab tut-arrow-target" id="jabBtn"><span class="sk-key">1 / SPC</span><span class="sk-icon">👊</span><span class="sk-name">МЬЮИНГ</span><span class="sk-sub">Стакает отёк</span></button>
+      <button class="skill-btn focus" id="focusBtn"><span class="sk-key">2</span><span class="sk-icon">👁️</span><span class="sk-name">ХАНТЕР-АЙЗ</span><span class="sk-sub">Кровотечение</span></button>
+      <button class="skill-btn guard" id="guardBtn"><span class="sk-key">3</span><span class="sk-icon">🛡️</span><span class="sk-name">МОГ-ЩИТ</span><span class="sk-sub">Блок / Пари</span></button>
     </div>
 
     <div class="strike-row">
@@ -1220,13 +1221,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       </div></div>
     <div class="telemetry-box" id="telemetryBox">
       <strong>Anti-Cheat / Session:</strong><br>
-      Nonce: <span id="nonceVal">b74c4eae</span> | Аномалий: <span id="anomVal">0</span><br>
+      Nonce: <span id="nonceVal">962c360f</span> | Аномалий: <span id="anomVal">0</span><br>
       Подбор: <span id="matchmakingStatus">моб LV.1</span><br>
       Чтение: <span id="serverDiag">подключено! игроков: 20</span> | Запись: <span id="pushDiag">OK (сохранено)</span>
     </div>
     <div style="margin-top:10px;">
-      <div class="card-title" style="margin-bottom:4px;"><span>Достижения</span><span id="achCountLabel">1 / 7</span></div>
-      <div class="ach-grid" id="achGrid"><div class="ach-item "><div class="ach-icon">🔒</div><div><div class="ach-title">Первый Мог</div><div class="ach-desc">Победи первого противника</div></div></div><div class="ach-item "><div class="ach-icon">🔒</div><div><div class="ach-title">Комбо-Мастер</div><div class="ach-desc">Набей серию x10 COMBO</div></div></div><div class="ach-item "><div class="ach-icon">🔒</div><div><div class="ach-title">Железная Челюсть</div><div class="ach-desc">Сделай идеальное парирование</div></div></div><div class="ach-item "><div class="ach-icon">🔒</div><div><div class="ach-title">Снайпер Критов</div><div class="ach-desc">Поймай уязвимую точку</div></div></div><div class="ach-item "><div class="ach-icon">🔒</div><div><div class="ach-title">Новый Уровень</div><div class="ach-desc">Достигни ранга Саб-5</div></div></div><div class="ach-item "><div class="ach-icon">🔒</div><div><div class="ach-title">Бог Арены</div><div class="ach-desc">Стань True Adam / True Eva</div></div></div><div class="ach-item unlocked"><div class="ach-icon">🪞</div><div><div class="ach-title">Победил себя</div><div class="ach-desc">Победи врага-мимика</div></div></div></div>
+      <div class="card-title" style="margin-bottom:4px;"><span>Достижения</span><span id="achCountLabel">0 / 7</span></div>
+      <div class="ach-grid" id="achGrid"><div class="ach-item "><div class="ach-icon">🔒</div><div><div class="ach-title">Первый Мог</div><div class="ach-desc">Победи первого противника</div></div></div><div class="ach-item "><div class="ach-icon">🔒</div><div><div class="ach-title">Комбо-Мастер</div><div class="ach-desc">Набей серию x10 COMBO</div></div></div><div class="ach-item "><div class="ach-icon">🔒</div><div><div class="ach-title">Железная Челюсть</div><div class="ach-desc">Сделай идеальное парирование</div></div></div><div class="ach-item "><div class="ach-icon">🔒</div><div><div class="ach-title">Снайпер Критов</div><div class="ach-desc">Поймай уязвимую точку</div></div></div><div class="ach-item "><div class="ach-icon">🔒</div><div><div class="ach-title">Новый Уровень</div><div class="ach-desc">Достигни ранга Саб-5</div></div></div><div class="ach-item "><div class="ach-icon">🔒</div><div><div class="ach-title">Бог Арены</div><div class="ach-desc">Стань True Adam / True Eva</div></div></div><div class="ach-item "><div class="ach-icon">🔒</div><div><div class="ach-title">Победил себя</div><div class="ach-desc">Победи врага-мимика</div></div></div></div>
     </div>
   </aside>
 </main>
@@ -1308,7 +1309,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     { id: "neon_dust", name: "Неоновая пыль", icon: "✨" },
     { id: "storm", name: "Гроза", icon: "⛈" }
   ];
-  let currentWeather = WEATHER_TYPES[0];
+  let currentWeather = WEATHER_TYPES[5];
   let stormTimer = 0;
 
   const ARENA_NAMES = ["Неон-Улица", "Подземелье МК", "Золотой Додзё"];
@@ -1372,7 +1373,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     nick: "RAW", gender: "male", level: 1, points: 0, sp: 0, hitsCount: 0,
     wins: 0, losses: 0, prestige: 0, bestRunPoints: 0, bestCombo: 0,
     stats: { atk: 1, crit: 1, eva: 1, hp: 1 },
-    look: { skin: "#f2c6a0", hair: "#2b1d14", outfit: "#7b61ff", aura: "#ffe033", hairStyle: 0, modelId: 0 },
+    look: { skin: "#f2c6a0", hair: "#2b1d14", outfit: "#7b61ff", aura: "#00f5ff", hairStyle: 0, modelId: 0 },
     musicEnabled: true, achievements: [],
     daily: { date: todayStr, parry: 0, boss: 0, combo: 0, claimed: [] }
   };
@@ -1410,7 +1411,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   let lastHitTs = 0, charge = 0, combo = 0;
   let globalPlayersCache = [], lbFilter = "all", lastPullTs = 0, selectedPhantomPlayer = null;
 
-  let gameMode = "classic"; // classic | training | raid | bossrush
+  let gameMode = "classic";
   let raidWave = 1;
   let bossRushIndex = 0;
   let bossRushQueue = [];
@@ -1442,7 +1443,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   let weakspotEl = null, weakspotTimer = 0;
   let playerDash = 0, enemyDash = 0, hitFlashP = 0, hitFlashE = 0, hitStopTimer = 0;
   let playerAnim = "idle", enemyAnim = "idle", playerAnimTimer = 0, enemyAnimTimer = 0;
-  let floatingEmoji = null, pixelCallout = null, shockwaves = [], lightningBolts = [], slashArcs = [], particles = [];
+  let floatingEmoji = null, pixelCallout = null, shockwaves = [], lightningBolts = [], slashArcs = [], particles = [], rainSplashes = [];
+  let clashFlash = 0;
+  let ambientBoltTimer = 2.4;
 
   function getTitle() {
     if (bossRushCleared) return "Босс-убийца";
@@ -1632,43 +1635,122 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     renderLeaderboard(combined.slice(0, 8));
   }
 
-  // === 16-BIT ПИКСЕЛЬ-АРТ СЦЕНА (ИЗ ОРИГИНАЛЬНОГО КОДА + ПОГОДА + МИМИК/ЗОЛОТО) ===
-  const PIX_W = 320, PIX_H = 140;
+  // === ВЫСОКОДЕТАЛИЗИРОВАННАЯ ПИКСЕЛЬ-АРТ АРЕНА (480x210) ===
+  const PIX_W = 480, PIX_H = 210;
   const canvas = document.getElementById("pixelCanvas");
   const ctx = canvas.getContext("2d", { alpha: false });
   ctx.imageSmoothingEnabled = false;
   function pRect(x, y, w, h, c) { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); }
 
-  function spawnParticles(nx, ny, color, count = 12) {
+  // === ЗАГРУЗЧИК СПРАЙТ-ЛИСТОВ И ФОНОВ (1000128485..1000128487) ===
+  const SPRITE_FILES = {
+    fighters: "1000128485.jpg", // True Adam, True Eva, Gigachad, Ninja, Antimog, Demon Boss, Golden/Mimic
+    fx: "1000128484.jpg",       // Sparks, slashes, shields, auras, lightning
+    enemies: "1000128487.jpg",  // Mobs, special enemies, legendary bosses
+    bgs: "1000128486.jpg"       // Neon-Street, Underground MK Dungeon, Dojo
+  };
+  const SPRITES = {};
+  Object.entries(SPRITE_FILES).forEach(([key, src]) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.src = src;
+    SPRITES[key] = img;
+  });
+  function spriteReady(key) {
+    const im = SPRITES[key];
+    return im && im.complete && im.naturalWidth > 0;
+  }
+
+  // Отрисовка кадра из спрайт-листа с вырезанием чёрного фона (screen/lighter для FX и спрайтов)
+  function drawSpriteFrame(key, sx, sy, sw, sh, dx, dy, dw, dh, facing = 1, blendMode = "screen", alpha = 1) {
+    if (!spriteReady(key)) return false;
+    const im = SPRITES[key];
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.globalCompositeOperation = blendMode;
+    ctx.translate(Math.round(dx), Math.round(dy));
+    ctx.scale(facing, 1);
+    ctx.drawImage(im, sx, sy, sw, sh, Math.round(-dw / 2), Math.round(-dh), Math.round(dw), Math.round(dh));
+    ctx.restore();
+    return true;
+  }
+
+  // Универсальный фон из 1000128486.jpg (3 горизонтальные полосы справа от подписи)
+  function drawBgSprite(stageIdx, floorY) {
+    if (!spriteReady("bgs")) return false;
+    const im = SPRITES.bgs;
+    const sx = Math.floor(im.naturalWidth * 0.16);
+    const sw = Math.floor(im.naturalWidth * 0.84);
+    const bandH = Math.floor(im.naturalHeight / 3);
+    const sy = Math.min(2, Math.max(0, stageIdx)) * bandH;
+    ctx.save();
+    ctx.drawImage(im, sx, sy, sw, bandH, 0, 0, PIX_W, PIX_H);
+    // Лёгкая виньетка снизу для контраста бойцов и HUD
+    const vig = ctx.createLinearGradient(0, floorY - 12, 0, PIX_H);
+    vig.addColorStop(0, "rgba(0,0,0,0)");
+    vig.addColorStop(1, "rgba(5,4,14,0.42)");
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, floorY - 12, PIX_W, PIX_H - (floorY - 12));
+    ctx.restore();
+    return true;
+  }
+
+  // Маппинг анимации в колонку 0..5 для 1000128485.jpg (6 колонок x 7 строк)
+  function getFighterCol(animState, isBlocking, isStunned, isOverdrive) {
+    if (isStunned) return 4;
+    if (isOverdrive) return 5;
+    if (isBlocking) return 3;
+    if (animState === "hurt") return 4;
+    if (animState === "crit") return 2;
+    if (animState === "jab") return 1;
+    return 0;
+  }
+
+  function spawnLightningBranch(x, y, maxY, col = "#9bf6ff") {
+    const pts = [];
+    let cx = x, cy = y;
+    while (cy < maxY) {
+      pts.push({ x: Math.round(cx), y: Math.round(cy) });
+      cy += 6 + Math.floor(Math.random() * 8);
+      cx += (Math.random() - 0.5) * 16;
+    }
+    lightningBolts.push({ pts, life: 0.22 + Math.random() * 0.14, color: col });
+  }
+
+  function spawnParticles(nx, ny, color, count = 16) {
     const fx = currentHitFx;
     const fxColor = fx === 1 ? "#00f5ff" : (fx === 2 ? "#ff6b35" : color);
-    const allowed = Math.min(count, Math.max(0, 40 - particles.length));
+    const allowed = Math.min(count, Math.max(0, 85 - particles.length));
     for (let i = 0; i < allowed; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = 0.22 + Math.random() * 0.68;
       particles.push({
         x: nx, y: ny,
-        vx: (Math.random() - 0.5) * 0.6,
-        vy: -Math.random() * 0.6 - 0.15,
-        life: 0.28 + Math.random() * 0.22,
-        color: (fx === 2 && i % 2 === 0) ? "#ffe033" : fxColor,
-        size: fx === 2 ? 3 : 2 + Math.floor(Math.random() * 2),
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 0.18,
+        life: 0.26 + Math.random() * 0.26,
+        color: i % 3 === 0 ? "#ffffff" : ((fx === 2 && i % 2 === 0) ? "#ffe033" : fxColor),
+        size: i % 4 === 0 ? 3 : 2,
         isWeather: false
       });
     }
-    if (fx === 1 && lightningBolts.length < 3) lightningBolts.push({ x: Math.round(nx * PIX_W), y: Math.round(ny * PIX_H), life: 0.16 });
+    if (fx === 1 && lightningBolts.length < 4) spawnLightningBranch(nx * PIX_W, 0, ny * PIX_H, "#00f5ff");
   }
-  function spawnShockwave(nx, ny, color) { if (shockwaves.length < 4) shockwaves.push({ x: nx, y: ny, r: 4, maxR: 28, color, life: 0.2 }); }
-  function spawnSlashArc(x, y, facing, color) { slashArcs.push({ x, y, facing, color, life: 0.14 }); }
+  function spawnShockwave(nx, ny, color) { if (shockwaves.length < 5) shockwaves.push({ x: nx, y: ny, r: 6, maxR: 48, color, life: 0.24 }); }
+  function spawnSlashArc(x, y, facing, color) { slashArcs.push({ x, y, facing, color, life: 0.18 }); }
 
   function updateWeatherParticles() {
     if (currentWeather.id === "clear") return;
+    const maxW = currentWeather.id === "rain" || currentWeather.id === "storm" ? 36 : 20;
     const weatherCount = particles.filter(p => p.isWeather).length;
-    if (weatherCount < 10 && particles.length < 40) {
-      const col = currentWeather.id === "rain" ? "#74c0fc" : (currentWeather.id === "snow" ? "#ffffff" : (currentWeather.id === "neon_dust" ? "#ff477e" : "#ffe033"));
+    if (weatherCount < maxW && particles.length < 95) {
+      const isRain = currentWeather.id === "rain" || currentWeather.id === "storm";
+      const col = isRain ? "#8ee3ff" : (currentWeather.id === "snow" ? "#ffffff" : (currentWeather.id === "neon_dust" ? "#ff477e" : "#ffe033"));
       particles.push({
-        x: Math.random(), y: 0.02,
-        vx: currentWeather.id === "rain" ? -0.14 : (Math.random() - 0.5) * 0.08,
-        vy: currentWeather.id === "rain" ? 0.85 : (currentWeather.id === "snow" ? 0.18 : 0.12),
-        life: 1.2, color: col, size: currentWeather.id === "rain" ? 1 : 2, isWeather: true
+        x: Math.random() * 1.15, y: 0.0,
+        vx: isRain ? -0.22 : (Math.random() - 0.5) * 0.06,
+        vy: isRain ? 1.15 : (currentWeather.id === "snow" ? 0.18 : 0.1),
+        life: 1.5, color: col, size: isRain ? 1 : 2, isWeather: true, isRain
       });
     }
   }
@@ -1693,203 +1775,781 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     bgCtx.clearRect(0, 0, w, h);
     if (currentWeather.id === "fog") { bgCtx.fillStyle = "rgba(180, 195, 220, 0.10)"; bgCtx.fillRect(0, 0, w, h); }
     for (const o of bgOrbs) {
-      o.y += (currentWeather.id === "rain" ? o.vy * 4 : -o.vy) * dt;
+      o.y += (currentWeather.id === "rain" || currentWeather.id === "storm" ? o.vy * 4 : -o.vy) * dt;
       if (o.y > 1.05) o.y = -0.05;
       if (o.y < -0.05) o.y = 1.05;
       bgCtx.fillStyle = currentWeather.id === "snow" ? "#ffffff" : o.color;
       bgCtx.globalAlpha = 0.35;
-      bgCtx.fillRect(Math.round(o.x * w), Math.round(o.y * h), currentWeather.id === "rain" ? 2 : 3, currentWeather.id === "rain" ? 14 : 3);
+      bgCtx.fillRect(Math.round(o.x * w), Math.round(o.y * h), (currentWeather.id === "rain" || currentWeather.id === "storm") ? 2 : 3, (currentWeather.id === "rain" || currentWeather.id === "storm") ? 14 : 3);
     }
     bgCtx.globalAlpha = 1;
   }
 
+  // Детализированная Неон-Улица в грозу (как на референсе)
   function drawArenaStreet(t, floorY) {
-    pRect(0, 0, PIX_W, 30, "#09061a"); pRect(0, 30, PIX_W, 28, "#140e33"); pRect(0, 58, PIX_W, 46, "#21164a");
-    pRect(250, 14, 24, 24, "#d49b00"); pRect(252, 12, 20, 24, "#ffe033");
-    const buildings = [
-      { x: 0, w: 42, h: 72, c: "#181038" }, { x: 46, w: 36, h: 58, c: "#1e1445" },
-      { x: 86, w: 50, h: 80, c: "#140c2e" }, { x: 142, w: 38, h: 54, c: "#1c1240" },
-      { x: 184, w: 56, h: 76, c: "#160e33" }, { x: 244, w: 40, h: 62, c: "#1f1547" },
-      { x: 288, w: 34, h: 68, c: "#150d30" }
+    if (drawBgSprite(0, floorY)) return;
+    // Глубокое грозовое небо со слоями облаков
+    pRect(0, 0, PIX_W, 38, "#081226");
+    pRect(0, 38, PIX_W, 38, "#102140");
+    pRect(0, 76, PIX_W, 44, "#1a2f59");
+    pRect(0, 120, PIX_W, 36, "#242854");
+
+    // Пиксельные грозовые облака
+    for (let i = 0; i < 8; i++) {
+      const cx = (i * 74 + Math.floor(t * 6)) % (PIX_W + 80) - 40;
+      pRect(cx, 6 + (i % 3) * 8, 62, 16, "#162847");
+      pRect(cx + 10, 2 + (i % 3) * 8, 42, 8, "#223b66");
+    }
+
+    // Центральное синее свечение за молнией
+    const gGlow = ctx.createRadialGradient(PIX_W * 0.49, 64, 6, PIX_W * 0.49, 75, 130);
+    gGlow.addColorStop(0, "rgba(110, 210, 255, 0.38)");
+    gGlow.addColorStop(0.5, "rgba(40, 110, 220, 0.16)");
+    gGlow.addColorStop(1, "rgba(8, 18, 38, 0)");
+    ctx.fillStyle = gGlow;
+    ctx.fillRect(0, 0, PIX_W, floorY);
+
+    // Дальний силуэт города
+    const farB = [
+      {x: 110, w: 38, h: 98}, {x: 152, w: 34, h: 112}, {x: 190, w: 46, h: 92},
+      {x: 242, w: 42, h: 116}, {x: 288, w: 36, h: 96}, {x: 328, w: 40, h: 108}
     ];
-    for (const b of buildings) {
-      pRect(b.x, floorY - b.h, b.w, b.h, b.c);
-      for (let wy = floorY - b.h + 6; wy < floorY - 12; wy += 8) {
+    for (const b of farB) {
+      pRect(b.x, floorY - b.h, b.w, b.h, "#0d1630");
+      for (let wy = floorY - b.h + 10; wy < floorY - 22; wy += 9) {
         for (let wx = b.x + 5; wx < b.x + b.w - 6; wx += 8) {
-          if (((wx * 3 + wy + Math.floor(t * 1.5)) % 5) === 0) pRect(wx, wy, 4, 4, (wx % 16 === 0) ? "#ffe033" : "#00f5ff");
+          if ((wx * 7 + wy) % 5 === 0) pRect(wx, wy, 3, 4, (wx % 16 === 0) ? "#3b82f6" : "#a855f7");
         }
       }
     }
-    const signOn = Math.floor(t * 4) % 6 !== 0;
-    pRect(96, 36, 30, 12, "#070312"); pRect(97, 37, 28, 10, signOn ? "#ff477e" : "#4a1228");
-    pRect(0, floorY, PIX_W, PIX_H - floorY, "#1f1b2e"); pRect(0, floorY, PIX_W, 3, "#3b3454");
-    for (let x = 0; x < PIX_W; x += 28) pRect(x + 6, floorY + 14, 14, 3, "#ffe033");
+
+    // Левые и правые здания в перспективе (аллея)
+    pRect(0, 0, 108, floorY, "#17142b");
+    pRect(108, 20, 28, floorY - 20, "#121024");
+    pRect(0, 118, 108, 38, "#1f1d36"); // нижняя стена/ролл-штора
+    for (let y = 122; y < floorY - 6; y += 5) pRect(6, y, 52, 2, "#2e2b4a");
+    // Граффити-мазки
+    pRect(14, 128, 18, 6, "#00f5ff"); pRect(26, 134, 22, 5, "#ff477e");
+
+    pRect(372, 0, 108, floorY, "#17142b");
+    pRect(344, 26, 28, floorY - 26, "#121024");
+    pRect(372, 114, 108, 42, "#1e1b33");
+    for (let wy = 24; wy < 104; wy += 24) {
+      pRect(388, wy, 20, 14, "#0d1429");
+      pRect(420, wy, 20, 14, (wy === 48) ? "#2d4c7c" : "#0d1429");
+      pRect(450, wy, 18, 14, "#0d1429");
+    }
+
+    // Неоновые вывески "MOG" слева и "LOOKSMAX" справа
+    const flicker = Math.floor(t * 7) % 11 !== 0;
+    // Левая MOG (маджента)
+    pRect(0, 48, 58, 26, "#1a061c");
+    pRect(2, 50, 54, 22, flicker ? "#d9268a" : "#61113e");
+    pRect(4, 52, 50, 18, "#2b0924");
+    ctx.font = "bold 12px monospace"; ctx.textAlign = "left";
+    ctx.fillStyle = flicker ? "#ff77cb" : "#802058";
+    ctx.fillText("MOG", 12, 65);
+    // Вторая синяя вывеска сзади слева
+    pRect(74, 62, 22, 40, "#0b1e36");
+    pRect(76, 64, 18, 36, "#00d4ff");
+    pRect(78, 66, 14, 32, "#072038");
+
+    // Правая LOOKSMAX (бирюзово-фиолетовая)
+    pRect(390, 58, 86, 26, "#0a1c2e");
+    pRect(392, 60, 82, 22, "#00d4ff");
+    pRect(394, 62, 78, 18, "#08182b");
+    ctx.font = "bold 10px monospace"; ctx.textAlign = "left";
+    ctx.fillStyle = "#8cf0ff";
+    ctx.fillText("LOOKSMAX", 398, 75);
+
+    // Мокрый асфальт и перспектива дороги
+    pRect(0, floorY, PIX_W, PIX_H - floorY, "#191c2e");
+    pRect(0, floorY, PIX_W, 3, "#3c4669");
+    // Тротуары по бокам
+    pRect(0, floorY, 108, 14, "#24283d");
+    pRect(372, floorY, 108, 14, "#24283d");
+
+    // Отражения неона на мокрой улице
+    const rLeft = ctx.createLinearGradient(0, floorY, 0, PIX_H);
+    rLeft.addColorStop(0, "rgba(255, 65, 165, 0.28)");
+    rLeft.addColorStop(1, "rgba(255, 65, 165, 0)");
+    ctx.fillStyle = rLeft; ctx.fillRect(10, floorY + 2, 110, 46);
+
+    const rRight = ctx.createLinearGradient(0, floorY, 0, PIX_H);
+    rRight.addColorStop(0, "rgba(0, 220, 255, 0.26)");
+    rRight.addColorStop(1, "rgba(0, 220, 255, 0)");
+    ctx.fillStyle = rRight; ctx.fillRect(350, floorY + 2, 120, 46);
+
+    // Отражение вспышки молнии в центре дороги
+    pRect(190, floorY + 6, 100, 3, "rgba(120, 220, 255, 0.28)");
+    pRect(160, floorY + 18, 160, 4, "rgba(120, 220, 255, 0.16)");
+    pRect(130, floorY + 34, 220, 5, "rgba(255, 224, 51, 0.10)");
+
+    // Пиксельные лужи и рябь от дождя
+    for (let i = 0; i < 6; i++) {
+      const px = 40 + i * 74;
+      const py = floorY + 16 + (i % 3) * 12;
+      const w = 24 + ((Math.floor(t * 8 + i * 3) % 4) * 3);
+      pRect(px - w / 2, py, w, 2, "rgba(160, 230, 255, 0.35)");
+    }
   }
 
   function drawArenaDungeonMK(t, floorY) {
+    if (drawBgSprite(1, floorY)) return;
     pRect(0, 0, PIX_W, floorY, "#14070e");
-    for (let y = 0; y < floorY; y += 12) pRect(0, y, PIX_W, 1, "#2b0f1c");
-    [60, 160, 260].forEach(ax => {
-      pRect(ax - 28, 22, 56, floorY - 22, "#0b0308");
-      for (let gx = ax - 18; gx <= ax + 18; gx += 9) pRect(gx, 24, 2, floorY - 24, "#241820");
+    for (let y = 0; y < floorY; y += 16) pRect(0, y, PIX_W, 2, "#2b0f1c");
+    [80, 240, 400].forEach(ax => {
+      pRect(ax - 44, 26, 88, floorY - 26, "#0b0308");
+      pRect(ax - 48, 22, 96, 6, "#3a1626");
+      for (let gx = ax - 30; gx <= ax + 30; gx += 12) pRect(gx, 28, 3, floorY - 28, "#291a24");
     });
-    [32, 128, 192, 288].forEach(fx => {
-      const fl = Math.round(Math.sin(t * 14 + fx) * 2);
-      pRect(fx - 4, 44 + fl, 8, 6, "#ff477e"); pRect(fx - 2, 38 - fl, 4, 5, "#ffe033");
+    // Факелы с динамическим свечением
+    [40, 160, 320, 440].forEach(fx => {
+      const fl = Math.round(Math.sin(t * 14 + fx) * 3);
+      const glow = ctx.createRadialGradient(fx, 68, 2, fx, 68, 42);
+      glow.addColorStop(0, "rgba(255, 160, 40, 0.38)");
+      glow.addColorStop(1, "rgba(255, 60, 20, 0)");
+      ctx.fillStyle = glow; ctx.fillRect(fx - 42, 26, 84, 84);
+      pRect(fx - 3, 74, 6, 16, "#4a2e1a");
+      pRect(fx - 6, 64 + fl, 12, 10, "#ff477e");
+      pRect(fx - 3, 56 - fl, 6, 8, "#ffe033");
     });
-    pRect(0, floorY, PIX_W, PIX_H - floorY, "#2e1622"); pRect(0, floorY, PIX_W, 3, "#6e2b45");
+    pRect(0, floorY, PIX_W, PIX_H - floorY, "#2e1622");
+    pRect(0, floorY, PIX_W, 4, "#7a2c4a");
+    for (let x = 20; x < PIX_W; x += 64) pRect(x, floorY + 20, 26, 3, "rgba(255, 71, 126, 0.35)");
   }
 
   function drawArenaDojo(t, floorY) {
-    pRect(0, 0, PIX_W, 28, "#2b1600"); pRect(0, 28, PIX_W, 28, "#5c2e00"); pRect(0, 56, PIX_W, 48, "#8f4b00");
-    pRect(130, 18, 60, 60, "#ff6b35"); pRect(142, 22, 36, 36, "#ffe033");
-    pRect(26, 20, 10, floorY - 20, "#a8182e"); pRect(284, 20, 10, floorY - 20, "#a8182e");
-    pRect(0, floorY, PIX_W, PIX_H - floorY, "#5e3c1b"); pRect(24, floorY + 3, PIX_W - 48, 12, "#a8182e");
+    if (drawBgSprite(2, floorY)) return;
+    // Глубокий закатный градиент неба за окнами додзё
+    const sky = ctx.createLinearGradient(0, 0, 0, floorY);
+    sky.addColorStop(0, "#1c0918");
+    sky.addColorStop(0.55, "#6b1f2a");
+    sky.addColorStop(1, "#d95b2b");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, PIX_W, floorY);
+
+    // Гигантское закатное солнце с ореолом
+    const sGlow = ctx.createRadialGradient(240, 86, 12, 240, 86, 118);
+    sGlow.addColorStop(0, "#fff4b8");
+    sGlow.addColorStop(0.35, "#ffae33");
+    sGlow.addColorStop(0.7, "rgba(255, 75, 40, 0.35)");
+    sGlow.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = sGlow;
+    ctx.fillRect(100, 0, 280, floorY);
+    ctx.beginPath();
+    ctx.arc(240, 86, 48, 0, Math.PI * 2);
+    ctx.fillStyle = "#ffe066";
+    ctx.fill();
+
+    // Дальние силуэты гор и пагоды
+    ctx.fillStyle = "#2b0d1b";
+    ctx.beginPath();
+    ctx.moveTo(0, floorY);
+    ctx.lineTo(75, 92);
+    ctx.lineTo(155, 124);
+    ctx.lineTo(240, 102);
+    ctx.lineTo(335, 128);
+    ctx.lineTo(420, 84);
+    ctx.lineTo(PIX_W, 115);
+    ctx.lineTo(PIX_W, floorY);
+    ctx.closePath();
+    ctx.fill();
+
+    // Раздвижные сёдзи-панели по бокам
+    pRect(0, 0, 74, floorY, "#260f14");
+    pRect(PIX_W - 74, 0, 74, floorY, "#260f14");
+    for (let y = 18; y < floorY; y += 26) {
+      pRect(6, y, 62, 2, "#4a1c22");
+      pRect(PIX_W - 68, y, 62, 2, "#4a1c22");
+    }
+    pRect(36, 0, 2, floorY, "#4a1c22");
+    pRect(PIX_W - 38, 0, 2, floorY, "#4a1c22");
+
+    // Красные лакированные колонны с золотой окантовкой
+    [70, PIX_W - 92].forEach(x => {
+      const colG = ctx.createLinearGradient(x, 0, x + 22, 0);
+      colG.addColorStop(0, "#4a0814");
+      colG.addColorStop(0.5, "#b81d33");
+      colG.addColorStop(1, "#3b050f");
+      ctx.fillStyle = colG;
+      ctx.fillRect(x, 0, 22, floorY);
+      pRect(x - 3, 0, 28, 12, "#1c0a0d");
+      pRect(x - 3, 12, 28, 3, "#ffe033");
+      pRect(x - 3, floorY - 10, 28, 10, "#1c0a0d");
+      pRect(x - 3, floorY - 12, 28, 2, "#ffe033");
+    });
+
+    // Подвесные бумажные фонари
+    [132, 348].forEach((lx, idx) => {
+      const sway = Math.round(Math.sin(t * 2 + idx) * 2);
+      pRect(lx, 0, 2, 22, "#120608");
+      const lg = ctx.createRadialGradient(lx + sway, 34, 2, lx + sway, 34, 26);
+      lg.addColorStop(0, "rgba(255, 220, 120, 0.7)");
+      lg.addColorStop(1, "rgba(255, 90, 20, 0)");
+      ctx.fillStyle = lg;
+      ctx.fillRect(lx - 26, 8, 52, 52);
+      ctx.fillStyle = "#ff4d2e";
+      ctx.strokeStyle = "#1a0705";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(lx - 9 + sway, 22, 18, 22, 6);
+      ctx.fill();
+      ctx.stroke();
+      pRect(lx - 5 + sway, 27, 10, 12, "#ffd97d");
+    });
+
+    // Деревянный пол додзё с перспективой и отражением солнца
+    const floorG = ctx.createLinearGradient(0, floorY, 0, PIX_H);
+    floorG.addColorStop(0, "#4a2810");
+    floorG.addColorStop(1, "#1e0f06");
+    ctx.fillStyle = floorG;
+    ctx.fillRect(0, floorY, PIX_W, PIX_H - floorY);
+    pRect(0, floorY, PIX_W, 3, "#a8642c");
+
+    // Красный ковёр-арена
+    ctx.fillStyle = "#6e1022";
+    ctx.beginPath();
+    ctx.moveTo(46, floorY + 2);
+    ctx.lineTo(PIX_W - 46, floorY + 2);
+    ctx.lineTo(PIX_W - 14, PIX_H);
+    ctx.lineTo(14, PIX_H);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "#ffe033";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Отражение солнца на полу
+    ctx.fillStyle = "rgba(255, 210, 90, 0.14)";
+    ctx.fillRect(190, floorY + 4, 100, PIX_H - floorY);
   }
 
+  // Детализированный боец с динамичной боевой стойкой, обводкой и анатомией
   function drawPlayer(cx, cy, look, level, facing, isBlocking, isStunned, flash, t, dashAmt = 0, gender = "male", animState = "idle", outlineColor = null) {
-    const p = 2, isFemale = gender === "female", modelId = Number(look.modelId || 0) % 10;
-    const breathe = Math.round(Math.sin(t * 5 + (facing > 0 ? 0 : 2)));
+    const isFemale = gender === "female";
+    const modelId = Number(look.modelId || 0) % 10;
+    const breathe = Math.sin(t * 5.2 + (facing > 0 ? 0 : 2)) * 2.2;
     const atkPose = dashAmt > 0.15 || animState === "jab" || animState === "crit";
     const critPose = animState === "crit";
-    const recoilX = animState === "hurt" ? -7 : (critPose ? 6 : 0);
+    const recoilX = animState === "hurt" ? -12 : (critPose ? 12 : 0);
+
+    // Попытка отрисовать спрайт из 1000128485.jpg
+    if (spriteReady("fighters")) {
+      const im = SPRITES.fighters;
+      // Строки: 0=TRUE ADAM, 1=TRUE EVA, 2=GIGACHAD/BOXER, 3=NINJA
+      let row = isFemale ? 1 : 0;
+      if (modelId === 1 || modelId === 5) row = 2;
+      else if (modelId === 3) row = 3;
+      const col = getFighterCol(animState, isBlocking, isStunned, critPose && charge >= 80);
+      const cellW = im.naturalWidth / 6;
+      const cellH = im.naturalHeight / 7;
+      // Подпрыгивание/сквош-стретч для живой анимации
+      const scaleY = 1 + Math.sin(t * 6.5) * 0.025 + (atkPose ? -0.04 : 0);
+      const dw = 112;
+      const dh = Math.round(112 * scaleY);
+      const yBase = cy + 44 + breathe;
+
+      // Тень под ногами
+      ctx.fillStyle = "rgba(0,0,0,0.58)";
+      ctx.beginPath();
+      ctx.ellipse(cx + recoilX * facing, cy + 40, 30, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Подсветка ауры/крита за спрайтом
+      const auraCol = outlineColor || (isBlocking ? "rgba(46,242,159,0.35)" : (critPose ? "rgba(255,224,51,0.38)" : "rgba(0,220,255,0.28)"));
+      const aGrad = ctx.createRadialGradient(cx + recoilX * facing, cy - 8, 6, cx + recoilX * facing, cy - 8, 56);
+      aGrad.addColorStop(0, auraCol);
+      aGrad.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = aGrad;
+      ctx.beginPath();
+      ctx.arc(cx + recoilX * facing, cy - 8, 56, 0, Math.PI * 2);
+      ctx.fill();
+
+      drawSpriteFrame(
+        "fighters",
+        col * cellW + cellW * 0.06,
+        row * cellH + cellH * 0.08,
+        cellW * 0.88,
+        cellH * 0.78,
+        cx + recoilX * facing,
+        yBase,
+        dw,
+        dh,
+        facing,
+        flash > 0 ? "lighter" : "screen",
+        1
+      );
+      return;
+    }
+
+    const lean = atkPose ? 0.16 : (animState === "hurt" ? -0.18 : 0.06);
+
+    const auraCol = outlineColor || (isBlocking ? "#2ef29f" : (critPose ? "#ffe033" : (look.aura || "#00f5ff")));
+    const skin = flash > 0 ? "#ffffff" : (look.skin || "#f2c6a0");
+    const hair = flash > 0 ? "#ffffff" : (look.hair || "#2b1d14");
+    const outfit = flash > 0 ? "#ffffff" : (look.outfit || "#1f2438");
 
     ctx.save();
     ctx.translate(Math.round(cx + recoilX * facing), Math.round(cy + breathe));
     ctx.scale(facing, 1);
 
-    if (outlineColor) {
-      ctx.strokeStyle = outlineColor; ctx.lineWidth = 2;
-      ctx.strokeRect(-12 * p, -20 * p, 24 * p, 30 * p);
+    // Мягкая неоновая аура позади бойца
+    const aGrad = ctx.createRadialGradient(0, -18, 6, 0, -18, 56);
+    aGrad.addColorStop(0, "rgba(0, 225, 255, 0.32)");
+    aGrad.addColorStop(0.55, "rgba(50, 120, 255, 0.14)");
+    aGrad.addColorStop(1, "rgba(0, 100, 255, 0)");
+    ctx.fillStyle = aGrad;
+    ctx.beginPath();
+    ctx.arc(0, -18, 56, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Тень под ногами
+    ctx.fillStyle = "rgba(0,0,0,0.6)";
+    ctx.beginPath();
+    ctx.ellipse(0, 38, 30, 7, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    const ol = (lw = 2.6) => { ctx.strokeStyle = outlineColor || "#0b1120"; ctx.lineWidth = lw; ctx.stroke(); };
+
+    // Крылья / плащ для архетипов
+    if (modelId === 7) {
+      const wb = Math.sin(t * 7) * 5;
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.moveTo(-10, -24); ctx.lineTo(-42, -38 + wb); ctx.lineTo(-32, -14 + wb); ctx.lineTo(-10, -10);
+      ctx.closePath(); ctx.fill(); ol(2);
+    }
+    if (modelId === 4) {
+      const cb = Math.sin(t * 6) * 4;
+      ctx.fillStyle = auraCol;
+      ctx.beginPath();
+      ctx.moveTo(-10, -28); ctx.lineTo(-34, 22 + cb); ctx.lineTo(-6, 18);
+      ctx.closePath(); ctx.fill(); ol(2);
     }
 
-    pRect(-8 * p, 9 * p, 16 * p, 2 * p, "#070312");
-    if (level >= 2 || isBlocking || critPose) {
-      const auraCol = isBlocking ? "#2ef29f" : (critPose ? "#00f5ff" : look.aura);
-      pRect(-10 * p, -18 * p, 20 * p, 1 * p, auraCol);
+    // Задняя нога (в глубокой стойке)
+    const backLegShift = atkPose ? -8 : 0;
+    ctx.fillStyle = "#121726";
+    ctx.beginPath();
+    ctx.moveTo(-10, 4);
+    ctx.lineTo(-24 + backLegShift, 18);
+    ctx.lineTo(-20 + backLegShift, 36);
+    ctx.lineTo(-11 + backLegShift, 36);
+    ctx.lineTo(-13 + backLegShift, 20);
+    ctx.lineTo(0, 8);
+    ctx.closePath();
+    ctx.fill(); ol(2.4);
+    // Кроссовок задний
+    ctx.fillStyle = "#0a0d17";
+    ctx.beginPath();
+    ctx.roundRect(-25 + backLegShift, 33, 16, 7, 3);
+    ctx.fill(); ol(2);
+
+    // Передняя нога
+    const frontLegShift = atkPose ? 10 : 0;
+    ctx.fillStyle = "#1d263d";
+    ctx.beginPath();
+    ctx.moveTo(2, 4);
+    ctx.lineTo(14 + frontLegShift, 18);
+    ctx.lineTo(18 + frontLegShift, 36);
+    ctx.lineTo(8 + frontLegShift, 36);
+    ctx.lineTo(5 + frontLegShift, 21);
+    ctx.lineTo(-4, 8);
+    ctx.closePath();
+    ctx.fill(); ol(2.4);
+    // Кроссовок передний
+    ctx.fillStyle = "#0e1320";
+    ctx.beginPath();
+    ctx.roundRect(7 + frontLegShift, 33, 17, 7, 3);
+    ctx.fill(); ol(2);
+
+    // Корпус (наклонён в боевую стойку)
+    ctx.save();
+    ctx.rotate(lean);
+
+    // Задняя рука (прикрывает корпус)
+    ctx.fillStyle = skin;
+    ctx.beginPath();
+    ctx.moveTo(-12, -26);
+    ctx.lineTo(-22, -8);
+    ctx.lineTo(-8, -4);
+    ctx.lineTo(-6, -12);
+    ctx.lineTo(-14, -12);
+    ctx.lineTo(-6, -24);
+    ctx.closePath();
+    ctx.fill(); ol(2.2);
+    ctx.fillStyle = modelId === 5 ? "#ff477e" : "#161b29";
+    ctx.beginPath(); ctx.arc(-6, -8, 6.5, 0, Math.PI * 2); ctx.fill(); ol(2);
+
+    // Торс V-образный атлетичный силуэт
+    const chestW = isFemale ? 11 : 15;
+    const waistW = isFemale ? 7 : 10;
+    ctx.fillStyle = outfit;
+    ctx.beginPath();
+    ctx.moveTo(-chestW, -30);
+    ctx.lineTo(chestW, -30);
+    ctx.lineTo(waistW, 6);
+    ctx.lineTo(-waistW, 6);
+    ctx.closePath();
+    ctx.fill(); ol(2.6);
+
+    // Светлый блик/накладка на торсе (майка)
+    ctx.fillStyle = "rgba(255,255,255,0.14)";
+    ctx.beginPath();
+    ctx.moveTo(2, -28); ctx.lineTo(chestW - 2, -28); ctx.lineTo(waistW - 2, 2); ctx.lineTo(2, 2);
+    ctx.closePath(); ctx.fill();
+
+    // Наплечники / детали архетипов
+    if (modelId === 1) {
+      ctx.fillStyle = auraCol;
+      ctx.beginPath(); ctx.arc(-chestW, -28, 7, 0, Math.PI * 2); ctx.fill(); ol(2);
+      ctx.beginPath(); ctx.arc(chestW, -28, 7, 0, Math.PI * 2); ctx.fill(); ol(2);
+    }
+    if (modelId === 3) {
+      ctx.fillStyle = "#ff477e";
+      ctx.fillRect(-13, -32, 26, 7); ol(2);
     }
 
-    const px = (x, y, w, h, c) => { ctx.fillStyle = flash > 0 ? "#ffffff" : c; ctx.fillRect(Math.round(x * p), Math.round(y * p), Math.round(w * p), Math.round(h * p)); };
+    // Шея
+    ctx.fillStyle = skin;
+    ctx.fillRect(-5, -37, 10, 9);
 
-    if (modelId === 7) { const wb = Math.round(Math.sin(t * 7)); px(-11, -9 + wb, 5, 3, look.aura); px(-13, -12 + wb, 4, 4, "#ffffff"); }
-    if (modelId === 4) { const cape = Math.round(Math.sin(t * 6)); px(-9, -6, 4, 13 + cape, look.aura); }
+    // Голова и выраженная челюсть (true looksmax)
+    ctx.fillStyle = skin;
+    ctx.beginPath();
+    ctx.moveTo(-9, -56);
+    ctx.lineTo(9, -56);
+    ctx.lineTo(10, -40);
+    ctx.lineTo(2, -33); // острый подбородок
+    ctx.lineTo(-9, -39);
+    ctx.closePath();
+    ctx.fill(); ol(2.4);
 
-    const step = atkPose ? 2 : (animState === "hurt" ? -1 : 0);
-    if (isFemale) {
-      px(-4 - step, 2, 3, 5, "#231a47"); px(1 + step, 2, 3, 5, "#2e225c");
-      px(-5, -6, 10, 4, look.outfit); px(-4, -2, 8, 2, look.skin); px(-5, 0, 10, 2, "#1c133b");
-    } else {
-      px(-5 - step, 2, 4, 5, "#1b143b"); px(1 + step, 2, 4, 5, "#251c52");
-      px(-6, -6, 12, 8, look.outfit); px(-1, 1, 3, 1, "#ffe033");
-    }
-    if (modelId === 1) { px(-8, -7, 3, 3, look.aura); px(5, -7, 3, 3, look.aura); }
-    if (modelId === 3) { px(-5, -7, 10, 2, "#ff477e"); }
-    if (modelId === 6) { px(-4, -7, 8, 2, "#ffffff"); }
+    // Тень скул
+    ctx.fillStyle = "rgba(0,0,0,0.16)";
+    ctx.beginPath();
+    ctx.moveTo(2, -42); ctx.lineTo(9, -40); ctx.lineTo(2, -34);
+    ctx.closePath(); ctx.fill();
 
-    const gloveCol = modelId === 5 ? "#ff477e" : look.skin;
-    if (atkPose) {
-      const reach = critPose ? 11 : 8;
-      px(4, -5, reach, 3, look.outfit); px(4 + reach, -5, 3, 3, gloveCol);
-    } else if (isBlocking) {
-      px(5, -6, 3, 6, look.outfit); px(6, -8, 3, 3, gloveCol);
-    } else {
-      const armSwing = Math.round(Math.sin(t * 5));
-      px(isFemale ? 5 : 6, -5 + armSwing, 3, 5, look.outfit);
-    }
+    // Глаза Hunter Eyes
+    ctx.fillStyle = "#090c14";
+    ctx.fillRect(1, -48, 8, 3);
+    ctx.fillStyle = level >= 5 ? "#00f5ff" : "#5ce1ff";
+    ctx.fillRect(3, -47, 5, 2);
 
-    const jaw = isFemale ? 0 : (level >= 3 || modelId === 1 ? 1 : 0);
-    px(-5 - jaw, -16, 10 + jaw * 2, 8, look.skin);
-    px(1, -13, 3, 1, "#110a24"); px(2, -12, 2, 1, level >= 5 ? "#00f5ff" : "#110a24");
+    // Аксессуары головы
+    if (modelId === 2) { ctx.fillStyle = "#00f5ff"; ctx.fillRect(-2, -50, 14, 5); ol(1.8); }
+    else if (modelId === 3) { ctx.fillStyle = "#121024"; ctx.fillRect(-9, -43, 19, 8); ol(1.8); }
+    else if (modelId === 5) { ctx.fillStyle = "#ff477e"; ctx.fillRect(-10, -55, 21, 4); }
+    else if (modelId === 6) { ctx.strokeStyle = "#ffe033"; ctx.lineWidth = 2; ctx.strokeRect(1, -50, 8, 6); }
 
-    if (modelId === 2) px(-3, -13, 8, 2, "#00f5ff");
-    else if (modelId === 3) px(-5, -11, 10, 3, "#110a24");
-    else if (modelId === 5) px(-6, -15, 12, 1, "#ff477e");
-    else if (modelId === 6) px(1, -13, 3, 3, "#ffe033");
-
-    px(-6, -18, 12, 2, look.hair); px(-5, -19, 10, 1, look.hair);
-    if (modelId === 8) px(-2, -23, 4, 4, "#ff477e");
-    else if (modelId === 9) { px(-5, -22, 2, 3, look.aura); px(3, -22, 2, 3, look.aura); }
-    else if (isFemale && look.hairStyle === 2) { px(-7, -17, 2, 12, look.hair); px(4, -17, 2, 10, look.hair); }
-    else if (!isFemale && look.hairStyle === 2) { px(-7, -17, 2, 8, look.hair); }
+    // Объёмные волосы
+    ctx.fillStyle = hair;
+    ctx.beginPath();
+    ctx.moveTo(-11, -50);
+    ctx.lineTo(-10, -61);
+    ctx.lineTo(0, -64);
+    ctx.lineTo(13, -59);
+    ctx.lineTo(10, -52);
+    ctx.lineTo(-4, -53);
+    ctx.closePath();
+    ctx.fill(); ol(2.2);
 
     if (level >= 7) {
-      px(-4, -22, 8, 2, "#ffe033"); px(-1, -25, 2, 3, "#ffe033");
+      ctx.fillStyle = "#ffe033";
+      ctx.beginPath();
+      ctx.moveTo(-9, -63); ctx.lineTo(-5, -72); ctx.lineTo(0, -66); ctx.lineTo(5, -74); ctx.lineTo(9, -63);
+      ctx.closePath(); ctx.fill(); ol(1.8);
     }
-    if (isBlocking) { px(11, -15, 2, 20, "#2ef29f"); px(13, -12, 2, 14, "#a8ffdf"); }
-    if (isStunned) { px(-4 + Math.round(Math.sin(t * 12) * 3), -22, 2, 2, "#ffe033"); px(2 + Math.round(Math.cos(t * 12) * 3), -22, 2, 2, "#ffe033"); }
+
+    // Передняя ударная рука (согнута в боксёрском гарде или вылетает в удар!)
+    const gloveCol = modelId === 5 ? "#ff477e" : (critPose ? "#ffe033" : "#1f2638");
+    if (atkPose) {
+      const reach = critPose ? 46 : 36;
+      // Бицепс + предплечье вытянутые в удар
+      ctx.fillStyle = skin;
+      ctx.beginPath();
+      ctx.roundRect(4, -22, reach, 10, 5);
+      ctx.fill(); ol(2.2);
+      ctx.fillStyle = gloveCol;
+      ctx.beginPath();
+      ctx.arc(reach + 6, -17, critPose ? 10 : 8, 0, Math.PI * 2);
+      ctx.fill(); ol(2.2);
+    } else if (isBlocking) {
+      ctx.fillStyle = skin;
+      ctx.beginPath();
+      ctx.roundRect(6, -28, 10, 22, 5);
+      ctx.fill(); ol(2.2);
+      ctx.fillStyle = "#2ef29f";
+      ctx.fillRect(16, -38, 5, 42);
+      ol(2);
+    } else {
+      ctx.fillStyle = skin;
+      ctx.beginPath();
+      ctx.roundRect(4, -24, 14, 9, 4);
+      ctx.fill(); ol(2.2);
+      ctx.fillStyle = gloveCol;
+      ctx.beginPath();
+      ctx.arc(19, -20, 7, 0, Math.PI * 2);
+      ctx.fill(); ol(2);
+    }
+
+    ctx.restore(); // выход из rotate(lean)
+    if (isStunned) {
+      for (let i = 0; i < 3; i++) {
+        const ang = t * 8 + i * 2.1;
+        ctx.fillStyle = "#ffe033";
+        ctx.beginPath();
+        ctx.arc(Math.cos(ang) * 16, -68 + Math.sin(ang) * 4, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
     ctx.restore();
   }
 
+  // Детализированный враг/босс (спрайт из 1000128485.jpg или процедурный fallback; дубль удалён!)
   function drawBotEnemy(cx, cy, enemy, isStunned, flash, t, dashAmt = 0, animState = "idle") {
     if (enemy.isMimic) {
       drawPlayer(cx, cy, enemy.look, enemy.level, -1, false, isStunned, flash, t, dashAmt, state.gender, animState, "#ff2a4b");
       return;
     }
-    const p = 2, look = enemy.look, type = enemy.botType || "golem", variant = enemy.botVariant || 0;
-    const breathe = Math.round(Math.sin(t * 4.5 + variant));
+    const look = enemy.look || {};
+    const type = enemy.botType || "golem";
+    const variant = enemy.botVariant || 0;
+    const breathe = Math.sin(t * 4.5 + variant) * 2.4;
     const atkPose = dashAmt > 0.15 || animState === "jab";
     const windup = enemyWarning && !isStunned && !atkPose;
-    const recoilX = animState === "hurt" ? -7 : (windup ? -4 : 0);
+    const recoilX = animState === "hurt" ? -12 : (windup ? -8 : 0);
+
+    // Попытка отрисовать врага/босса из 1000128485.jpg
+    if (spriteReady("fighters")) {
+      const im = SPRITES.fighters;
+      // Строки: 4=ANTIMOG BEAST, 5=DEMON BOSS, 6=GOLDEN MOG/MIMIC
+      let row = 4;
+      if (enemy.isGolden || enemy.isMimic) row = 6;
+      else if (enemy.isBoss || type === "demon") row = 5;
+      else if (type === "golem" && !enemy.isBoss) row = 4;
+
+      const col = getFighterCol(animState, false, isStunned, bossPhase2 && windup);
+      const cellW = im.naturalWidth / 6;
+      const cellH = im.naturalHeight / 7;
+      const scaleY = 1 + Math.sin(t * 5.2 + variant) * 0.03 + (windup ? -0.05 : 0);
+      const dw = enemy.isBoss ? 128 : 114;
+      const dh = Math.round(dw * scaleY);
+      const yBase = cy + 44 + breathe;
+
+      ctx.fillStyle = "rgba(0,0,0,0.62)";
+      ctx.beginPath();
+      ctx.ellipse(cx + recoilX * -1, cy + 41, 36, 8, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (windup || bossPhase2 || enemy.isBoss || enemy.isGolden) {
+        const eGrad = ctx.createRadialGradient(cx + recoilX * -1, cy - 8, 8, cx + recoilX * -1, cy - 8, 60);
+        eGrad.addColorStop(0, windup ? "rgba(255,110,20,0.42)" : (enemy.isGolden ? "rgba(255,224,51,0.35)" : "rgba(255,45,85,0.28)"));
+        eGrad.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = eGrad;
+        ctx.beginPath(); ctx.arc(cx + recoilX * -1, cy - 8, 60, 0, Math.PI * 2); ctx.fill();
+      }
+
+      drawSpriteFrame(
+        "fighters",
+        col * cellW + cellW * 0.06,
+        row * cellH + cellH * 0.08,
+        cellW * 0.88,
+        cellH * 0.78,
+        cx + recoilX * -1,
+        yBase,
+        dw,
+        dh,
+        -1,
+        flash > 0 ? "lighter" : "screen",
+        1
+      );
+      return;
+    }
+
+    const body = flash > 0 ? "#ffffff" : (enemy.isGolden ? "#d4a017" : (look.outfit || "#9c6244"));
+    const bodyDark = flash > 0 ? "#ffffff" : "rgba(0,0,0,0.28)";
+    const acc = flash > 0 ? "#ffffff" : (enemy.isGolden ? "#ffe033" : (bossPhase2 ? "#ff477e" : (look.aura || "#ff6b35")));
+    const eye = (bossPhase2 || windup) ? "#ffe033" : (look.eye || "#ff477e");
 
     ctx.save();
-    ctx.translate(Math.round(cx + recoilX * -1), Math.round(cy + breathe + (windup ? 2 : 0)));
+    ctx.translate(Math.round(cx + recoilX * -1), Math.round(cy + breathe));
     ctx.scale(-1, 1);
 
-    if (enemy.isGolden) {
-      ctx.strokeStyle = "#ffe033"; ctx.lineWidth = 2;
-      ctx.strokeRect(-13 * p, -20 * p, 26 * p, 30 * p);
+    // Огненное/энергетическое свечение при замахе или у босса
+    if (windup || bossPhase2 || enemy.isBoss || enemy.isGolden) {
+      const eGrad = ctx.createRadialGradient(0, -18, 8, 0, -18, 62);
+      eGrad.addColorStop(0, windup ? "rgba(255, 110, 20, 0.44)" : (enemy.isGolden ? "rgba(255, 224, 51, 0.35)" : "rgba(255, 45, 85, 0.28)"));
+      eGrad.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = eGrad;
+      ctx.beginPath(); ctx.arc(0, -18, 62, 0, Math.PI * 2); ctx.fill();
     }
 
-    pRect(-9 * p, 9 * p, 18 * p, 2 * p, "#070312");
-    const px = (x, y, w, h, c) => { ctx.fillStyle = flash > 0 ? "#ffffff" : c; ctx.fillRect(Math.round(x * p), Math.round(y * p), Math.round(w * p), Math.round(h * p)); };
-    const body = enemy.isGolden ? "#b8860b" : look.outfit;
-    const acc = enemy.isGolden ? "#ffe033" : (bossPhase2 ? "#ff477e" : look.aura);
-    const eye = enemy.isGolden ? "#ffffff" : ((bossPhase2 || windup) ? "#ff477e" : (look.eye || "#ffe033"));
+    // Тень
+    ctx.fillStyle = "rgba(0,0,0,0.65)";
+    ctx.beginPath(); ctx.ellipse(0, 40, 38, 8, 0, 0, Math.PI * 2); ctx.fill();
 
-    if (type === "golem") {
-      px(-6, 3, 5, 6, body); px(2, 3, 5, 6, body); px(-8, -9, 16, 12, body); px(-7, -8, 14, 2, acc);
-      px(-10, -7, 3, 9, acc); px(atkPose ? 7 : 8, -7, atkPose ? 7 : 3, 9, body);
-      px(-5, -16, 10, 7, body); px(0, -14, 4, 2, eye);
-    } else if (type === "shadow") {
-      const hover = Math.round(Math.sin(t * 6) * 2); ctx.translate(0, hover);
-      px(-7, -4, 14, 11, body); px(-6, -15, 12, 11, "#120a24"); px(-1, -12, 3, 2, eye);
-    } else if (type === "mech") {
-      px(-5, 3, 4, 6, "#222"); px(2, 3, 4, 6, "#222"); px(-7, -8, 14, 11, body); px(-6, -15, 12, 7, "#2a2a3d"); px(-1, -13, 6, 2, eye);
-    } else if (type === "demon") {
-      px(-5, 2, 4, 7, body); px(2, 2, 4, 7, body); px(-7, -7, 14, 9, body); px(-6, -16, 12, 9, body);
-      px(-5, -21, 2, 5, acc); px(3, -21, 2, 5, acc); px(-2, -13, 3, 2, eye);
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    const ol = (lw = 2.8) => { ctx.strokeStyle = "#12080a"; ctx.lineWidth = lw; ctx.stroke(); };
+
+    // Ноги в шортах/броне
+    ctx.fillStyle = "#26212c";
+    ctx.beginPath();
+    ctx.moveTo(-18, 2); ctx.lineTo(-28, 22); ctx.lineTo(-22, 38); ctx.lineTo(-10, 38); ctx.lineTo(-12, 22); ctx.lineTo(-2, 8);
+    ctx.closePath(); ctx.fill(); ol(2.6);
+    ctx.beginPath();
+    ctx.moveTo(4, 2); ctx.lineTo(18, 20); ctx.lineTo(22, 38); ctx.lineTo(9, 38); ctx.lineTo(6, 22); ctx.lineTo(-4, 8);
+    ctx.closePath(); ctx.fill(); ol(2.6);
+
+    // Массивный торс
+    ctx.fillStyle = body;
+    ctx.beginPath();
+    ctx.moveTo(-26, -34);
+    ctx.lineTo(26, -34);
+    ctx.lineTo(16, 6);
+    ctx.lineTo(-16, 6);
+    ctx.closePath();
+    ctx.fill(); ol(3);
+
+    // Бронепластина / мышцы груди
+    ctx.fillStyle = (type === "mech" || type === "cyber") ? acc : bodyDark;
+    ctx.beginPath(); ctx.roundRect(-20, -29, 18, 13, 4); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(2, -29, 18, 13, 4); ctx.fill();
+    // Пояс
+    ctx.fillStyle = acc;
+    ctx.fillRect(-16, -2, 32, 6); ol(2);
+
+    // Голова (пропорциональная, со шлемом/рогами/оскалом)
+    ctx.fillStyle = (type === "mech" || type === "cyber") ? "#222436" : body;
+    ctx.beginPath();
+    ctx.roundRect(-14, -56, 28, 24, 6);
+    ctx.fill(); ol(2.6);
+
+    if (type === "demon") {
+      ctx.fillStyle = acc;
+      ctx.beginPath(); ctx.moveTo(-12, -52); ctx.lineTo(-22, -70); ctx.lineTo(-4, -56); ctx.closePath(); ctx.fill(); ol(2);
+      ctx.beginPath(); ctx.moveTo(12, -52); ctx.lineTo(22, -70); ctx.lineTo(4, -56); ctx.closePath(); ctx.fill(); ol(2);
+    }
+
+    // Светящийся визор / глаза
+    ctx.fillStyle = "#09060d";
+    ctx.fillRect(-4, -48, 15, 6);
+    ctx.fillStyle = eye;
+    ctx.fillRect(-2, -47, 12, 4);
+
+    // Задняя огромная рука
+    ctx.fillStyle = body;
+    ctx.beginPath(); ctx.arc(-26, -24, 10, 0, Math.PI * 2); ctx.fill(); ol(2.6);
+    ctx.beginPath(); ctx.roundRect(-34, -22, 14, 24, 6); ctx.fill(); ol(2.6);
+
+    // Передняя ударная рука
+    if (atkPose) {
+      ctx.fillStyle = body;
+      ctx.beginPath(); ctx.roundRect(14, -28, 42, 14, 6); ctx.fill(); ol(2.8);
+      ctx.fillStyle = "#ff8822";
+      ctx.beginPath(); ctx.arc(58, -21, 13, 0, Math.PI * 2); ctx.fill(); ol(2.6);
+      ctx.fillStyle = "#ffe066";
+      ctx.beginPath(); ctx.arc(62, -23, 5, 0, Math.PI * 2); ctx.fill();
+    } else if (windup) {
+      ctx.fillStyle = body;
+      ctx.beginPath(); ctx.roundRect(-6, -42, 16, 26, 7); ctx.fill(); ol(2.6);
+      ctx.fillStyle = "#ff5500";
+      ctx.beginPath(); ctx.arc(10, -40, 12, 0, Math.PI * 2); ctx.fill(); ol(2.4);
     } else {
-      px(-5, 2, 4, 7, "#111"); px(2, 2, 4, 7, acc); px(-6, -8, 12, 10, body); px(-6, -16, 12, 8, "#1e1e2e"); px(0, -14, 5, 2, eye);
+      ctx.fillStyle = body;
+      ctx.beginPath(); ctx.arc(24, -22, 10, 0, Math.PI * 2); ctx.fill(); ol(2.6);
+      ctx.beginPath(); ctx.roundRect(18, -20, 14, 24, 6); ctx.fill(); ol(2.6);
+      ctx.fillStyle = acc;
+      ctx.beginPath(); ctx.arc(26, 4, 9, 0, Math.PI * 2); ctx.fill(); ol(2.4);
     }
 
-    if (isStunned) { px(-4 + Math.round(Math.sin(t * 12) * 3), -22, 2, 2, "#ffe033"); px(2 + Math.round(Math.cos(t * 12) * 3), -22, 2, 2, "#ffe033"); }
+    if (isStunned) {
+      for (let i = 0; i < 3; i++) {
+        const ang = t * 8 + i * 2.1;
+        ctx.fillStyle = "#ffe033";
+        ctx.beginPath(); ctx.arc(Math.cos(ang) * 18, -68 + Math.sin(ang) * 4, 4, 0, Math.PI * 2); ctx.fill();
+      }
+    }
     ctx.restore();
   }
 
   function drawPixelHud() {
     const pRatio = Math.max(0, Math.min(1, playerHp / Math.max(1, playerMaxHp)));
     const eRatio = currentEnemy.isDummy ? 1 : Math.max(0, Math.min(1, enemyHp / Math.max(1, enemyMaxHp)));
-    pRect(6, 6, 102, 11, "#070312"); pRect(8, 8, Math.round(98 * pRatio), 7, pRatio > 0.35 ? "#2ef29f" : "#ff477e");
-    pRect(6, 18, 72, 5, "#070312"); pRect(7, 19, Math.round(70 * (charge / 100)), 3, charge >= 100 ? "#ffe033" : "#7b61ff");
-    pRect(PIX_W - 108, 6, 102, 11, "#070312");
-    const eFill = Math.round(98 * eRatio);
-    pRect(PIX_W - 106 + (98 - eFill), 8, eFill, 7, currentEnemy.isBoss ? "#ff477e" : "#ffe033");
-    if (combo > 0) { ctx.font = "bold 9px monospace"; ctx.textAlign = "center"; ctx.fillStyle = "#ffe033"; ctx.fillText(`x${combo}`, PIX_W / 2, 14); }
-    if (pixelCallout) { ctx.font = "bold 11px monospace"; ctx.textAlign = "center"; ctx.fillStyle = "#000"; ctx.fillText(pixelCallout.text, PIX_W / 2 + 1, 43); ctx.fillStyle = pixelCallout.color; ctx.fillText(pixelCallout.text, PIX_W / 2, 42); }
+
+    // Левая полоска HP игрока
+    pRect(12, 10, 152, 14, "#070312");
+    pRect(14, 12, Math.round(148 * pRatio), 10, pRatio > 0.35 ? "#2ef29f" : "#ff477e");
+    pRect(14, 12, Math.round(148 * pRatio), 3, "rgba(255,255,255,0.35)");
+    pRect(12, 26, 104, 6, "#070312");
+    pRect(13, 27, Math.round(102 * (charge / 100)), 4, charge >= 100 ? "#ffe033" : "#7b61ff");
+
+    // Правая полоска HP врага
+    pRect(PIX_W - 164, 10, 152, 14, "#070312");
+    const eFill = Math.round(148 * eRatio);
+    pRect(PIX_W - 162 + (148 - eFill), 12, eFill, 10, currentEnemy.isBoss ? "#ff477e" : "#ffe033");
+    pRect(PIX_W - 162 + (148 - eFill), 12, eFill, 3, "rgba(255,255,255,0.35)");
+
+    // Надпись о замахе врага (как на скриншоте)
+    if (enemyWarning && enemyStunTimer <= 0 && battleActive) {
+      ctx.font = "bold 11px monospace"; ctx.textAlign = "right";
+      ctx.fillStyle = "#000"; ctx.fillText("[!] ЗАМАХ!", PIX_W - 14, 42);
+      ctx.fillStyle = "#ff8844"; ctx.fillText("[!] ЗАМАХ!", PIX_W - 15, 41);
+    }
+
+    // COMBO справа внизу (как на скриншоте)
+    if (combo > 0) {
+      ctx.font = "bold 18px monospace"; ctx.textAlign = "right";
+      ctx.fillStyle = "#000"; ctx.fillText(`COMBO x${combo}`, PIX_W - 13, PIX_H - 13);
+      ctx.fillStyle = "#ffe033"; ctx.fillText(`COMBO x${combo}`, PIX_W - 15, PIX_H - 15);
+    }
+
+    // Всплывающий текст (PARRY! / CRIT! / PERFECT!)
+    if (pixelCallout) {
+      ctx.font = "bold 16px monospace"; ctx.textAlign = "center";
+      ctx.fillStyle = "#000"; ctx.fillText(pixelCallout.text, PIX_W / 2 + 2, 68);
+      ctx.fillStyle = pixelCallout.color; ctx.fillText(pixelCallout.text, PIX_W / 2, 66);
+    }
   }
 
   function renderPixelScene(t, dt) {
     ctx.imageSmoothingEnabled = false;
-    const floorY = 104;
+    const floorY = 156;
     if (currentArenaBg === 1) drawArenaDungeonMK(t, floorY);
     else if (currentArenaBg === 2) drawArenaDojo(t, floorY);
     else drawArenaStreet(t, floorY);
 
-    const pX = Math.round(92 + playerDash * 78);
-    const eX = Math.round(228 - enemyDash * 78);
-    const fY = floorY - 22;
+    // Периодическая грозовая молния на фоне
+    if (currentWeather.id === "storm" || currentWeather.id === "rain") {
+      ambientBoltTimer -= dt;
+      if (ambientBoltTimer <= 0) {
+        ambientBoltTimer = 2.6 + Math.random() * 3.8;
+        spawnLightningBranch(PIX_W * (0.4 + Math.random() * 0.2), 0, floorY - 8, "#bdf3ff");
+      }
+    }
 
-    const effectiveAura = (state.nick || "").trim().toUpperCase() === "RAW" ? "#ffe033" : state.look.aura;
+    const pX = Math.round(138 + playerDash * 112);
+    const eX = Math.round(342 - enemyDash * 112);
+    const fY = floorY - 34;
+
+    // Яркая вспышка столкновения между бойцами
+    if (clashFlash > 0) {
+      clashFlash = Math.max(0, clashFlash - dt * 4);
+      const midX = (pX + eX) / 2;
+      const g = ctx.createRadialGradient(midX, fY - 12, 4, midX, fY - 12, 58);
+      g.addColorStop(0, `rgba(255, 255, 220, ${clashFlash})`);
+      g.addColorStop(0.5, `rgba(255, 190, 50, ${clashFlash * 0.7})`);
+      g.addColorStop(1, "rgba(0, 200, 255, 0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(midX - 60, fY - 72, 120, 120);
+    }
+
+    const effectiveAura = (state.nick || "").trim().toUpperCase() === "RAW" ? "#ffe033" : (state.look.aura || "#00f5ff");
     drawPlayer(pX, fY, { ...state.look, aura: effectiveAura }, state.level, 1, guardTimer > 0, false, hitFlashP, t, playerDash, state.gender, playerAnim);
     if (currentEnemy.isRealPlayer) {
       drawPlayer(eX, fY, currentEnemy.look, currentEnemy.level, -1, false, enemyStunTimer > 0, hitFlashE, t, enemyDash, "male", enemyAnim);
@@ -1899,25 +2559,47 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
     if (currentWeather.id === "fog") { ctx.fillStyle = "rgba(210, 220, 240, 0.16)"; ctx.fillRect(0, 0, PIX_W, PIX_H); }
 
+    // Ветвящиеся молнии
+    for (let i = lightningBolts.length - 1; i >= 0; i--) {
+      const lb = lightningBolts[i]; lb.life -= dt;
+      if (lb.life <= 0) { lightningBolts.splice(i, 1); continue; }
+      if (lb.pts && lb.pts.length > 1) {
+        ctx.strokeStyle = lb.color || "#00f5ff"; ctx.lineWidth = 4;
+        ctx.beginPath();
+        lb.pts.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
+        ctx.stroke();
+        ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2; ctx.stroke();
+      }
+    }
+
     for (let i = slashArcs.length - 1; i >= 0; i--) {
       const sa = slashArcs[i]; sa.life -= dt; if (sa.life <= 0) { slashArcs.splice(i, 1); continue; }
-      pRect(sa.x, sa.y - 14, 4, 28, sa.color);
-    }
-    for (let i = lightningBolts.length - 1; i >= 0; i--) {
-      const lb = lightningBolts[i]; lb.life -= dt; if (lb.life <= 0) { lightningBolts.splice(i, 1); continue; }
-      pRect(lb.x - 1, 10, 5, lb.y, "#00f5ff"); pRect(lb.x, 10, 2, lb.y, "#ffffff");
+      pRect(sa.x, sa.y - 22, 6, 44, sa.color);
+      pRect(sa.x + 2, sa.y - 16, 3, 32, "#ffffff");
     }
     for (let i = shockwaves.length - 1; i >= 0; i--) {
-      const sw = shockwaves[i]; sw.life -= dt; sw.r += (sw.maxR / 0.2) * dt; if (sw.life <= 0) { shockwaves.splice(i, 1); continue; }
+      const sw = shockwaves[i]; sw.life -= dt; sw.r += (sw.maxR / 0.24) * dt; if (sw.life <= 0) { shockwaves.splice(i, 1); continue; }
       const r = Math.round(sw.r), sx = Math.round(sw.x * PIX_W), sy = Math.round(sw.y * PIX_H);
       pRect(sx - r, sy - r, r * 2, 2, sw.color); pRect(sx - r, sy + r, r * 2, 2, sw.color);
+      pRect(sx - r, sy - r, 2, r * 2, sw.color); pRect(sx + r, sy - r, 2, r * 2, sw.color);
     }
     for (let i = particles.length - 1; i >= 0; i--) {
       const pt = particles[i]; pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.life -= dt;
+      if (pt.isRain && pt.y > 0.78) {
+        if (rainSplashes.length < 18) rainSplashes.push({ x: pt.x * PIX_W, y: pt.y * PIX_H, life: 0.14 });
+        particles.splice(i, 1); continue;
+      }
       if (pt.life <= 0 || pt.y > 1) { particles.splice(i, 1); continue; }
-      pRect(pt.x * PIX_W, pt.y * PIX_H, pt.size, pt.size, pt.color);
+      if (pt.isRain) pRect(pt.x * PIX_W, pt.y * PIX_H, 1, 7, pt.color);
+      else pRect(pt.x * PIX_W, pt.y * PIX_H, pt.size, pt.size, pt.color);
     }
-    if (floatingEmoji) { ctx.font = "12px sans-serif"; ctx.textAlign = "center"; ctx.fillText(floatingEmoji.text, pX, fY - 46); }
+    for (let i = rainSplashes.length - 1; i >= 0; i--) {
+      const sp = rainSplashes[i]; sp.life -= dt;
+      if (sp.life <= 0) { rainSplashes.splice(i, 1); continue; }
+      pRect(sp.x - 2, sp.y, 4, 1, "rgba(180,240,255,0.65)");
+    }
+
+    if (floatingEmoji) { ctx.font = "16px sans-serif"; ctx.textAlign = "center"; ctx.fillText(floatingEmoji.text, pX, fY - 76); }
     drawPixelHud();
   }
 
@@ -2055,13 +2737,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     const dmg = Math.max(6, Math.round(rawDmg * (enemyStunTimer > 0 ? 1.5 : 1) * (isCrit ? getCritMult() : 1) * (isPerfect ? 1.3 : 1) * (1 + enemyBloatStacks * 0.05)));
     if (!currentEnemy.isDummy) enemyHp = Math.max(0, enemyHp - dmg);
     charge = Math.min(100, charge + chargeGain);
-    playerDash = 1.0; hitFlashE = 0.2;
+    playerDash = 1.0; hitFlashE = 0.2; clashFlash = isCrit || isPerfect ? 1.0 : 0.65;
     playerAnim = isCrit ? "crit" : "jab"; playerAnimTimer = 0.26; enemyAnim = "hurt"; enemyAnimTimer = 0.22;
-    spawnSlashArc(200, 74, 1, isPerfect ? "#00f5ff" : (isCrit ? "#ffe033" : "#b5a8ff"));
-    spawnParticles(0.7, 0.56, isCrit ? "#ffe033" : "#7b61ff", isCrit ? 16 : 9);
-    if (isCrit || isPerfect) { spawnShockwave(0.71, 0.58, isPerfect ? "#00f5ff" : "#ffe033"); hitStopTimer = 0.055; }
-    if (isPerfect) { showEmoji("⚡"); showPixelCallout("PERFECT!", "#00f5ff"); playSfx("perfect"); }
-    else if (isCrit) { showEmoji("🔥"); showPixelCallout("КРИТ!", "#ffe033"); vibrate(25); playSfx("crit"); }
+    spawnSlashArc(300, 112, 1, isPerfect ? "#00f5ff" : (isCrit ? "#ffe033" : "#b5a8ff"));
+    spawnParticles(0.55, 0.56, isCrit ? "#ffe033" : "#7b61ff", isCrit ? 22 : 12);
+    if (isCrit || isPerfect) { spawnShockwave(0.56, 0.58, isPerfect ? "#00f5ff" : "#ffe033"); hitStopTimer = 0.055; }
+    if (isPerfect) { showEmoji("⚡"); showPixelCallout(`PERFECT! +${dmg}`, "#00f5ff"); playSfx("perfect"); }
+    else if (isCrit) { showEmoji("🔥"); showPixelCallout(`CRIT! +${dmg}`, "#ffe033"); vibrate(25); playSfx("crit"); }
     else playSfx("jab");
     spawnFloatingNumber(enemyBox, `-${dmg}`, isCrit ? "var(--accent)" : "var(--ok)");
 
@@ -2142,12 +2824,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     if (!battleActive || isPaused || currentEnemy.isDummy) return;
     enemyDash = 1.0; enemyAnim = "jab"; enemyAnimTimer = 0.22;
     if (guardTimer > 0) {
-      enemyStunTimer = 2.6; enemyIntent = 0; enemyWarning = false;
+      enemyStunTimer = 2.6; enemyIntent = 0; enemyWarning = false; clashFlash = 1.0;
       charge = Math.min(100, charge + 30); unlockAchievement("parry_1"); state.daily.parry += 1;
       consecutiveParries++;
       if (consecutiveParries >= 10) { invertTimer = 1.0; showToast("10 ПАРИРОВАНИЙ ПОДРЯД! Негатив!", "🌀"); }
       if (tutActive && tutStep === 2) { tutStep = 3; updateTutorialUI(); }
-      playSfx("parry"); showPixelCallout("ПАРИРОВАНИЕ!", "#2ef29f");
+      playSfx("parry"); showPixelCallout("PARRY!", "#2ef29f");
+      spawnParticles(0.48, 0.55, "#2ef29f", 20);
       spawnFloatingNumber(document.getElementById("enemyBox"), "СТАН!", "var(--accent)");
       pickEnemyPattern(); updateUI(); return;
     }
@@ -2324,7 +3007,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             stormTimer = 0;
             playerHp = Math.max(1, playerHp - Math.round(playerMaxHp * 0.1));
             if (!currentEnemy.isDummy) enemyHp = Math.max(1, enemyHp - Math.round(enemyMaxHp * 0.1));
-            lightningBolts.push({ x: 92, y: 100, life: 0.25 }, { x: 228, y: 100, life: 0.25 });
+            spawnLightningBranch(138, 0, 148, "#00f5ff");
+            spawnLightningBranch(342, 0, 148, "#00f5ff");
             showPixelCallout("ГРОЗА!", "#00f5ff");
           }
         }
@@ -2381,7 +3065,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   document.getElementById("upgCritBtn").onclick = () => upgradeStat("crit");
   document.getElementById("upgEvaBtn").onclick = () => upgradeStat("eva");
   document.getElementById("upgHpBtn").onclick = () => upgradeStat("hp");
-  document.getElementById("lv7CrownBtn").onclick = triggerShadowRawEasterEgg;
 
   document.getElementById("saveNickBtn").onclick = () => {
     const val = document.getElementById("nickInput").value.trim(); if (!val) return;
