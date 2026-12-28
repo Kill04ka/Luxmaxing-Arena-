@@ -1,564 +1,6 @@
 <!DOCTYPE html>
-<html lang="ru"><head><script data-bard-client-injected="true">
-  document.addEventListener('input', (event) => {
-    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
-      const clonedDoc = document.cloneNode(true);
-      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
-      injectedScripts.forEach(el => el.remove());
-      window.parent.postMessage({
-        type: 'inlineEdit',
-        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
-      }, '*');
-    }
-  });
-</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
-</script><script data-bard-client-injected="true">(function(){'use strict';var k=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function m(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var q=m(this);
-function r(a,b){if(b)a:{var d=q;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&k(d,a,{configurable:!0,writable:!0,value:b})}}function t(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function u(a){return t(a())}
-r("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});r("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
-
- MIT License
-
- Copyright (c) 2017-2023 W.Y.
-
- Permission is hereby granted, free of charge, to any person obtaining a copy
- of this software and associated documentation files (the "Software"), to deal
- in the Software without restriction, including without limitation the rights
- to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
- copies of the Software, and to permit persons to whom the Software is
- furnished to do so, subject to the following conditions:
-
- The above copyright notice and this permission notice shall be included in
- all copies or substantial portions of the Software.
-
- THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
- IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
- OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
- SOFTWARE.
-
-*/
-function v(a,b){var d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);var c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var aa=(()=>{var a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){var b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let y=null;function z(a={}){return y?y:a.u?y=a.u:y=w(window.getComputedStyle(document.documentElement))}function A(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
-function B(a,b={}){var d;if(!(d=b.width)){d=A(a,"border-left-width");var c=A(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=A(a,"border-top-width"),c=A(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function C(a){return new Promise((b,d)=>{var c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
-function ba(a){return u(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
-function ca(a,b,d){return u(function*(){var c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return ba(c)})}
-var D=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||D(a,b)};function da(a,b){return z(b).map(d=>{var c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
-function E(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=aa();try{b.className=`${b.className} ${f}`}catch(h){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=da(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function F(a){return a.search(/^(data:)/)!==-1}function G(a,b,d){return u(function*(){var c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);var e=yield c.blob();return new Promise((f,g)=>{var h=new FileReader;h.onerror=g;h.onloadend=()=>{try{f(d({v:c,result:h.result}))}catch(l){g(l)}};h.readAsDataURL(e)})})}const H={};function ea(a,b,d){var c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
-function I(a,b,d){return u(function*(){var c=ea(a,b,d.F);if(H[c]!=null)return H[c];d.B&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());try{let f=yield G(a,d.l,({v:g,result:h})=>{b||(b=g.headers.get("Content-Type")||"");return h.split(/,/)[1]});var e=`data:${b};base64,${f}`}catch(f){e=d.o||""}return H[c]=e})};const J={R:"application/font-woff",S:"application/font-woff",O:"application/font-truetype",C:"application/vnd.ms-fontobject",J:"image/png",H:"image/jpeg",G:"image/jpeg",D:"image/gif",N:"image/tiff",M:"image/svg+xml",P:"image/webp"};function K(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function fa(a){return u(function*(){var b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):C(b)})}function ha(a,b){return u(function*(){if(a.currentSrc){var d=document.createElement("canvas");let c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return C(d)}d=a.poster;d=yield I(d,J[K(d).toLowerCase()]||"",b);return C(d)})}
-function ia(a,b){return u(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield L(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ja(a,b){return u(function*(){return D(a,HTMLCanvasElement)?fa(a):D(a,HTMLVideoElement)?ha(a,b):D(a,HTMLIFrameElement)?ia(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
-function ka(a,b,d){return u(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;var c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(D(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||D(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>L(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
-return b})}function la(a,b,d){var c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):z(d).forEach(f=>{var g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);D(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
-function ma(a,b){D(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
-function na(a,b){return u(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){let g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield L(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
-c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
-function L(a,b,d){return u(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ja(c,b)).then(c=>ka(a,c,b)).then(c=>{D(c,Element)&&(la(a,c,b),E(a,c,":before",b),E(a,c,":after",b),D(a,HTMLTextAreaElement)&&(c.textContent=a.value),D(a,HTMLInputElement)&&c.setAttribute("value",a.value),ma(a,c));return c}).then(c=>na(c,b)):null})};const M=/url\((['"]?)([^'"]+?)\1\)/g,oa=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,pa=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function qa(a){var b=[];a.replace(M,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!F(d))}
-function ra(a,b,d,c){return u(function*(){try{let e=d?(new URL(b,d||void 0)).toString():b,f;f=yield I(e,J[K(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function sa(a,{K:b}){return b?a.replace(pa,d=>{for(;;){let [c,,e]=oa.exec(d)||[];if(!e)return"";if(e===b)return`src: ${c};`}}):a}
-function N(a,b,d){return u(function*(){if(a.search(M)===-1)return a;var c=sa(a,d);return qa(c).reduce((e,f)=>e.then(g=>ra(g,f,b,d)),Promise.resolve(c))})};function O(a,b,d){return u(function*(){var c,e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield N(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function ta(a,b){return u(function*(){(yield O("background",a,b))||(yield O("background-image",a,b));(yield O("mask",a,b))||(yield O("-webkit-mask",a,b))||(yield O("mask-image",a,b))||(yield O("-webkit-mask-image",a,b))})}
-function ua(a,b){return u(function*(){var d=D(a,HTMLImageElement);if(d&&!F(a.src)||D(a,SVGImageElement)&&!F(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield I(c,J[K(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.h?(...h)=>{try{f(b.h(...h))}catch(l){g(l)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
-function va(a,b){return u(function*(){var d=w(a.childNodes).map(c=>P(c,b));yield Promise.all(d).then(()=>a)})}function P(a,b){return u(function*(){D(a,Element)&&(yield ta(a,b),yield ua(a,b),yield va(a,b))})};const Q={};function R(a){return u(function*(){var b=Q[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return Q[a]=b})}function S(a,b){return u(function*(){var d=a.cssText,c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>u(function*(){var g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return G(g,b.l,({result:h})=>{d=d.replace(f,`url(${h})`);return[f,h]})}));return Promise.all(e).then(()=>d)})}
-function T(a){if(a==null)return[];var b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
-d.lastIndex;b.push(e[0])}return b}
-function wa(a,b){return u(function*(){var d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let h=g+1;f=R(f.href).then(l=>S(l,b)).then(l=>T(l).forEach(p=>{try{e.insertRule(p,p.startsWith("@import")?h+=1:e.cssRules.length)}catch(x){}})).catch(()=>{});c.push(f)}})}catch(f){let g=a.find(h=>h.href==null)||document.styleSheets[0];e.href!=null&&c.push(R(e.href).then(h=>S(h,b)).then(h=>T(h).forEach(l=>{g.insertRule(l,g.cssRules.length)})).catch(()=>
-{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function xa(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(M)!==-1)}function ya(a,b){return u(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=yield wa(w(a.ownerDocument.styleSheets),b);return xa(d)})}
-function za(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}var d=new Set;b(a);return d}function Aa(a,b){return u(function*(){var d=yield ya(a,b),c=za(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>N(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
-function Ba(a,b){return u(function*(){var d=b.m!=null?b.m:b.A?null:yield Aa(a,b);if(d){let c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function Ca(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield L(a,b,!0);yield Ba(e,b);yield P(e,b);v(e,b);return yield ca(e,d,c)})}
-function Da(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield Ca(a,b);e=yield C(e);var f=document.createElement("canvas"),g=f.getContext("2d"),h=b.I||window.devicePixelRatio||1,l=b.j||d,p=b.i||c;f.width=l*h;f.height=p*h;!b.L&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384));
-f.style.width=`${l}`;f.style.height=`${p}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function Ea(a,b={}){return u(function*(){return(yield Da(a,b)).toDataURL()})};const Fa=["gemini.google.com","corp.google.com","proxy.googlers.com"];function V(a){a=Number(a.replace(/px$/,""));return Number.isFinite(a)?a:0}function W(){return document.body.querySelectorAll('[class*="animate"]').length>0}function X(a,b){var d=document.createElement("canvas");d.width=a;d.height=b;return d.toDataURL("image/png")}const Y=X(1,1);
-function Z(a,b){return u(function*(){var d=Math.max(b?b.width:a.offsetWidth,1),c=Math.max(b?b.height:a.offsetHeight,1),e=HTMLCanvasElement.prototype.toDataURL;b&&(HTMLCanvasElement.prototype.toDataURL=function(f,g){var h;if(h=this.isConnected&&a.contains(this)){{let n=this.getBoundingClientRect();if(n.width===0||n.height===0)h=!1;else if(window.getComputedStyle(this).position==="fixed")h=n.bottom>0&&n.top<b.height&&n.right>0&&n.left<b.width;else{h=a.getBoundingClientRect();var l=n.top-h.top,p=n.left-
-h.left,x=n.right-h.left;h=n.bottom-h.top>b.scrollTop&&l<b.scrollTop+b.height&&x>b.scrollLeft&&p<b.scrollLeft+b.width}}h=!h}return h?"data:,":e.call(this,f,g)});try{let f=window.getComputedStyle(a),g=b?`${V(f.marginTop)-b.scrollTop}px`:void 0,h=b?`${V(f.marginLeft)-b.scrollLeft}px`:void 0,l=`${Math.max(a.offsetWidth,d)}px`,p,x=`${Math.max(a.offsetHeight,c+((p=b==null?void 0:b.scrollTop)!=null?p:0))}px`;return yield Ea(a,Object.assign({},{width:d,height:c,j:d,i:c},b?{style:{width:l,height:x,marginTop:g,
-marginLeft:h,marginBlockStart:g,marginInlineStart:h}}:{},{A:!0,filter:n=>{if(n.tagName==="IMG"){let U=n.getAttribute("src");if(!U||U.trim()===""||n.style.display==="none")return!1}return!0},o:Y,h:()=>Y}))}catch(f){return X(d,c)}finally{HTMLCanvasElement.prototype.toDataURL=e}})}
-function Ga(){return u(function*(){var a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
-function Ha(a){return u(function*(){var b={width:window.innerWidth||document.documentElement.clientWidth||document.body.offsetWidth,height:window.innerHeight||document.documentElement.clientHeight||document.body.offsetHeight,scrollTop:window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0,scrollLeft:window.scrollX||document.documentElement.scrollLeft||document.body.scrollLeft||0},d=document.body;if(W()){let c=yield Ga();d=c;document.body.appendChild(c)}b=yield Z(d,b);W()&&
-document.body.removeChild(d);window.parent.postMessage({type:"SEND_SCREENSHOT",image:b,topOffset:0},a.origin)})}function Ia(a){return u(function*(){var b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}window.addEventListener("message",a=>u(function*(){if(Fa.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ha(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ia(a)))}}));
-})();</script><script data-bard-client-injected="true">
-let realOriginalGetUserMedia = null;
-if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
-}
-
-(function() {
-  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
-    try {
-      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
-        get: function() {
-          return undefined; // Or throw an error
-        },
-        configurable: false
-      });
-    } catch (error) {
-      console.error("Error defining prototype getter:", error);
-    }
-  }
-})();
-
-(function() {
-  const pendingMediaResolvers = {};
-  let nextMediaPromiseId = 0;
-
-  function requestMediaPermissions(constraints) {
-    const mediaPromiseId = nextMediaPromiseId++;
-    const promise = new Promise((resolve, reject) => {
-      pendingMediaResolvers[mediaPromiseId] = (granted) => {
-        delete pendingMediaResolvers[mediaPromiseId];
-        resolve(granted);
-      };
-    });
-
-    window.parent.postMessage({
-      type: 'requestMediaPermission',
-      constraints: constraints,
-      promiseId: mediaPromiseId,
-    }, '*');
-
-    return promise;
-  }
-
-  let originalGetUserMedia = realOriginalGetUserMedia;
-
-  function interceptGetUserMedia() {
-    if (navigator.mediaDevices) {
-      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
-        value: function(constraints) {
-          return requestMediaPermissions(constraints).then((granted) => {
-            if (granted) {
-              if (originalGetUserMedia) {
-                return originalGetUserMedia(constraints);
-              } else {
-                throw new Error("Original getUserMedia not available.");
-              }
-            } else {
-              throw new DOMException('Permission denied', 'NotAllowedError');
-            }
-          });
-        },
-        writable: false,
-        configurable: false
-      });
-    }
-  }
-
-  interceptGetUserMedia();
-
-  const observer = new MutationObserver(function(mutationsList, observer) {
-    for (const mutation of mutationsList) {
-      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
-        interceptGetUserMedia();
-      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
-        interceptGetUserMedia();
-      } else if (mutation.type === 'childList' && mutation.addedNodes) {
-        mutation.addedNodes.forEach(node => {
-          if (node === navigator.mediaDevices) {
-            interceptGetUserMedia();
-          }
-        });
-      }
-    }
-  });
-
-  function interceptSpeechRecognition() {
-    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
-      return;
-    }
-
-    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-    const SpeechRecognitionWrapper = function(...args) {
-      const recognizer = new OriginalSpeechRecognition(...args);
-      const originalStart = recognizer.start.bind(recognizer);
-
-      recognizer.start = function() {
-        requestMediaPermissions({ audio: true }).then(granted => {
-          if (granted) {
-            originalStart();
-          } else {
-            const errorEvent = new SpeechRecognitionErrorEvent('error');
-            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
-            recognizer.dispatchEvent(errorEvent);
-          }
-        });
-      };
-
-      return recognizer;
-    };
-
-    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
-    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
-
-    if (window.SpeechRecognition) {
-      window.SpeechRecognition = SpeechRecognitionWrapper;
-    }
-    if (window.webkitSpeechRecognition) {
-      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
-    }
-  }
-
-  interceptSpeechRecognition();
-
-  window.addEventListener('message', function(event) {
-    if (event.data) {
-      if (event.data.type === 'resolveMediaPermission') {
-        const { promiseId, granted } = event.data;
-        if (pendingMediaResolvers[promiseId]) {
-          pendingMediaResolvers[promiseId](granted);
-        }
-      }
-    }
-  });
-
-})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
-function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
-
- Copyright The Closure Library Authors.
- SPDX-License-Identifier: Apache-2.0
-*/
-function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
-let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
-null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
-G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
-16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
-(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
-(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
-url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
-</script><script data-bard-client-injected="true">(function() {
-  const OVERLAY_SELECTOR =
-    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
-
-  function isVisibleOverlay(element) {
-    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
-      return false;
-    }
-    if (window.getComputedStyle(element).visibility === 'hidden') {
-      return false;
-    }
-    for (let cur = element; cur; cur = cur.parentElement) {
-      if (window.getComputedStyle(cur).display === 'none') {
-        return false;
-      }
-    }
-    return true;
-  }
-
-  function hasOpenOverlay() {
-    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
-    for (let i = 0; i < candidates.length; i++) {
-      if (isVisibleOverlay(candidates[i])) {
-        return true;
-      }
-    }
-    try {
-      if (document.querySelector('[popover]:popover-open')) {
-        return true;
-      }
-    } catch (e) {
-      // Ignore engines that do not support :popover-open.
-    }
-    return false;
-  }
-
-  function isNonEmptySearchInput(target) {
-    return (
-      Boolean(target) &&
-      target.tagName === 'INPUT' &&
-      typeof target.type === 'string' &&
-      target.type.toLowerCase() === 'search' &&
-      typeof target.value === 'string' &&
-      target.value.length > 0
-    );
-  }
-
-  function shouldIgnoreEscape(event) {
-    return (
-      event.key !== 'Escape' ||
-      event.altKey ||
-      event.ctrlKey ||
-      event.metaKey ||
-      event.shiftKey ||
-      event.isComposing ||
-      event.repeat ||
-      event.keyCode === 229 ||
-      isNonEmptySearchInput(event.target)
-    );
-  }
-
-  let shouldIgnoreCaptureState = false;
-
-  window.addEventListener(
-    'keydown',
-    function(event) {
-      if (event.key === 'Escape') {
-        shouldIgnoreCaptureState =
-          hasOpenOverlay() || isNonEmptySearchInput(event.target);
-      }
-    },
-    {capture: true},
-  );
-
-  window.addEventListener('keydown', function(event) {
-    if (
-      shouldIgnoreEscape(event) ||
-      event.defaultPrevented ||
-      shouldIgnoreCaptureState
-    ) {
-      return;
-    }
-    const wasBlockedOnCapture = shouldIgnoreCaptureState;
-    queueMicrotask(function() {
-      if (event.defaultPrevented || wasBlockedOnCapture) {
-        return;
-      }
-      if (window.parent && window.parent !== window) {
-        window.parent.postMessage({'type': 'escapeKey'}, '*');
-      }
-    });
-  });
-})();</script><script data-bard-client-injected="true">(function() {
-  function normalizeSlug(str) {
-    try {
-      return str
-        .trim()
-        .toLowerCase()
-        .replace(/[^p{L}p{N}s_-]/gu, '')
-        .replace(/s+/g, '-');
-    } catch (e) {
-      return str
-        .trim()
-        .toLowerCase()
-        .replace(/[^a-z0-9s_-]/g, '')
-        .replace(/s+/g, '-');
-    }
-  }
-
-  function findTargetElement(hash) {
-    if (!hash || hash === '#') {
-      return null;
-    }
-    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
-    let decodedId = rawId;
-    try {
-      decodedId = decodeURIComponent(rawId);
-    } catch (e) {
-      // Ignore URI malformed errors.
-    }
-
-    // 1. Direct ID match (raw and decoded).
-    let target = document.getElementById(rawId) || document.getElementById(decodedId);
-    if (target) {
-      return target;
-    }
-
-    // 2. Name attribute match (<a name="...">).
-    try {
-      if (typeof CSS !== 'undefined' && CSS.escape) {
-        target =
-          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
-          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
-      } else {
-        const namedElements = document.getElementsByName(rawId);
-        if (namedElements && namedElements.length > 0) {
-          return namedElements[0];
-        }
-      }
-    } catch (e) {
-      // Ignore querySelector syntax errors.
-    }
-    if (target) {
-      return target;
-    }
-
-    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
-    const targetSlug = normalizeSlug(decodedId);
-    if (targetSlug) {
-      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
-        if (normalizeSlug(heading.textContent || '') === targetSlug) {
-          return heading;
-        }
-      }
-    }
-
-    return null;
-  }
-
-  document.addEventListener('click', function(event) {
-    const target = event.target;
-    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
-    if (!anchor) {
-      return;
-    }
-
-    const href = anchor.getAttribute('href');
-    if (
-      !href ||
-      href.trim().toLowerCase().startsWith('javascript:') ||
-      anchor.hasAttribute('download')
-    ) {
-      return;
-    }
-
-    // Check if the link is an in-page hash / anchor link.
-    if (href.startsWith('#')) {
-      event.preventDefault();
-      const targetElement = findTargetElement(href);
-      if (targetElement) {
-        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
-      }
-      return;
-    }
-
-    // Check if the URL has the same origin/pathname but with a hash.
-    try {
-      const url = new URL(anchor.href, window.location.href);
-      if (
-        url.hash &&
-        url.origin === window.location.origin &&
-        url.pathname === window.location.pathname
-      ) {
-        event.preventDefault();
-        const targetElement = findTargetElement(url.hash);
-        if (targetElement) {
-          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
-        }
-        return;
-      }
-    } catch (e) {
-      // Fall through if URL parsing fails.
-    }
-
-    // For all external or full navigation links, prevent iframe-level navigation
-    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
-    // safely in a new tab/window.
-    if (anchor.target !== '_blank') {
-      event.preventDefault();
-      window.open(anchor.href, '_blank', 'noopener,noreferrer');
-    }
-  }, {capture: true});
-})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
-</script><script data-bard-client-injected="true">(function() {
-  const originalConsoleLog = console.log;
-  const originalConsoleError = console.error;
-
-    /**
-   * Normalizes an error event or a promise rejection reason into a structured error object.
-   * @param {*} errorEventOrReason The error object or reason.
-   * @return {object} Structured error data { message, name, stack }.
-   */
-  function getErrorObject(errorEventOrReason) {
-    if (errorEventOrReason instanceof Error) {
-      return {
-        message: errorEventOrReason.message,
-        name: errorEventOrReason.name,
-        stack: errorEventOrReason.stack,
-      };
-    }
-    // Fallback for non-Error objects.
-    try {
-      return {
-        message: JSON.stringify(errorEventOrReason),
-        name: 'UnknownErrorType',
-        stack: null,
-      };
-    } catch (e) {
-      return {
-        message: String(errorEventOrReason),
-        name: 'UnknownErrorTypeNonStringifiable',
-        stack: null,
-      };
-    }
-  }
-
-  /**
-   * Converts an array of arguments (from log/error) into a single string.
-   * Handles Error objects specially to include their message and stack.
-   * @param {Array<*>} args - Arguments passed to console methods.
-   * @return {string} A string representation of the arguments.
-   */
-  function stringifyArgs(args) {
-    return args
-      .map((arg) => {
-        if (arg instanceof Error) {
-          const {message, stack} = arg;
-          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
-        }
-        if (typeof arg === 'object' && arg !== null) {
-          try {
-            return JSON.stringify(arg);
-          } catch (error) {
-            return '[Circular Object]';
-          }
-        } else {
-          return String(arg);
-        }
-      })
-      .join(' ');
-  }
-
-  console.log = function(...args) {
-    const logString = stringifyArgs(args);
-    window.parent.postMessage({ type: 'log', message: logString }, '*');
-    originalConsoleLog.apply(console, args);
-  };
-
-  console.error = function(...args) {
-    let errorData;
-    if (args.length > 0 && args[0] instanceof Error) {
-      const err = args[0];
-      // If the first arg is an Error, capture its details.
-      errorData = {
-        type: 'error',
-        source: 'CONSOLE_ERROR',
-        ...getErrorObject(err),
-        rawArgsString: stringifyArgs(args.slice(1)),
-        timestamp: new Date().toISOString(),
-      };
-    } else {
-      // If not an Error object, treat all args as a general error message.
-      errorData = {
-        type: 'error',
-        source: 'CONSOLE_ERROR',
-        message: stringifyArgs(args),
-        name: 'ConsoleLoggedError',
-        stack: null,
-        timestamp: new Date().toISOString(),
-      };
-    }
-    window.parent.postMessage(errorData, '*');
-    originalConsoleError.apply(console, args);
-  };
-
-  // Listen for global unhandled synchronous errors.
-  window.addEventListener('error', function(event) {
-    const errorDetails = event.error ? getErrorObject(event.error) : {
-      message: event.message,
-      name: 'GlobalError',
-      stack: null,
-      filename: event.filename,
-      lineno: event.lineno,
-      colno: event.colno,
-    };
-
-    window.parent.postMessage({
-      type: 'error',
-      source: 'global',
-      ...errorDetails,
-      message: errorDetails.message || event.message,
-      timestamp: new Date().toISOString(),
-    }, '*');
-  });
-
-  // Listen for unhandled promise rejections (asynchronous errors).
-  window.addEventListener('unhandledrejection', function(event) {
-    const errorDetails = getErrorObject(event.reason);
-
-    window.parent.postMessage({
-      type: 'error',
-      source: 'unhandledrejection',
-      ...errorDetails,
-      message: errorDetails.message || 'Unhandled Promise Rejection',
-      timestamp: new Date().toISOString(),
-    }, '*');
-  });
-
-})();</script>
+<html lang="ru">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LOOKSMAXXING ARENA — TRUE ADAM / TRUE EVA</title>
@@ -765,10 +207,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   }
   .arena.easter-invert { filter: invert(1) hue-rotate(180deg); }
   .arena > * { position: relative; z-index: 2; }
-  .arena.shake { animation: shake 0.24s ease-out; }
-  .arena.heavy-shake { animation: heavyShake 0.34s ease-out; }
-  @keyframes shake { 0%,100%{transform:translate(0,0)} 25%{transform:translate(-5px,3px)} 55%{transform:translate(5px,-3px)} }
-  @keyframes heavyShake { 0%,100%{transform:translate(0,0)} 20%{transform:translate(-9px,5px)} 45%{transform:translate(8px,-5px)} 75%{transform:translate(-6px,-3px)} }
 
   .pixel-stage-wrap {
     position: relative; width: 100%; height: 245px; border-radius: 6px;
@@ -813,26 +251,15 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     border: 2px solid rgba(123, 97, 255, 0.45); border-bottom: 4px solid #070414;
     border-radius: 6px; padding: 8px 10px; position: relative; min-width: 0;
   }
-  .fighter.stunned { border-color: var(--accent) !important; box-shadow: 0 0 18px rgba(255, 224, 51, 0.5); }
-  .fighter.blocking { border-color: var(--ok) !important; box-shadow: 0 0 18px rgba(46, 242, 159, 0.5); }
-  .fighter.hit-flash { border-color: var(--danger); }
-  .fighter.crit-flash { border-color: var(--cyan); }
-
   .crown-trigger { cursor: pointer; user-select: none; padding: 0 3px; border-radius: 4px; }
   .crown-trigger.active-crown { color: var(--accent); text-shadow: 0 0 8px rgba(255,224,51,0.8); }
 
   .status-pills { display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap; min-height: 16px; }
   .s-pill { font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 2px; background: rgba(255, 71, 126, 0.25); border: 1px solid var(--danger); }
-  .s-pill.bloat { background: rgba(177, 151, 252, 0.25); border-color: #b197fc; }
   .s-pill.phase { background: rgba(255, 224, 51, 0.25); border-color: var(--accent); color: var(--accent); }
   .s-pill.golden { background: rgba(255, 224, 51, 0.28); border-color: #ffe033; color: #ffe033; }
   .s-pill.mimic { background: rgba(255, 0, 64, 0.35); border-color: #ff477e; color: #fff; }
 
-  .weakspot-btn {
-    position: absolute; width: 44px; height: 44px; border-radius: 4px; border: 2px solid #fff;
-    background: #ffe033; color: #09051a; font-weight: 900; font-size: 10px; z-index: 35;
-    box-shadow: 3px 3px 0 #000;
-  }
   .dmg-float {
     position: absolute; top: -10px; right: 10px; font-weight: 900; font-size: 17px;
     pointer-events: none; text-shadow: 2px 2px 0 #000; animation: floatDmg 0.72s ease-out forwards; z-index: 30;
@@ -881,12 +308,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   .skill-btn.focus { background: #e09f00; border: 3px solid #fff3a1; color: #160e00; }
   .skill-btn.guard { background: #0e9e72; border: 3px solid #8cffdb; color: #fff; }
   .skill-btn.guard-active { background: #2ef29f; color: #062118; border-color: #fff; }
-
-  .tut-arrow-target { outline: 3px solid var(--accent) !important; box-shadow: 0 0 0 3px #000, 0 0 18px var(--accent) !important; position: relative; }
-  .tut-arrow-target::after {
-    content: "▲"; position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%);
-    color: var(--accent); font-size: 14px; text-shadow: 0 2px 0 #000; pointer-events: none;
-  }
 
   .strike-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
   .overdrive-btn { height: 46px; font-size: 13px; font-weight: 900; border-radius: 4px; justify-content: center; border: 3px solid var(--accent); color: var(--accent); background: #1a103b; box-shadow: 0 4px 0 #000; }
@@ -945,7 +366,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 <body>
 <div class="bg-aura"></div>
 <canvas id="sideBgCanvas" class="side-bg-canvas" width="320" height="399"></canvas>
-<audio id="customBgm" src="music.mp3" loop="" preload="auto"></audio>
+<audio id="customBgm" src="music.mp3" loop preload="auto"></audio>
 
 <div class="ach-toast" id="achToast">
   <span style="font-size:20px;" id="achToastIcon">🏆</span>
@@ -1005,19 +426,19 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
       <div class="card-title" style="margin-top:10px;margin-bottom:4px;"><span>Ветки прокачки</span><span>скейл SP</span></div>
       <div class="upg-list">
-        <div class="upg-row"><div class="upg-info"><strong>СИЛА (ATK)</strong> <span id="statAtkVal">1</span><span class="upg-sub">+4 урона и +4% к атаке</span></div><button class="upg-btn primary" id="upgAtkBtn" disabled="">+1 SP</button></div>
-        <div class="upg-row"><div class="upg-info"><strong>ТОЧНОСТЬ (CRIT)</strong> <span id="statCritVal">1/25</span><span class="upg-sub" id="statCritSub">Шанс: 10% • x1.75</span></div><button class="upg-btn primary" id="upgCritBtn" disabled="">+1 SP</button></div>
-        <div class="upg-row"><div class="upg-info"><strong>СКОРОСТЬ (EVA)</strong> <span id="statEvaVal">1/16</span><span class="upg-sub" id="statEvaSub">Уклон: 0% (кап 60%)</span></div><button class="upg-btn primary" id="upgEvaBtn" disabled="">+1 SP</button></div>
-        <div class="upg-row"><div class="upg-info"><strong>ЗАЩИТА (HP)</strong> <span id="statHpVal">1</span><span class="upg-sub">+25 HP и +4% к макс. HP</span></div><button class="upg-btn primary" id="upgHpBtn" disabled="">+1 SP</button></div>
+        <div class="upg-row"><div class="upg-info"><strong>СИЛА (ATK)</strong> <span id="statAtkVal">1</span><span class="upg-sub">+4 урона и +4% к атаке</span></div><button class="upg-btn primary" id="upgAtkBtn" disabled>+1 SP</button></div>
+        <div class="upg-row"><div class="upg-info"><strong>ТОЧНОСТЬ (CRIT)</strong> <span id="statCritVal">1/25</span><span class="upg-sub" id="statCritSub">Шанс: 10% • x1.75</span></div><button class="upg-btn primary" id="upgCritBtn" disabled>+1 SP</button></div>
+        <div class="upg-row"><div class="upg-info"><strong>СКОРОСТЬ (EVA)</strong> <span id="statEvaVal">1/16</span><span class="upg-sub" id="statEvaSub">Уклон: 0% (кап 60%)</span></div><button class="upg-btn primary" id="upgEvaBtn" disabled>+1 SP</button></div>
+        <div class="upg-row"><div class="upg-info"><strong>ЗАЩИТА (HP)</strong> <span id="statHpVal">1</span><span class="upg-sub">+25 HP и +4% к макс. HP</span></div><button class="upg-btn primary" id="upgHpBtn" disabled>+1 SP</button></div>
       </div>
     </div>
 
     <div class="tab-pane" id="paneLook">
       <div class="card-title"><span>Косметика бойца</span><span id="lookRankTag">Саб-6</span></div>
-      <div class="custom-group"><span class="custom-label">Цвет кожи</span><div class="swatch-row" id="skinSwatches"><button type="button" class="swatch active" style="background: rgb(242, 198, 160);"></button><button type="button" class="swatch " style="background: rgb(217, 155, 108);"></button><button type="button" class="swatch " style="background: rgb(141, 85, 36);"></button><button type="button" class="swatch " style="background: rgb(232, 213, 196);"></button><button type="button" class="swatch " style="background: rgb(163, 213, 255);"></button></div></div>
-      <div class="custom-group"><span class="custom-label">Цвет волос</span><div class="swatch-row" id="hairSwatches"><button type="button" class="swatch active" style="background: rgb(43, 29, 20);"></button><button type="button" class="swatch " style="background: rgb(17, 10, 36);"></button><button type="button" class="swatch " style="background: rgb(255, 224, 51);"></button><button type="button" class="swatch " style="background: rgb(123, 97, 255);"></button><button type="button" class="swatch " style="background: rgb(0, 245, 255);"></button><button type="button" class="swatch " style="background: rgb(232, 232, 240);"></button></div></div>
-      <div class="custom-group"><span class="custom-label">Экипировка</span><div class="swatch-row" id="outfitSwatches"><button type="button" class="swatch active" style="background: rgb(123, 97, 255);"></button><button type="button" class="swatch " style="background: rgb(255, 224, 51);"></button><button type="button" class="swatch " style="background: rgb(0, 245, 255);"></button><button type="button" class="swatch " style="background: rgb(46, 242, 159);"></button><button type="button" class="swatch " style="background: rgb(27, 20, 59);"></button><button type="button" class="swatch " style="background: rgb(255, 71, 126);"></button></div></div>
-      <div class="custom-group"><span class="custom-label">Цвет ауры</span><div class="swatch-row" id="auraSwatches"><button type="button" class="swatch " style="background: rgb(255, 224, 51);"></button><button type="button" class="swatch " style="background: rgb(123, 97, 255);"></button><button type="button" class="swatch active" style="background: rgb(0, 245, 255);"></button><button type="button" class="swatch " style="background: rgb(46, 242, 159);"></button><button type="button" class="swatch " style="background: rgb(255, 71, 126);"></button></div></div>
+      <div class="custom-group"><span class="custom-label">Цвет кожи</span><div class="swatch-row" id="skinSwatches"></div></div>
+      <div class="custom-group"><span class="custom-label">Цвет волос</span><div class="swatch-row" id="hairSwatches"></div></div>
+      <div class="custom-group"><span class="custom-label">Экипировка</span><div class="swatch-row" id="outfitSwatches"></div></div>
+      <div class="custom-group"><span class="custom-label">Цвет ауры</span><div class="swatch-row" id="auraSwatches"></div></div>
       <div class="custom-group">
         <span class="custom-label">Причёска</span>
         <select id="hairStyleSelect" style="width:100%;">
@@ -1049,24 +470,25 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     </div>
 
     <div class="arena-mod-bar" id="arenaModBar">
-      <span id="arenaModName">Тёмная арена (Урон +20%, HP -20%)</span>
-      <span id="arenaEnvTag" style="color:var(--accent);">Арена: Подземелье МК • FX: Молнии • 🌧 Дождь</span>
+      <span id="arenaModName">Стандартная арена</span>
+      <span id="arenaEnvTag" style="color:var(--accent);">Арена: Неон-Улица • FX: Молнии • 🌫 Туман</span>
       <span id="raidWaveTag" style="color:var(--ok);"></span>
     </div>
 
     <div class="pixel-stage-wrap">
       <canvas id="pixelCanvas" width="480" height="210"></canvas>
-      <div class="stage-hud-tag" id="stageTag">ПОДЗЕМЕЛЬЕ МК</div>
+      <div class="stage-hud-tag" id="stageTag">НЕОН-УЛИЦА</div>
+      <div class="stage-hud-tag" id="spriteDiagTag" style="left:auto;right:42px;bottom:6px;border-color:var(--cyan);color:var(--cyan);display:none;">SPRITE FALLBACK</div>
       <button id="pauseBtn" class="stage-pause-btn" title="Пауза [P / Esc]">⏸</button>
 
-      <div class="tutorial-banner show" id="tutorialBanner">
+      <div class="tutorial-banner" id="tutorialBanner">
         <span id="tutorialText">Обучение 1/5: нанеси 3 удара (0/3)</span>
         <button class="tutorial-skip-btn" id="tutorialSkipBtn">Понятно</button>
       </div>
 
       <div class="stage-overlay open" id="battleOverlayModal">
         <div id="overlayTitle" style="font-size:17px;font-weight:900;color:var(--accent);">ГОТОВ К БОЮ?</div>
-        <div id="overlaySub" style="font-size:11px;color:var(--muted);margin-top:3px;">Противник: Антимог-Тень #46.</div>
+        <div id="overlaySub" style="font-size:11px;color:var(--muted);margin-top:3px;">Противник: ...</div>
         <div id="overlayStats" class="stage-overlay-stats">
           <div class="stage-stat-pill">Комбо:<strong id="runMaxComboVal">x0</strong></div>
           <div class="stage-stat-pill">Очки:<strong id="runPointsVal" style="color:var(--ok);">+0</strong></div>
@@ -1081,11 +503,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <div class="fighter" id="playerBox">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <strong style="font-size:13px;" id="playerArenaName">RAW</strong>
-          <span style="font-size:10px;color:var(--accent);" id="playerSubLabel"><span class="crown-trigger " id="lv7CrownBtnDynamic">👑</span>LV.1 • Саб-6</span>
+          <span style="font-size:10px;color:var(--accent);" id="playerSubLabel"><span class="crown-trigger" id="lv7CrownBtnDynamic">👑</span>LV.1 • Саб-6</span>
         </div>
         <div class="hp-bar"><div class="hp-fill" id="playerHpBar" style="width: 100%;"></div></div>
         <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:3px;">
-          <span>HP</span><span id="playerHpText">80 / 80</span>
+          <span>HP</span><span id="playerHpText">100 / 100</span>
         </div>
       </div>
 
@@ -1094,7 +516,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <div class="fighter" id="enemyBox">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <strong style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-            <span id="enemyName">Антимог-Тень #46</span>
+            <span id="enemyName">Блоат-Зверь</span>
             <span class="enemy-badge mob" id="enemyTypeBadge">МОБ</span>
           </strong>
           <span style="font-size:10px;color:var(--muted);" id="enemyMeta">LV.1</span>
@@ -1126,107 +548,35 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     </div>
 
     <div class="skills-grid">
-      <button class="skill-btn jab tut-arrow-target" id="jabBtn" disabled=""><span class="sk-key">1 / SPC</span><span class="sk-icon">👊</span><span class="sk-name">МЬЮИНГ</span><span class="sk-sub">Стакает отёк</span></button>
-      <button class="skill-btn focus" id="focusBtn" disabled=""><span class="sk-key">2</span><span class="sk-icon">👁️</span><span class="sk-name">ХАНТЕР-АЙЗ</span><span class="sk-sub">Кровотечение</span></button>
-      <button class="skill-btn guard" id="guardBtn" disabled=""><span class="sk-key">3</span><span class="sk-icon">🛡️</span><span class="sk-name">МОГ-ЩИТ</span><span class="sk-sub">Блок / Пари</span></button>
+      <button class="skill-btn jab" id="jabBtn" disabled><span class="sk-key">1 / SPC</span><span class="sk-icon">👊</span><span class="sk-name">МЬЮИНГ</span><span class="sk-sub">Стакает отёк</span></button>
+      <button class="skill-btn focus" id="focusBtn" disabled><span class="sk-key">2</span><span class="sk-icon">👁️</span><span class="sk-name">ХАНТЕР-АЙЗ</span><span class="sk-sub">Кровотечение</span></button>
+      <button class="skill-btn guard" id="guardBtn" disabled><span class="sk-key">3</span><span class="sk-icon">🛡️</span><span class="sk-name">МОГ-ЩИТ</span><span class="sk-sub">Блок / Пари</span></button>
     </div>
 
     <div class="strike-row">
-      <button class="overdrive-btn" id="overdriveBtn" disabled="">⚡ OVERDRIVE [E] (100%)</button>
+      <button class="overdrive-btn" id="overdriveBtn" disabled>⚡ OVERDRIVE [E] (100%)</button>
       <button class="next-enemy-btn" id="nextEnemyBtn">Сменить цель</button>
     </div>
 
-    <div class="log-box" id="logBox"><div class="log-item good">Враг: Антимог-Тень #46</div></div>
+    <div class="log-box" id="logBox"></div>
   </section>
 
   <aside class="card">
-    <div class="card-title"><span>Топ Игроков</span><span id="lbSourceTag" style="color:var(--ok);">SUPABASE LIVE</span></div>
+    <div class="card-title"><span>Топ Игроков</span><span id="lbSourceTag" style="color:var(--ok);">LOCAL</span></div>
     <div class="lb-filter-row">
       <button class="lb-filter-btn active" id="lbAllBtn">За всё время</button>
       <button class="lb-filter-btn" id="lbWeekBtn">За 7 дней</button>
     </div>
-    <div class="lb-list" id="lbList">
-      <div class="lb-row " data-idx="0">
-        <div class="lb-rank">#1</div>
-        <div style="min-width:0;">
-          <div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Джамшут</div>
-          <div class="lb-sub">LV.7 • True Adam</div>
-          <div class="lb-stats-line">ATK 1 • CRIT 1 • EVA 1 • HP 1</div>
-        </div>
-        <div class="lb-pts">122503</div>
-      </div>
-      <div class="lb-row " data-idx="1">
-        <div class="lb-rank">#2</div>
-        <div style="min-width:0;">
-          <div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">RAW</div>
-          <div class="lb-sub">LV.7 • True Adam</div>
-          <div class="lb-stats-line">ATK 1 • CRIT 1 • EVA 1 • HP 1</div>
-        </div>
-        <div class="lb-pts">78280</div>
-      </div>
-      <div class="lb-row " data-idx="2">
-        <div class="lb-rank">#3</div>
-        <div style="min-width:0;">
-          <div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">RAW</div>
-          <div class="lb-sub">LV.5 • Саб-2</div>
-          <div class="lb-stats-line">ATK 1 • CRIT 1 • EVA 1 • HP 1</div>
-        </div>
-        <div class="lb-pts">4245</div>
-      </div>
-      <div class="lb-row " data-idx="3">
-        <div class="lb-rank">#4</div>
-        <div style="min-width:0;">
-          <div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">конч</div>
-          <div class="lb-sub">LV.4 • Саб-3</div>
-          <div class="lb-stats-line">ATK 1 • CRIT 1 • EVA 1 • HP 1</div>
-        </div>
-        <div class="lb-pts">2653</div>
-      </div>
-      <div class="lb-row " data-idx="4">
-        <div class="lb-rank">#5</div>
-        <div style="min-width:0;">
-          <div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">кишки наружу</div>
-          <div class="lb-sub">LV.3 • Саб-4</div>
-          <div class="lb-stats-line">ATK 1 • CRIT 1 • EVA 1 • HP 1</div>
-        </div>
-        <div class="lb-pts">1023</div>
-      </div>
-      <div class="lb-row " data-idx="5">
-        <div class="lb-rank">#6</div>
-        <div style="min-width:0;">
-          <div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">RAW</div>
-          <div class="lb-sub">LV.2 • Саб-5</div>
-          <div class="lb-stats-line">ATK 1 • CRIT 1 • EVA 1 • HP 1</div>
-        </div>
-        <div class="lb-pts">744</div>
-      </div>
-      <div class="lb-row " data-idx="6">
-        <div class="lb-rank">#7</div>
-        <div style="min-width:0;">
-          <div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">какиш</div>
-          <div class="lb-sub">LV.2 • Саб-5</div>
-          <div class="lb-stats-line">ATK 1 • CRIT 1 • EVA 1 • HP 1</div>
-        </div>
-        <div class="lb-pts">539</div>
-      </div>
-      <div class="lb-row " data-idx="7">
-        <div class="lb-rank">#8</div>
-        <div style="min-width:0;">
-          <div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">RAW</div>
-          <div class="lb-sub">LV.2 • Саб-5</div>
-          <div class="lb-stats-line">ATK 1 • CRIT 1 • EVA 1 • HP 1</div>
-        </div>
-        <div class="lb-pts">490</div>
-      </div></div>
+    <div class="lb-list" id="lbList"></div>
     <div class="telemetry-box" id="telemetryBox">
       <strong>Anti-Cheat / Session:</strong><br>
-      Nonce: <span id="nonceVal">63543aab</span> | Аномалий: <span id="anomVal">0</span><br>
-      Подбор: <span id="matchmakingStatus">моб LV.1</span><br>
-      Чтение: <span id="serverDiag">подключено! игроков: 20</span> | Запись: <span id="pushDiag">OK (сохранено)</span>
+      Nonce: <span id="nonceVal">—</span> | Аномалий: <span id="anomVal">0</span><br>
+      Подбор: <span id="matchmakingStatus">готов</span><br>
+      Чтение: <span id="serverDiag">—</span> | Запись: <span id="pushDiag">—</span>
     </div>
     <div style="margin-top:10px;">
       <div class="card-title" style="margin-bottom:4px;"><span>Достижения</span><span id="achCountLabel">0 / 7</span></div>
-      <div class="ach-grid" id="achGrid"><div class="ach-item "><div class="ach-icon">🔒</div><div><div class="ach-title">Первый Мог</div><div class="ach-desc">Победи первого противника</div></div></div><div class="ach-item "><div class="ach-icon">🔒</div><div><div class="ach-title">Комбо-Мастер</div><div class="ach-desc">Набей серию x10 COMBO</div></div></div><div class="ach-item "><div class="ach-icon">🔒</div><div><div class="ach-title">Железная Челюсть</div><div class="ach-desc">Сделай идеальное парирование</div></div></div><div class="ach-item "><div class="ach-icon">🔒</div><div><div class="ach-title">Снайпер Критов</div><div class="ach-desc">Поймай уязвимую точку</div></div></div><div class="ach-item "><div class="ach-icon">🔒</div><div><div class="ach-title">Новый Уровень</div><div class="ach-desc">Достигни ранга Саб-5</div></div></div><div class="ach-item "><div class="ach-icon">🔒</div><div><div class="ach-title">Бог Арены</div><div class="ach-desc">Стань True Adam / True Eva</div></div></div><div class="ach-item "><div class="ach-icon">🔒</div><div><div class="ach-title">Победил себя</div><div class="ach-desc">Победи врага-мимика</div></div></div></div>
+      <div class="ach-grid" id="achGrid"></div>
     </div>
   </aside>
 </main>
@@ -1282,58 +632,257 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
 <script>
 (() => {
+  const BG_RECTS = [
+    { x: 0.158, y: 0.002, w: 0.840, h: 0.326 },
+    { x: 0.158, y: 0.335, w: 0.840, h: 0.328 },
+    { x: 0.158, y: 0.670, w: 0.840, h: 0.328 }
+  ];
+
+  const FIGHTER_COLS = [
+    { x: 0.052, w: 0.144 },
+    { x: 0.192, w: 0.168 },
+    { x: 0.360, w: 0.176 },
+    { x: 0.534, w: 0.152 },
+    { x: 0.688, w: 0.160 },
+    { x: 0.848, w: 0.148 }
+  ];
+  const FIGHTER_ROWS = {
+    adam:   { y: 0.050, h: 0.138 },
+    eva:    { y: 0.222, h: 0.134 },
+    mogger: { y: 0.392, h: 0.140 },
+    beast:  { y: 0.572, h: 0.136 },
+    golden: { y: 0.746, h: 0.136 }
+  };
+
+  const MOB_TEMPLATES = [
+    { name: "Кортизол-Голем", mobIdx: 0, type: "golem" },
+    { name: "Блоат-Зверь",    mobIdx: 1, type: "demon" },
+    { name: "Фрауд-Мех",      mobIdx: 2, type: "mech" },
+    { name: "Токсик-Гоблин",  mobIdx: 3, type: "shadow" },
+    { name: "Скуф-Бот",       mobIdx: 4, type: "mech" },
+    { name: "Коуп-Кибер",     mobIdx: 5, type: "cyber" },
+    { name: "Нёрд-Дрон",      mobIdx: 6, type: "cyber" }
+  ];
+
+  const MOB_FRAMES = [
+    // 0: Кортизол-Голем
+    [ { x: 0.004, y: 0.088, w: 0.044, h: 0.132 }, { x: 0.050, y: 0.088, w: 0.046, h: 0.132 }, { x: 0.098, y: 0.088, w: 0.042, h: 0.132 } ],
+    // 1: Блоат-Зверь
+    [ { x: 0.146, y: 0.088, w: 0.046, h: 0.132 }, { x: 0.196, y: 0.088, w: 0.048, h: 0.132 }, { x: 0.248, y: 0.088, w: 0.040, h: 0.132 } ],
+    // 2: Фрауд-Мех
+    [ { x: 0.296, y: 0.088, w: 0.036, h: 0.132 }, { x: 0.336, y: 0.088, w: 0.046, h: 0.132 }, { x: 0.386, y: 0.088, w: 0.036, h: 0.132 } ],
+    // 3: Токсик-Гоблин (исправлены координаты, чтобы не цеплялся Фрауд-Мех)
+    [ { x: 0.432, y: 0.102, w: 0.034, h: 0.118 }, { x: 0.470, y: 0.102, w: 0.040, h: 0.118 }, { x: 0.514, y: 0.102, w: 0.034, h: 0.118 } ],
+    // 4: Скуф-Бот
+    [ { x: 0.556, y: 0.088, w: 0.038, h: 0.132 }, { x: 0.598, y: 0.088, w: 0.048, h: 0.132 }, { x: 0.650, y: 0.088, w: 0.042, h: 0.132 } ],
+    // 5: Коуп-Кибер
+    [ { x: 0.698, y: 0.088, w: 0.036, h: 0.132 }, { x: 0.736, y: 0.088, w: 0.040, h: 0.132 }, { x: 0.780, y: 0.088, w: 0.038, h: 0.132 } ],
+    // 6: Нёрд-Дрон
+    [ { x: 0.826, y: 0.092, w: 0.068, h: 0.122 }, { x: 0.898, y: 0.092, w: 0.094, h: 0.122 }, { x: 0.898, y: 0.092, w: 0.094, h: 0.122 } ]
+  ];
+
+  const SPECIAL_FRAMES = {
+    golden:    [ { x: 0.004, y: 0.316, w: 0.058, h: 0.146 }, { x: 0.062, y: 0.316, w: 0.060, h: 0.146 }, { x: 0.122, y: 0.316, w: 0.068, h: 0.146 } ],
+    mimic:     [ { x: 0.198, y: 0.324, w: 0.056, h: 0.138 }, { x: 0.252, y: 0.324, w: 0.060, h: 0.138 }, { x: 0.308, y: 0.324, w: 0.064, h: 0.138 } ],
+    dummy:     [ { x: 0.372, y: 0.326, w: 0.046, h: 0.136 }, { x: 0.420, y: 0.326, w: 0.050, h: 0.136 }, { x: 0.470, y: 0.326, w: 0.058, h: 0.136 } ],
+    shadowRaw: [ { x: 0.544, y: 0.316, w: 0.068, h: 0.148 }, { x: 0.614, y: 0.316, w: 0.074, h: 0.148 }, { x: 0.690, y: 0.316, w: 0.078, h: 0.148 } ],
+    beast:     [ { x: 0.774, y: 0.322, w: 0.068, h: 0.140 }, { x: 0.844, y: 0.322, w: 0.076, h: 0.140 }, { x: 0.922, y: 0.322, w: 0.074, h: 0.140 } ]
+  };
+
+  const BOSS_TEMPLATES = [
+    { name: "Дон Эндрю-ТопДжи",       bossIdx: 0, type: "demon" },
+    { name: "Король Бист-Челендж",    bossIdx: 1, type: "mech" },
+    { name: "Эрнест ГигаЧад",         bossIdx: 2, type: "golem" },
+    { name: "Мьюинг-Сенсей",          bossIdx: 3, type: "shadow" },
+    { name: "Король Моггер",          bossIdx: 4, type: "demon" },
+    { name: "Джордан Клавиша-Правды", bossIdx: 5, type: "shadow" },
+    { name: "Мистер Пьюди-Флоу",      bossIdx: 6, type: "cyber" },
+    { name: "ТикТок-Шарк",            bossIdx: 7, type: "cyber" },
+    { name: "Блэкспилл-Оракул",      bossIdx: 8, type: "demon" },
+    { name: "Шон-Акула Вьюсов",       bossIdx: 9, type: "mech" }
+  ];
+
+  const BOSS_FRAMES = [
+    [ { x: 0.004, y: 0.564, w: 0.048, h: 0.138 }, { x: 0.056, y: 0.564, w: 0.056, h: 0.138 }, { x: 0.178, y: 0.564, w: 0.048, h: 0.138 } ],
+    [ { x: 0.242, y: 0.570, w: 0.076, h: 0.132 }, { x: 0.324, y: 0.570, w: 0.080, h: 0.132 }, { x: 0.410, y: 0.570, w: 0.084, h: 0.132 } ],
+    [ { x: 0.506, y: 0.570, w: 0.070, h: 0.132 }, { x: 0.582, y: 0.570, w: 0.076, h: 0.132 }, { x: 0.666, y: 0.570, w: 0.074, h: 0.132 } ],
+    [ { x: 0.758, y: 0.565, w: 0.064, h: 0.138 }, { x: 0.826, y: 0.565, w: 0.072, h: 0.138 }, { x: 0.908, y: 0.565, w: 0.080, h: 0.138 } ],
+    [ { x: 0.004, y: 0.810, w: 0.056, h: 0.148 }, { x: 0.062, y: 0.810, w: 0.062, h: 0.148 }, { x: 0.128, y: 0.810, w: 0.062, h: 0.148 } ],
+    [ { x: 0.196, y: 0.810, w: 0.048, h: 0.148 }, { x: 0.246, y: 0.810, w: 0.054, h: 0.148 }, { x: 0.302, y: 0.810, w: 0.054, h: 0.148 } ],
+    [ { x: 0.356, y: 0.810, w: 0.052, h: 0.148 }, { x: 0.410, y: 0.810, w: 0.058, h: 0.148 }, { x: 0.468, y: 0.810, w: 0.058, h: 0.148 } ],
+    [ { x: 0.528, y: 0.814, w: 0.052, h: 0.142 }, { x: 0.582, y: 0.814, w: 0.056, h: 0.142 }, { x: 0.638, y: 0.814, w: 0.050, h: 0.142 } ],
+    [ { x: 0.693, y: 0.810, w: 0.048, h: 0.148 }, { x: 0.742, y: 0.810, w: 0.050, h: 0.148 }, { x: 0.793, y: 0.810, w: 0.050, h: 0.148 } ],
+    [ { x: 0.848, y: 0.814, w: 0.046, h: 0.142 }, { x: 0.898, y: 0.814, w: 0.048, h: 0.142 }, { x: 0.948, y: 0.814, w: 0.046, h: 0.142 } ]
+  ];
+
+  const ARENA_NAMES = ["Неон-Улица", "Подземелье МК", "Золотой Додзё"];
+  const HIT_FX_NAMES = ["Искры", "Молнии", "Пламя"];
+  let currentArenaBg = 0;
+  let currentHitFx = 1;
+
+  const FX_RECTS = {
+    spark:     { x: 0.145, y: 0.095, w: 0.062, h: 0.105 },
+    slashCyan: { x: 0.015, y: 0.275, w: 0.072, h: 0.115 },
+    slashGold: { x: 0.138, y: 0.275, w: 0.072, h: 0.115 },
+    shield:    { x: 0.012, y: 0.455, w: 0.062, h: 0.105 },
+    bolt:      { x: 0.018, y: 0.835, w: 0.052, h: 0.150 }
+  };
+
+  const NAME_TO_CODE = {
+    "true adam": "F0", "adam": "F0",
+    "true eva": "F1",  "eva": "F1",
+    "кортизол-голем": "M0", "голем": "M0",
+    "блоат-зверь": "M1",    "блоат": "M1",
+    "фрауд-мех": "M2",      "мех": "M2",
+    "токсик-гоблин": "M3",  "гоблин": "M3",
+    "скуф-бот": "M4",       "скуф": "M4",
+    "коуп-кибер": "M5",     "кибер": "M5",
+    "нёрд-дрон": "M6",      "дрон": "M6",
+    "золотой мог": "S0", "мимик": "S1", "манекен": "S2", "тень raw": "S3", "зверь": "S4",
+    "дон эндрю-топджи": "B0", "эндрю": "B0",
+    "король бист-челендж": "B1", "бист": "B1",
+    "эрнест гигачад": "B2", "гигачад": "B2",
+    "мьюинг-сенсей": "B3", "сенсей": "B3",
+    "король моггер": "B4", "моггер": "B4",
+    "джордан клавиша-правды": "B5", "джордан": "B5",
+    "мистер пьюди-флоу": "B6", "пьюди": "B6",
+    "тикток-шарк": "B7", "шарк": "B7",
+    "блэкспилл-оракул": "B8", "оракул": "B8",
+    "шон-акула вьюсов": "B9", "акула": "B9"
+  };
+
+  function normalizeName(n) { return String(n || "").toLowerCase().replace(/^мимик\s+/i, "").trim(); }
+
+  function bindEnemyByName(enemy) {
+    if (!enemy || enemy.isRealPlayer) return enemy;
+    const code = NAME_TO_CODE[normalizeName(enemy.nick)];
+    if (!code) return enemy;
+    const num = Number(code.slice(1));
+    if (code[0] === "M") { enemy.isBoss = false; enemy.isMimic = false; enemy.isGolden = false; enemy.isDummy = false; enemy.mobIdx = num; }
+    else if (code[0] === "B") { enemy.isBoss = true; enemy.isMimic = false; enemy.isGolden = false; enemy.isDummy = false; enemy.bossIdx = num; }
+    else if (code[0] === "S") {
+      enemy.isGolden = num === 0; enemy.isMimic = num === 1; enemy.isDummy = num === 2; enemy.isShadowRaw = num === 3;
+    }
+    enemy.spriteCode = code;
+    return enemy;
+  }
+
+  const SPRITE_REGISTRY = (() => {
+    const map = new Map();
+    const reg = (code, name, sheet, slot, frames, placement) => map.set(code, { code, name, sheet, slot, frames, placement });
+    const pLeft  = { side: "left",  baseX: 138, footY: 178, scale: 1.0,  shadowW: 32, shadowH: 7 };
+    const pRight = { side: "right", baseX: 342, footY: 178, scale: 1.0,  shadowW: 36, shadowH: 7 };
+    const pBoss  = { side: "right", baseX: 342, footY: 178, scale: 1.09, shadowW: 40, shadowH: 8 };
+
+    reg("F0", "TRUE ADAM",          "fighters", "adam",   FIGHTER_COLS.map(c => ({ x: c.x, y: FIGHTER_ROWS.adam.y,   w: c.w, h: FIGHTER_ROWS.adam.h })),   pLeft);
+    reg("F1", "TRUE EVA",           "fighters", "eva",    FIGHTER_COLS.map(c => ({ x: c.x, y: FIGHTER_ROWS.eva.y,    w: c.w, h: FIGHTER_ROWS.eva.h })),    pLeft);
+    MOB_TEMPLATES.forEach((m, i) => reg(`M${i}`, m.name, "enemies", `mob_${i}`, MOB_FRAMES[i], pRight));
+    const spKeys = ["golden", "mimic", "dummy", "shadowRaw", "beast"];
+    const spNames = ["Золотой Мог", "Мимик", "Манекен", "Тень RAW", "Зверь"];
+    spKeys.forEach((k, i) => reg(`S${i}`, spNames[i], "enemies", `sp_${k}`, SPECIAL_FRAMES[k], pRight));
+    BOSS_TEMPLATES.forEach((b, i) => reg(`B${i}`, b.name, "enemies", `boss_${i}`, BOSS_FRAMES[i], { ...pBoss, lockBounds: i === 9 }));
+    return map;
+  })();
+
+  const SPRITE_FILES = {
+    fighters: "1000128668.png",
+    fx:       "1000128670.png",
+    enemies:  "1000128672.png",
+    bgs:      "1000128519.jpg"
+  };
+  const SPRITES = {};
+  const SPRITE_STATUS = {};
+
+  function updateSpriteDiagTag() {
+    const tag = document.getElementById("spriteDiagTag");
+    if (!tag) return;
+    const missing = Object.keys(SPRITE_FILES).filter(k => !spriteReady(k));
+    if (missing.length === 0) tag.style.display = "none";
+    else {
+      tag.style.display = "block";
+      tag.textContent = `16-BIT ART (нет: ${missing.map(k => SPRITE_FILES[k]).join(", ")})`;
+    }
+  }
+  Object.entries(SPRITE_FILES).forEach(([key, src]) => {
+    const img = new Image();
+    img.onload = () => { SPRITE_STATUS[key] = "ok"; updateSpriteDiagTag(); };
+    img.onerror = () => { SPRITE_STATUS[key] = "err"; updateSpriteDiagTag(); };
+    img.src = src;
+    SPRITES[key] = img;
+  });
+  function spriteReady(key) { const im = SPRITES[key]; return Boolean(im && im.complete && im.naturalWidth > 0); }
+
+  function getFighterColIdx(animState, isBlocking, isStunned, isOverdrive) {
+    if (isStunned) return 4;
+    if (isOverdrive) return 5;
+    if (isBlocking) return 3;
+    if (animState === "hurt") return 4;
+    if (animState === "crit") return 2;
+    if (animState === "jab") return 1;
+    return 0;
+  }
+
+  function getEnemyCode(enemy) {
+    if (!enemy) return "M0";
+    if (enemy.spriteCode && SPRITE_REGISTRY.has(enemy.spriteCode)) return enemy.spriteCode;
+    const bound = NAME_TO_CODE[normalizeName(enemy.nick)];
+    if (bound) return bound;
+    if (enemy.isGolden) return "S0";
+    if (enemy.isMimic) return "S1";
+    if (enemy.isDummy) return "S2";
+    if (enemy.isShadowRaw) return "S3";
+    if (enemy.isBoss) return `B${Math.min(9, Math.max(0, enemy.bossIdx || 0))}`;
+    return `M${Math.min(6, Math.max(0, enemy.mobIdx || 0))}`;
+  }
+
+  function resolveSpriteContext({ role, entity, gender, animState, isBlocking, isStunned, dashAmt, chargeVal }) {
+    if (role === "player") {
+      const code = gender === "female" ? "F1" : "F0";
+      const entry = SPRITE_REGISTRY.get(code);
+      const variant = getFighterColIdx(animState, isBlocking, isStunned, animState === "crit" && chargeVal >= 80);
+      return { code, entry, variant, rect: entry.frames[variant] || entry.frames[0], placement: entry.placement };
+    }
+    const code = getEnemyCode(entity);
+    const entry = SPRITE_REGISTRY.get(code) || SPRITE_REGISTRY.get("M0");
+    const atkPose = dashAmt > 0.15 || animState === "jab";
+    const variant = (animState === "hurt" || isStunned) ? 2 : (atkPose ? 1 : 0);
+    return { code, entry, variant, rect: entry.frames[variant] || entry.frames[0], placement: entry.placement };
+  }
+
   const RANKS = [
-    { level: 1, name: "Саб-6", minPts: 0,     hp: 120, atk: 11, intentSpeed: 0.24 },
-    { level: 2, name: "Саб-5", minPts: 400,   hp: 180, atk: 16, intentSpeed: 0.28 },
-    { level: 3, name: "Саб-4", minPts: 1000,  hp: 260, atk: 22, intentSpeed: 0.33 },
-    { level: 4, name: "Саб-3", minPts: 2000,  hp: 370, atk: 30, intentSpeed: 0.38 },
-    { level: 5, name: "Саб-2", minPts: 3600,  hp: 520, atk: 40, intentSpeed: 0.43 },
-    { level: 6, name: "Саб-1", minPts: 6000,  hp: 740, atk: 54, intentSpeed: 0.48 },
+    { level: 1, name: "Саб-6", minPts: 0,     hp: 120,  atk: 11, intentSpeed: 0.24 },
+    { level: 2, name: "Саб-5", minPts: 400,   hp: 180,  atk: 16, intentSpeed: 0.28 },
+    { level: 3, name: "Саб-4", minPts: 1000,  hp: 260,  atk: 22, intentSpeed: 0.33 },
+    { level: 4, name: "Саб-3", minPts: 2000,  hp: 370,  atk: 30, intentSpeed: 0.38 },
+    { level: 5, name: "Саб-2", minPts: 3600,  hp: 520,  atk: 40, intentSpeed: 0.43 },
+    { level: 6, name: "Саб-1", minPts: 6000,  hp: 740,  atk: 54, intentSpeed: 0.48 },
     { level: 7, name: "TRUE",  minPts: 10000, hp: 1050, atk: 74, intentSpeed: 0.55 }
   ];
 
   const ARENA_MODIFIERS = [
     { id: "normal", name: "Стандартная арена", dmgMult: 1, hpMult: 1, evaBonus: 0, keepCombo: false },
-    { id: "dark", name: "Тёмная арена (Урон +20%, HP -20%)", dmgMult: 1.2, hpMult: 0.8, evaBonus: 0, keepCombo: false },
-    { id: "slip", name: "Скользкий пол (Уклон +12%)", dmgMult: 1, hpMult: 1, evaBonus: 0.12, keepCombo: false },
-    { id: "rage", name: "Ярость толпы (Комбо не сбрасывается)", dmgMult: 1.05, hpMult: 1, evaBonus: 0, keepCombo: true }
+    { id: "dark",   name: "Тёмная арена (Урон +20%, HP -20%)", dmgMult: 1.2, hpMult: 0.8, evaBonus: 0, keepCombo: false },
+    { id: "slip",   name: "Скользкий пол (Уклон +12%)", dmgMult: 1, hpMult: 1, evaBonus: 0.12, keepCombo: false },
+    { id: "rage",   name: "Ярость толпы (Комбо не сбрасывается)", dmgMult: 1.05, hpMult: 1, evaBonus: 0, keepCombo: true }
   ];
   let activeMod = ARENA_MODIFIERS[0];
 
   const WEATHER_TYPES = [
-    { id: "clear", name: "Ясно", icon: "☀" },
-    { id: "rain", name: "Дождь", icon: "🌧" },
-    { id: "snow", name: "Снег", icon: "❄" },
-    { id: "fog", name: "Туман", icon: "🌫" },
+    { id: "clear",     name: "Ясно",          icon: "☀" },
+    { id: "rain",      name: "Дождь",         icon: "🌧" },
+    { id: "snow",      name: "Снег",          icon: "❄" },
+    { id: "fog",       name: "Туман",         icon: "🌫" },
     { id: "neon_dust", name: "Неоновая пыль", icon: "✨" },
-    { id: "storm", name: "Гроза", icon: "⛈" }
+    { id: "storm",     name: "Гроза",         icon: "⛈" }
   ];
-  let currentWeather = WEATHER_TYPES[5];
+  let currentWeather = WEATHER_TYPES[0];
   let stormTimer = 0;
-
-  const ARENA_NAMES = ["Неон-Улица", "Подземелье МК", "Золотой Додзё"];
-  const HIT_FX_NAMES = ["Искры", "Молнии", "Пламя"];
-  let currentArenaBg = 0;
-  let currentHitFx = 0;
 
   const EVA_CAP = 0.60, EVA_MAX_LVL = 16;
   const CRIT_CHANCE_CAP = 0.75, CRIT_MAX_LVL = 25;
 
   function getUpgradeCost(l) { return 1 + Math.floor((Math.max(1, l) - 1) / 3); }
   function getTotalSpentForStat(l) { let t = 0; for (let i = 1; i < l; i++) t += getUpgradeCost(i); return t; }
-
-  const BOSS_TEMPLATES = [
-    { name: "Дон Эндрю-ТопДжи", body: "#1f1c2e", acc: "#ffe033", eye: "#ff477e", type: "demon", sheetRow: 2, sheetCol: 0 },
-    { name: "Король Бист-Челендж", body: "#0d3b66", acc: "#00f5ff", eye: "#ffe033", type: "mech", sheetRow: 2, sheetCol: 1 },
-    { name: "Эрнест ГигаЧад", body: "#2b2d42", acc: "#edf2f4", eye: "#00f5ff", type: "golem", sheetRow: 2, sheetCol: 2 },
-    { name: "Мьюинг-Сенсей", body: "#10373a", acc: "#2ef29f", eye: "#ffe033", type: "shadow", sheetRow: 2, sheetCol: 3 },
-    { name: "Король Моггер", body: "#3a2e00", acc: "#ffe033", eye: "#ff477e", type: "demon", sheetRow: 3, sheetCol: 0 },
-    { name: "Джордан Клавиша-Правды", body: "#3d1e6d", acc: "#ff922b", eye: "#ffe033", type: "shadow", sheetRow: 3, sheetCol: 1 },
-    { name: "Мистер Пьюди-Флоу", body: "#5c0f24", acc: "#ff477e", eye: "#00f5ff", type: "cyber", sheetRow: 3, sheetCol: 2 },
-    { name: "ТикТок-Шарк", body: "#112244", acc: "#74c0fc", eye: "#ffffff", type: "cyber", sheetRow: 3, sheetCol: 3 },
-    { name: "Блэкспилл-Оракул", body: "#120a24", acc: "#ffe033", eye: "#7b61ff", type: "demon", sheetRow: 3, sheetCol: 4 },
-    { name: "Шон-Акула Вьюсов", body: "#3a2e00", acc: "#ffe033", eye: "#ff477e", type: "mech", sheetRow: 3, sheetCol: 5 }
-  ];
 
   const ANTI_CHEAT_SALT = "LMA_v3_9x#RAW!";
   function getPlayerId() {
@@ -1378,15 +927,16 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   };
 
   const ACHIEVEMENTS = [
-    { id: "first_win", icon: "🏆", title: "Первый Мог", desc: "Победи первого противника" },
-    { id: "combo_10", icon: "🔥", title: "Комбо-Мастер", desc: "Набей серию x10 COMBO" },
-    { id: "parry_1", icon: "🛡️", title: "Железная Челюсть", desc: "Сделай идеальное парирование" },
-    { id: "weakspot_1", icon: "🎯", title: "Снайпер Критов", desc: "Поймай уязвимую точку" },
-    { id: "rank_sub5", icon: "⚡", title: "Новый Уровень", desc: "Достигни ранга Саб-5" },
-    { id: "rank_true", icon: "👑", title: "Бог Арены", desc: "Стань True Adam / True Eva" },
-    { id: "mimic_killer", icon: "🪞", title: "Победил себя", desc: "Победи врага-мимика" }
+    { id: "first_win",    icon: "🏆", title: "Первый Мог",       desc: "Победи первого противника" },
+    { id: "combo_10",     icon: "🔥", title: "Комбо-Мастер",     desc: "Набей серию x10 COMBO" },
+    { id: "parry_1",      icon: "🛡️", title: "Железная Челюсть", desc: "Сделай идеальное парирование" },
+    { id: "weakspot_1",   icon: "🎯", title: "Снайпер Критов",   desc: "Поймай уязвимую точку" },
+    { id: "rank_sub5",    icon: "⚡", title: "Новый Уровень",    desc: "Достигни ранга Саб-5" },
+    { id: "rank_true",    icon: "👑", title: "Бог Арены",        desc: "Стань True Adam / True Eva" },
+    { id: "mimic_killer", icon: "🪞", title: "Победил себя",     desc: "Победи врага-мимика" }
   ];
 
+  let anomalies = 0;
   function loadState() {
     try {
       const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
@@ -1404,11 +954,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     } catch { return { ...defaultState, stats: { ...defaultState.stats }, look: { ...defaultState.look } }; }
   }
 
-  let anomalies = 0;
   let state = loadState();
   let nonce = crypto.randomUUID ? crypto.randomUUID().slice(0, 8) : String(Math.random()).slice(2, 10);
   let lastHitTs = 0, charge = 0, combo = 0;
-  let globalPlayersCache = [], lbFilter = "all", lastPullTs = 0, selectedPhantomPlayer = null;
+  let globalPlayersCache = [], lastPullTs = 0, selectedPhantomPlayer = null, lbFilter = "all";
 
   let gameMode = "classic";
   let raidWave = 1;
@@ -1421,30 +970,25 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   let playerMaxHp = 100, playerHp = 100;
 
   let enemyIntent = 0, enemyWarning = false, enemyPattern = "jab", enemyStunTimer = 0;
-  let enemyBloatStacks = 0, enemyBleedStacks = 0, enemyBleedTick = 0, bossPhase2 = false;
-  let goldenEscapeTimer = 0;
+  let enemyBloatStacks = 0, enemyBleedStacks = 0, bossPhase2 = false, goldenEscapeTimer = 0;
 
   const mimicActionBuffer = [null, null, null];
-  let mimicBufferIdx = 0;
-  let mimicPendingAction = null;
-  let mimicReplayTimer = 0;
-
-  let consecutiveParries = 0;
-  let invertTimer = 0;
-  let shadowRawSpawned = false;
+  let mimicBufferIdx = 0, mimicPendingAction = null, mimicReplayTimer = 0;
+  let consecutiveParries = 0, invertTimer = 0, shadowRawSpawned = false;
 
   const TUT_KEY = "tutorial_done_v1";
   let tutActive = localStorage.getItem(TUT_KEY) !== "1";
-  let tutStep = 0;
-  let tutHits = 0, tutBlocks = 0;
+  let tutStep = 0, tutHits = 0, tutBlocks = 0;
 
   let guardTimer = 0, jabCd = 0, focusCd = 0, guardCd = 0;
-  let weakspotEl = null, weakspotTimer = 0;
   let playerDash = 0, enemyDash = 0, hitFlashP = 0, hitFlashE = 0, hitStopTimer = 0;
   let playerAnim = "idle", enemyAnim = "idle", playerAnimTimer = 0, enemyAnimTimer = 0;
-  let floatingEmoji = null, pixelCallout = null, shockwaves = [], lightningBolts = [], slashArcs = [], particles = [], rainSplashes = [];
-  let clashFlash = 0;
-  let ambientBoltTimer = 2.4;
+  let floatingEmoji = null, pixelCallout = null, shockwaves = [], lightningBolts = [], slashArcs = [], particles = [];
+  let clashFlash = 0, ambientBoltTimer = 2.4;
+
+  let currentEnemy = { nick: "Блоат-Зверь", level: 1, atk: 11, intentSpeed: 0.24, mobIdx: 1, isBoss: false };
+  let enemyMaxHp = 120;
+  let enemyHp = 120;
 
   function getTitle() {
     if (bossRushCleared) return "Босс-убийца";
@@ -1454,11 +998,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     if (state.achievements.includes("first_win")) return "Боец Арены";
     return "Новичок Арены";
   }
-
-  function getEvaChance() {
-    const weatherEva = currentWeather.id === "rain" ? 0.05 : 0;
-    return Math.min(EVA_CAP, (state.stats.eva - 1) * 0.04 + (activeMod.evaBonus || 0) + weatherEva);
-  }
+  function getEvaChance() { return Math.min(EVA_CAP, (state.stats.eva - 1) * 0.04 + (activeMod.evaBonus || 0) + (currentWeather.id === "rain" ? 0.05 : 0)); }
   function getCritChance() { return Math.min(CRIT_CHANCE_CAP, 0.10 + (state.stats.crit - 1) * 0.04); }
   function getCritMult() { return 1.75 + Math.max(0, state.stats.crit - 1) * 0.04; }
   function getAtkPower() {
@@ -1484,7 +1024,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     } catch {}
   }
   function validateInput(now) { if (lastHitTs > 0 && now - lastHitTs < 70) { anomalies++; return false; } lastHitTs = now; return true; }
-  function vibrate(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch {} }
   function showToast(title, icon = "🏆") {
     const t = document.getElementById("achToast");
     document.getElementById("achToastIcon").textContent = icon;
@@ -1496,20 +1035,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     const ach = ACHIEVEMENTS.find(a => a.id === id); if (!ach) return;
     state.achievements.push(id); saveState(); renderAchievements(); showToast(ach.title, ach.icon);
   }
-
-  let secretTapCount = 0, secretTapTimer = null;
-  document.getElementById("pathBadge").addEventListener("click", () => {
-    secretTapCount++; clearTimeout(secretTapTimer);
-    secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 1400);
-    if (secretTapCount >= 5) {
-      secretTapCount = 0;
-      const blob = new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a"); a.href = url; a.download = "looksmaxxing-arena-v4.html";
-      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500);
-      showToast("HTML скачан!", "💾");
-    }
-  });
 
   let audioCtx = null, bgmTimer = null, bgmStep = 0, usingCustomMp3 = false;
   const customBgm = document.getElementById("customBgm");
@@ -1528,7 +1053,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   function playSfx(kind) {
     ensureAudio(); if (!state.musicEnabled || !audioCtx) return;
     if (kind === "jab") playTone(260, 0.07, "triangle", 0.12, 110);
-    else if (kind === "perfect") playTone(740, 0.09, "triangle", 0.14, 1120);
     else if (kind === "crit") playTone(520, 0.09, "sawtooth", 0.1, 880);
     else if (kind === "guard") playTone(320, 0.08, "sine", 0.11, 520);
     else if (kind === "parry") playTone(880, 0.08, "square", 0.12, 1320);
@@ -1614,11 +1138,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       if (!res.ok) return null;
       const rows = await res.json();
       document.getElementById("serverDiag").textContent = `подключено! игроков: ${rows.length}`;
-      return rows.map(r => ({ id: r.player_id === PLAYER_ID ? "self" : r.player_id, rawPlayerId: r.player_id, nick: r.nick || "RAW", rank: r.rank_title || "Саб-6", level: Number(r.level)||1, points: Number(r.points)||0, atk:1, crit:1, eva:1, hp:1 }));
+      return rows.map(r => ({ id: r.player_id === PLAYER_ID ? "self" : r.player_id, rawPlayerId: r.player_id, nick: r.nick || "RAW", rank: r.rank_title || "Саб-6", level: Number(r.level)||1, points: Number(r.points)||0, updated_at: r.updated_at || null, atk:1, crit:1, eva:1, hp:1 }));
     } catch { return null; }
   }
   async function syncLeaderboard(forcePull = false) {
-    const selfRow = { id: "self", rawPlayerId: PLAYER_ID, nick: state.nick || "RAW", rank: getRankTitle(state.level, state.gender), level: state.level, points: Math.floor(state.points), atk: state.stats.atk, crit: state.stats.crit, eva: state.stats.eva, hp: state.stats.hp };
+    const selfRow = { id: "self", rawPlayerId: PLAYER_ID, nick: state.nick || "RAW", rank: getRankTitle(state.level, state.gender), level: state.level, points: Math.floor(state.points), updated_at: new Date().toISOString(), atk: state.stats.atk, crit: state.stats.crit, eva: state.stats.eva, hp: state.stats.hp };
     const localRows = loadLocalLB().filter(x => x.id !== "self"); localRows.push(selfRow);
     try { localStorage.setItem(LB_KEY, JSON.stringify(localRows)); } catch {}
     await pushGlobalScore();
@@ -1630,6 +1154,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       combined = Array.from(map.values());
       document.getElementById("lbSourceTag").textContent = "SUPABASE LIVE";
     }
+    if (lbFilter === "week") {
+      const weekAgo = Date.now() - 7 * 24 * 3600 * 1000;
+      combined = combined.filter(r => !r.updated_at || new Date(r.updated_at).getTime() >= weekAgo);
+    }
     combined.sort((a,b) => (b.points - a.points) || (b.level - a.level));
     renderLeaderboard(combined.slice(0, 8));
   }
@@ -1640,95 +1168,61 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   ctx.imageSmoothingEnabled = false;
   function pRect(x, y, w, h, c) { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); }
 
-  const SPRITE_FILES = {
-    fighters: "1000128485.jpg",
-    fx: "1000128484.jpg",
-    enemies: "1000128487.jpg",
-    bgs: "1000128486.jpg"
-  };
-  const SPRITES = {};
-  Object.entries(SPRITE_FILES).forEach(([key, src]) => {
-    const img = new Image();
-    img.src = src;
-    SPRITES[key] = img;
-  });
-  function spriteReady(key) {
+  function drawNormRect(key, rect, dx, dy, dw, dh, facing = 1, blendMode = "source-over", alpha = 1) {
+    if (!spriteReady(key) || !rect) return false;
     const im = SPRITES[key];
-    return im && im.complete && im.naturalWidth > 0;
-  }
-
-  function drawSpriteFrame(key, sx, sy, sw, sh, dx, dy, dw, dh, facing = 1, blendMode = "screen", alpha = 1) {
-    if (!spriteReady(key)) return false;
-    const im = SPRITES[key];
-    const safeSx = Math.max(0, Math.min(im.naturalWidth - 1, sx));
-    const safeSy = Math.max(0, Math.min(im.naturalHeight - 1, sy));
-    const safeSw = Math.max(1, Math.min(im.naturalWidth - safeSx, sw));
-    const safeSh = Math.max(1, Math.min(im.naturalHeight - safeSy, sh));
+    const padX = Math.max(1, Math.round(rect.w * im.naturalWidth * 0.012));
+    const padY = Math.max(1, Math.round(rect.h * im.naturalHeight * 0.012));
+    const sx = Math.max(0, Math.min(im.naturalWidth - 2, Math.round(rect.x * im.naturalWidth) + padX));
+    const sy = Math.max(0, Math.min(im.naturalHeight - 2, Math.round(rect.y * im.naturalHeight) + padY));
+    const sw = Math.max(1, Math.min(im.naturalWidth - sx, Math.round(rect.w * im.naturalWidth) - padX * 2));
+    const sh = Math.max(1, Math.min(im.naturalHeight - sy, Math.round(rect.h * im.naturalHeight) - padY * 2));
     ctx.save();
     ctx.globalAlpha = alpha;
     ctx.globalCompositeOperation = blendMode;
     ctx.translate(Math.round(dx), Math.round(dy));
     ctx.scale(facing, 1);
-    ctx.drawImage(im, safeSx, safeSy, safeSw, safeSh, Math.round(-dw / 2), Math.round(-dh), Math.round(dw), Math.round(dh));
+    ctx.drawImage(im, sx, sy, sw, sh, Math.round(-dw / 2), Math.round(-dh), Math.round(dw), Math.round(dh));
     ctx.restore();
     return true;
   }
 
   function drawBgSprite(stageIdx, floorY) {
-    if (!spriteReady("bgs")) return false;
+    if (!spriteReady("bgs")) {
+      const palettes = [
+        ["#190c3b", "#090418", "#ff477e", "#00f5ff"],
+        ["#2b1114", "#0c0508", "#ff922b", "#ffe033"],
+        ["#26180c", "#0d0805", "#ffe033", "#ff477e"]
+      ];
+      const [topC, botC, neonA, neonB] = palettes[stageIdx % 3];
+      const g = ctx.createLinearGradient(0, 0, 0, PIX_H);
+      g.addColorStop(0, topC); g.addColorStop(1, botC);
+      ctx.fillStyle = g; ctx.fillRect(0, 0, PIX_W, PIX_H);
+      for (let x = 24; x < PIX_W - 24; x += 68) {
+        pRect(x, 42, 48, floorY - 42, "rgba(255,255,255,0.04)");
+        pRect(x + 6, 52, 36, 10, (x / 68) % 2 === 0 ? neonA : neonB);
+      }
+      pRect(0, floorY, PIX_W, PIX_H - floorY, "#1a1138");
+      pRect(0, floorY, PIX_W, 3, neonB);
+      return false;
+    }
     const im = SPRITES.bgs;
-    const sx = Math.floor(im.naturalWidth * 0.16);
-    const sw = Math.floor(im.naturalWidth * 0.84);
-    const bandH = Math.floor(im.naturalHeight / 3);
-    const sy = Math.min(2, Math.max(0, stageIdx)) * bandH;
-    ctx.save();
-    ctx.drawImage(im, sx, sy, sw, bandH, 0, 0, PIX_W, PIX_H);
-    const vig = ctx.createLinearGradient(0, floorY - 12, 0, PIX_H);
-    vig.addColorStop(0, "rgba(0,0,0,0)");
-    vig.addColorStop(1, "rgba(5,4,14,0.42)");
-    ctx.fillStyle = vig;
-    ctx.fillRect(0, floorY - 12, PIX_W, PIX_H - (floorY - 12));
-    ctx.restore();
+    const rect = BG_RECTS[Math.min(2, Math.max(0, stageIdx))];
+    ctx.drawImage(im, Math.round(rect.x * im.naturalWidth), Math.round(rect.y * im.naturalHeight), Math.round(rect.w * im.naturalWidth), Math.round(rect.h * im.naturalHeight), 0, 0, PIX_W, PIX_H);
     return true;
   }
 
-  function getFighterCol(animState, isBlocking, isStunned, isOverdrive) {
-    if (isStunned) return 4;
-    if (isOverdrive) return 5;
-    if (isBlocking) return 3;
-    if (animState === "hurt") return 4;
-    if (animState === "crit") return 2;
-    if (animState === "jab") return 1;
-    return 0;
-  }
-
   function spawnLightningBranch(x, y, maxY, col = "#9bf6ff") {
-    const pts = [];
-    let cx = x, cy = y;
-    while (cy < maxY) {
-      pts.push({ x: Math.round(cx), y: Math.round(cy) });
-      cy += 6 + Math.floor(Math.random() * 8);
-      cx += (Math.random() - 0.5) * 16;
-    }
+    const pts = []; let cx = x, cy = y;
+    while (cy < maxY) { pts.push({ x: Math.round(cx), y: Math.round(cy) }); cy += 6 + Math.floor(Math.random() * 8); cx += (Math.random() - 0.5) * 16; }
     lightningBolts.push({ pts, life: 0.22 + Math.random() * 0.14, color: col });
   }
-
   function spawnParticles(nx, ny, color, count = 16) {
-    const fx = currentHitFx;
-    const fxColor = fx === 1 ? "#00f5ff" : (fx === 2 ? "#ff6b35" : color);
+    const fx = currentHitFx, fxColor = fx === 1 ? "#00f5ff" : (fx === 2 ? "#ff6b35" : color);
     const allowed = Math.min(count, Math.max(0, 85 - particles.length));
     for (let i = 0; i < allowed; i++) {
-      const ang = Math.random() * Math.PI * 2;
-      const spd = 0.22 + Math.random() * 0.68;
-      particles.push({
-        x: nx, y: ny,
-        vx: Math.cos(ang) * spd,
-        vy: Math.sin(ang) * spd - 0.18,
-        life: 0.26 + Math.random() * 0.26,
-        color: i % 3 === 0 ? "#ffffff" : ((fx === 2 && i % 2 === 0) ? "#ffe033" : fxColor),
-        size: i % 4 === 0 ? 3 : 2,
-        isWeather: false
-      });
+      const ang = Math.random() * Math.PI * 2, spd = 0.22 + Math.random() * 0.68;
+      particles.push({ x: nx, y: ny, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 0.18, life: 0.26 + Math.random() * 0.26, color: i % 3 === 0 ? "#ffffff" : ((fx === 2 && i % 2 === 0) ? "#ffe033" : fxColor), size: i % 4 === 0 ? 3 : 2, isWeather: false });
     }
     if (fx === 1 && lightningBolts.length < 4) spawnLightningBranch(nx * PIX_W, 0, ny * PIX_H, "#00f5ff");
   }
@@ -1738,16 +1232,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   function updateWeatherParticles() {
     if (currentWeather.id === "clear") return;
     const maxW = currentWeather.id === "rain" || currentWeather.id === "storm" ? 36 : 20;
-    const weatherCount = particles.filter(p => p.isWeather).length;
-    if (weatherCount < maxW && particles.length < 95) {
+    if (particles.filter(p => p.isWeather).length < maxW && particles.length < 95) {
       const isRain = currentWeather.id === "rain" || currentWeather.id === "storm";
       const col = isRain ? "#8ee3ff" : (currentWeather.id === "snow" ? "#ffffff" : (currentWeather.id === "neon_dust" ? "#ff477e" : "#ffe033"));
-      particles.push({
-        x: Math.random() * 1.15, y: 0.0,
-        vx: isRain ? -0.22 : (Math.random() - 0.5) * 0.06,
-        vy: isRain ? 1.15 : (currentWeather.id === "snow" ? 0.18 : 0.1),
-        life: 1.5, color: col, size: isRain ? 1 : 2, isWeather: true, isRain
-      });
+      particles.push({ x: Math.random() * 1.15, y: 0.0, vx: isRain ? -0.22 : (Math.random() - 0.5) * 0.06, vy: isRain ? 1.15 : (currentWeather.id === "snow" ? 0.18 : 0.1), life: 1.5, color: col, size: isRain ? 1 : 2, isWeather: true, isRain });
     }
   }
 
@@ -1757,11 +1245,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   function initSideBg() {
     bgCanvas.width = Math.max(320, Math.floor(window.innerWidth * 0.65));
     bgCanvas.height = Math.max(240, Math.floor(window.innerHeight * 0.65));
-    bgOrbs = Array.from({ length: 28 }, (_, i) => ({
-      x: Math.random() < 0.5 ? Math.random() * 0.22 : 0.78 + Math.random() * 0.22,
-      y: Math.random(), vy: 0.03 + Math.random() * 0.05,
-      color: i % 2 === 0 ? "#ffe033" : "#00f5ff"
-    }));
+    bgOrbs = Array.from({ length: 28 }, (_, i) => ({ x: Math.random() < 0.5 ? Math.random() * 0.22 : 0.78 + Math.random() * 0.22, y: Math.random(), vy: 0.03 + Math.random() * 0.05, color: i % 2 === 0 ? "#ffe033" : "#00f5ff" }));
   }
   initSideBg();
   window.addEventListener("resize", initSideBg);
@@ -1772,192 +1256,107 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     if (currentWeather.id === "fog") { bgCtx.fillStyle = "rgba(180, 195, 220, 0.10)"; bgCtx.fillRect(0, 0, w, h); }
     for (const o of bgOrbs) {
       o.y += (currentWeather.id === "rain" || currentWeather.id === "storm" ? o.vy * 4 : -o.vy) * dt;
-      if (o.y > 1.05) o.y = -0.05;
-      if (o.y < -0.05) o.y = 1.05;
-      bgCtx.fillStyle = currentWeather.id === "snow" ? "#ffffff" : o.color;
-      bgCtx.globalAlpha = 0.35;
+      if (o.y > 1.05) o.y = -0.05; if (o.y < -0.05) o.y = 1.05;
+      bgCtx.fillStyle = currentWeather.id === "snow" ? "#ffffff" : o.color; bgCtx.globalAlpha = 0.35;
       bgCtx.fillRect(Math.round(o.x * w), Math.round(o.y * h), (currentWeather.id === "rain" || currentWeather.id === "storm") ? 2 : 3, (currentWeather.id === "rain" || currentWeather.id === "storm") ? 14 : 3);
     }
     bgCtx.globalAlpha = 1;
   }
 
-  function drawArenaStreet(t, floorY) {
-    if (drawBgSprite(0, floorY)) return;
-    pRect(0, 0, PIX_W, 38, "#081226");
-    pRect(0, 38, PIX_W, 38, "#102140");
-    pRect(0, 76, PIX_W, 44, "#1a2f59");
-    pRect(0, 120, PIX_W, 36, "#242854");
-    for (let i = 0; i < 8; i++) {
-      const cx = (i * 74 + Math.floor(t * 6)) % (PIX_W + 80) - 40;
-      pRect(cx, 6 + (i % 3) * 8, 62, 16, "#162847");
-      pRect(cx + 10, 2 + (i % 3) * 8, 42, 8, "#223b66");
-    }
-    const gGlow = ctx.createRadialGradient(PIX_W * 0.49, 64, 6, PIX_W * 0.49, 75, 130);
-    gGlow.addColorStop(0, "rgba(110, 210, 255, 0.38)");
-    gGlow.addColorStop(0.5, "rgba(40, 110, 220, 0.16)");
-    gGlow.addColorStop(1, "rgba(8, 18, 38, 0)");
-    ctx.fillStyle = gGlow; ctx.fillRect(0, 0, PIX_W, floorY);
-    pRect(0, floorY, PIX_W, PIX_H - floorY, "#191c2e");
-    pRect(0, floorY, PIX_W, 3, "#3c4669");
-  }
+  function drawPlayer(cx, cy, look, level, facing, isBlocking, isStunned, flash, t, dashAmt = 0, gender = "male", animState = "idle") {
+    const breathe = Math.sin(t * 5.2 + (facing > 0 ? 0 : 2)) * 1.2;
+    const recoilX = animState === "hurt" ? -8 : (animState === "crit" ? 8 : 0);
+    const ctxSprite = resolveSpriteContext({ role: "player", gender, animState, isBlocking, isStunned, dashAmt, chargeVal: charge });
+    const footY = (ctxSprite.placement && ctxSprite.placement.footY) || (cy + 74);
+    const charX = cx + recoilX * facing;
 
-  function drawArenaDungeonMK(t, floorY) {
-    if (drawBgSprite(1, floorY)) return;
-    pRect(0, 0, PIX_W, floorY, "#14070e");
-    pRect(0, floorY, PIX_W, PIX_H - floorY, "#2e1622");
-    pRect(0, floorY, PIX_W, 4, "#7a2c4a");
-  }
+    ctx.fillStyle = "rgba(0,0,0,0.62)";
+    ctx.beginPath(); ctx.ellipse(charX, footY + 1, (ctxSprite.placement && ctxSprite.placement.shadowW) || 32, (ctxSprite.placement && ctxSprite.placement.shadowH) || 7, 0, 0, Math.PI * 2); ctx.fill();
 
-  function drawArenaDojo(t, floorY) {
-    if (drawBgSprite(2, floorY)) return;
-    const sky = ctx.createLinearGradient(0, 0, 0, floorY);
-    sky.addColorStop(0, "#1c0918"); sky.addColorStop(0.55, "#6b1f2a"); sky.addColorStop(1, "#d95b2b");
-    ctx.fillStyle = sky; ctx.fillRect(0, 0, PIX_W, floorY);
-    pRect(0, floorY, PIX_W, PIX_H - floorY, "#4a2810");
-  }
-
-  function drawPlayer(cx, cy, look, level, facing, isBlocking, isStunned, flash, t, dashAmt = 0, gender = "male", animState = "idle", outlineColor = null) {
-    const isFemale = gender === "female";
-    const modelId = Number(look.modelId || 0) % 10;
-    const breathe = Math.sin(t * 5.2 + (facing > 0 ? 0 : 2)) * 2.2;
-    const atkPose = dashAmt > 0.15 || animState === "jab" || animState === "crit";
-    const critPose = animState === "crit";
-    const recoilX = animState === "hurt" ? -12 : (critPose ? 12 : 0);
+    const auraC = look.aura || "#00f5ff";
+    const auraPulse = 0.24 + Math.sin(t * 8) * 0.08 + (charge >= 80 ? 0.16 : 0);
+    ctx.save();
+    ctx.globalCompositeOperation = "screen";
+    ctx.globalAlpha = Math.min(0.65, auraPulse);
+    const auraGrad = ctx.createRadialGradient(charX, footY - 52, 6, charX, footY - 52, 54);
+    auraGrad.addColorStop(0, auraC);
+    auraGrad.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = auraGrad;
+    ctx.beginPath(); ctx.ellipse(charX, footY - 52, 44, 58, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
 
     if (spriteReady("fighters")) {
       const im = SPRITES.fighters;
-      // На 1000128485.jpg: строка 0 = TRUE ADAM, строка 1 = TRUE EVA
-      const row = isFemale ? 1 : 0;
-      const col = getFighterCol(animState, isBlocking, isStunned, critPose && charge >= 80);
-      const cols = 6;
-      const rows = 6; // 5 рядов бойцов + нижний ряд FX
-      const cellW = im.naturalWidth / cols;
-      const cellH = im.naturalHeight / rows;
-      const scaleY = 1 + Math.sin(t * 6.5) * 0.025 + (atkPose ? -0.04 : 0);
-      const dw = 118;
-      const dh = Math.round(118 * scaleY);
-
-      ctx.fillStyle = "rgba(0,0,0,0.58)";
-      ctx.beginPath();
-      ctx.ellipse(cx + recoilX * facing, cy + 40, 30, 7, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      const auraCol = outlineColor || (isBlocking ? "rgba(46,242,159,0.35)" : (critPose ? "rgba(255,224,51,0.38)" : "rgba(0,220,255,0.28)"));
-      const aGrad = ctx.createRadialGradient(cx + recoilX * facing, cy - 8, 6, cx + recoilX * facing, cy - 8, 56);
-      aGrad.addColorStop(0, auraCol); aGrad.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = aGrad;
-      ctx.beginPath(); ctx.arc(cx + recoilX * facing, cy - 8, 56, 0, Math.PI * 2); ctx.fill();
-
-      drawSpriteFrame(
-        "fighters",
-        col * cellW + cellW * 0.05,
-        row * cellH + cellH * 0.14,
-        cellW * 0.90,
-        cellH * 0.80,
-        cx + recoilX * facing,
-        cy + 40 + breathe,
-        dw,
-        dh,
-        facing,
-        flash > 0 ? "lighter" : "screen",
-        1
-      );
+      const rect = ctxSprite.rect;
+      const aspect = (rect.w * im.naturalWidth) / Math.max(1, rect.h * im.naturalHeight);
+      const dh = 112;
+      const dw = Math.min(154, Math.round(dh * aspect));
+      drawNormRect("fighters", rect, charX, footY + breathe + 4, dw, dh, facing, flash > 0 ? "lighter" : "source-over", 1);
       return;
     }
 
-    const lean = atkPose ? 0.16 : (animState === "hurt" ? -0.18 : 0.06);
-    const auraCol = outlineColor || (isBlocking ? "#2ef29f" : (critPose ? "#ffe033" : (look.aura || "#00f5ff")));
-    const skin = flash > 0 ? "#ffffff" : (look.skin || "#f2c6a0");
-    const hair = flash > 0 ? "#ffffff" : (look.hair || "#2b1d14");
-    const outfit = flash > 0 ? "#ffffff" : (look.outfit || "#1f2438");
-
-    ctx.save();
-    ctx.translate(Math.round(cx + recoilX * facing), Math.round(cy + breathe));
-    ctx.scale(facing, 1);
-
-    ctx.fillStyle = "rgba(0,0,0,0.6)";
-    ctx.beginPath(); ctx.ellipse(0, 38, 30, 7, 0, 0, Math.PI * 2); ctx.fill();
-
-    ctx.lineJoin = "round"; ctx.lineCap = "round";
-    const ol = (lw = 2.6) => { ctx.strokeStyle = outlineColor || "#0b1120"; ctx.lineWidth = lw; ctx.stroke(); };
-
-    ctx.save(); ctx.rotate(lean);
-    ctx.fillStyle = outfit;
-    ctx.beginPath(); ctx.moveTo(-14, -30); ctx.lineTo(14, -30); ctx.lineTo(10, 6); ctx.lineTo(-10, 6); ctx.closePath();
-    ctx.fill(); ol(2.6);
-
-    ctx.fillStyle = skin;
-    ctx.beginPath(); ctx.moveTo(-9, -56); ctx.lineTo(9, -56); ctx.lineTo(10, -40); ctx.lineTo(2, -33); ctx.lineTo(-9, -39); ctx.closePath();
-    ctx.fill(); ol(2.4);
-
-    ctx.fillStyle = hair;
-    ctx.beginPath(); ctx.moveTo(-11, -50); ctx.lineTo(-10, -61); ctx.lineTo(0, -64); ctx.lineTo(13, -59); ctx.lineTo(10, -52); ctx.closePath();
-    ctx.fill(); ol(2.2);
-
-    ctx.fillStyle = auraCol;
-    ctx.beginPath(); ctx.arc(atkPose ? 44 : 19, atkPose ? -17 : -20, atkPose ? 10 : 7, 0, Math.PI * 2); ctx.fill(); ol(2);
-    ctx.restore();
+    ctx.save(); ctx.translate(Math.round(charX), Math.round(footY + breathe)); ctx.scale(facing, 1);
+    const outfitC = look.outfit || "#7b61ff";
+    const skinC = look.skin || "#f2c6a0";
+    const hairC = look.hair || "#2b1d14";
+    ctx.fillStyle = auraC; ctx.globalAlpha = 0.22;
+    ctx.beginPath(); ctx.ellipse(0, -48, 28, 48, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1;
+    pRect(-13, -24, 10, 24, "#1b2442");
+    pRect(3, -24, 10, 24, animState === "crit" ? "#ffe033" : "#1b2442");
+    pRect(-16, -54, 32, 31, gender === "female" ? "#211938" : outfitC);
+    if (gender === "female") pRect(-14, -50, 28, 12, outfitC);
+    const punchW = animState === "jab" ? 36 : 12;
+    pRect(6, -48, punchW, 10, skinC);
+    if (animState === "jab") pRect(6 + punchW - 6, -50, 12, 14, "#ffe033");
+    pRect(-11, -78, 22, 24, skinC);
+    pRect(-13, -84, 26, 10, hairC);
+    if (gender === "female") pRect(-22, -74, 10, 28, hairC);
+    pRect(-12, -74, 24, 5, gender === "female" ? "#00f5ff" : "#ffe033");
+    if (isBlocking) { ctx.strokeStyle = "#00f5ff"; ctx.lineWidth = 3; ctx.strokeRect(14, -68, 14, 58); }
     ctx.restore();
   }
 
-  // Отрисовка врага/босса из 1000128487.jpg (4 строки: мобы, пасхалки, боссы T1-2, боссы T3-4)
   function drawBotEnemy(cx, cy, enemy, isStunned, flash, t, dashAmt = 0, animState = "idle") {
-    const breathe = Math.sin(t * 4.5 + (enemy.botVariant || 0)) * 2.4;
+    const breathe = Math.sin(t * 4.5 + (enemy.mobIdx || enemy.bossIdx || 0)) * 1.4;
     const atkPose = dashAmt > 0.15 || animState === "jab";
     const windup = enemyWarning && !isStunned && !atkPose;
-    const recoilX = animState === "hurt" ? -12 : (windup ? -8 : 0);
+    const ctxSprite = resolveSpriteContext({ role: "enemy", entity: enemy, animState, isBlocking: false, isStunned, dashAmt, chargeVal: charge });
+    const recoilX = animState === "hurt" ? -8 : (windup ? -6 : 0);
+    const footY = (ctxSprite.placement && ctxSprite.placement.footY) || (cy + 74);
+    const charX = cx - recoilX;
+
+    ctx.fillStyle = "rgba(0,0,0,0.64)";
+    ctx.beginPath(); ctx.ellipse(charX, footY + 1, (ctxSprite.placement && ctxSprite.placement.shadowW) || 36, (ctxSprite.placement && ctxSprite.placement.shadowH) || 7, 0, 0, Math.PI * 2); ctx.fill();
 
     if (spriteReady("enemies")) {
       const im = SPRITES.enemies;
-      let row = 0, col = 0;
-      if (enemy.isGolden) { row = 1; col = 0; }
-      else if (enemy.isMimic) { row = 1; col = 1; }
-      else if (enemy.isDummy) { row = 1; col = 2; }
-      else if (enemy.isShadowRaw) { row = 1; col = 3; }
-      else if (enemy.isBoss) {
-        row = Number.isInteger(enemy.sheetRow) ? enemy.sheetRow : 2;
-        col = Number.isInteger(enemy.sheetCol) ? enemy.sheetCol : 0;
-      } else {
-        row = 0;
-        col = (enemy.botVariant || 0) % 7;
-      }
-      if (atkPose) col = Math.min(6, col);
-
-      const cols = 7, rows = 4;
-      const cellW = im.naturalWidth / cols;
-      const cellH = im.naturalHeight / rows;
-      const dw = enemy.isBoss ? 128 : 114;
-      const dh = dw;
-
-      ctx.fillStyle = "rgba(0,0,0,0.62)";
-      ctx.beginPath(); ctx.ellipse(cx - recoilX, cy + 41, 36, 8, 0, 0, Math.PI * 2); ctx.fill();
-
-      drawSpriteFrame(
-        "enemies",
-        col * cellW + cellW * 0.05,
-        row * cellH + cellH * 0.18,
-        cellW * 0.90,
-        cellH * 0.72,
-        cx - recoilX,
-        cy + 40 + breathe,
-        dw,
-        dh,
-        -1,
-        flash > 0 ? "lighter" : "screen",
-        1
-      );
+      const rect = ctxSprite.rect;
+      const aspect = (rect.w * im.naturalWidth) / Math.max(1, rect.h * im.naturalHeight);
+      const scale = (ctxSprite.placement && ctxSprite.placement.scale) || 1;
+      const dh = Math.round((enemy.isBoss ? 120 : 110) * scale);
+      const dw = Math.min(126, Math.round(dh * aspect));
+      drawNormRect("enemies", rect, charX, footY + breathe + (atkPose ? -3 : 4), dw, dh, -1, flash > 0 ? "lighter" : "source-over", 1);
       return;
     }
 
-    const body = flash > 0 ? "#ffffff" : (enemy.isGolden ? "#d4a017" : (enemy.look?.outfit || "#9c6244"));
-    const acc = flash > 0 ? "#ffffff" : (enemy.isGolden ? "#ffe033" : (bossPhase2 ? "#ff477e" : (enemy.look?.aura || "#ff6b35")));
-    ctx.save();
-    ctx.translate(Math.round(cx - recoilX), Math.round(cy + breathe));
-    ctx.scale(-1, 1);
-    ctx.fillStyle = body;
-    ctx.beginPath(); ctx.roundRect(-24, -46, 48, 72, 10); ctx.fill();
-    ctx.fillStyle = acc;
-    ctx.fillRect(-16, -2, 32, 6);
+    ctx.save(); ctx.translate(Math.round(charX), Math.round(footY + breathe)); ctx.scale(-1, 1);
+    const bodyC = enemy.isGolden ? "#ffd43b" : (enemy.isMimic ? "#2b164d" : (enemy.isBoss ? "#b83227" : "#5a3d7a"));
+    const accC = enemy.isGolden ? "#fff3bf" : (enemy.isBoss ? "#ffe033" : "#00f5ff");
+    const w = enemy.isBoss ? 44 : 34;
+    const h = enemy.isBoss ? 78 : 64;
+    pRect(-w * 0.36, -24, w * 0.28, 24, bodyC);
+    pRect(w * 0.08, -24, w * 0.28, 24, bodyC);
+    pRect(-w * 0.5, -h + 18, w, h - 40, bodyC);
+    pRect(-w * 0.62, -h + 20, w * 0.26, 16, accC);
+    pRect(w * 0.36, -h + 20, w * 0.26, 16, accC);
+    if (atkPose) pRect(w * 0.45, -h + 36, 30, 10, accC);
+    pRect(-14, -h - 2, 28, 22, bodyC);
+    if (enemy.isBoss || enemy.isGolden) {
+      pRect(-14, -h - 10, 6, 10, accC);
+      pRect(8, -h - 10, 6, 10, accC);
+    }
+    pRect(2, -h + 6, 8, 5, isStunned ? "#ffffff" : accC);
     ctx.restore();
   }
 
@@ -1979,13 +1378,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       ctx.fillStyle = "#000"; ctx.fillText("[!] ЗАМАХ!", PIX_W - 14, 42);
       ctx.fillStyle = "#ff8844"; ctx.fillText("[!] ЗАМАХ!", PIX_W - 15, 41);
     }
-
     if (combo > 0) {
       ctx.font = "bold 18px monospace"; ctx.textAlign = "right";
       ctx.fillStyle = "#000"; ctx.fillText(`COMBO x${combo}`, PIX_W - 13, PIX_H - 13);
       ctx.fillStyle = "#ffe033"; ctx.fillText(`COMBO x${combo}`, PIX_W - 15, PIX_H - 15);
     }
-
     if (pixelCallout) {
       ctx.font = "bold 16px monospace"; ctx.textAlign = "center";
       ctx.fillStyle = "#000"; ctx.fillText(pixelCallout.text, PIX_W / 2 + 2, 68);
@@ -1995,10 +1392,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
   function renderPixelScene(t, dt) {
     ctx.imageSmoothingEnabled = false;
-    const floorY = 156;
-    if (currentArenaBg === 1) drawArenaDungeonMK(t, floorY);
-    else if (currentArenaBg === 2) drawArenaDojo(t, floorY);
-    else drawArenaStreet(t, floorY);
+    const floorY = 178;
+    drawBgSprite(currentArenaBg, floorY);
 
     if (currentWeather.id === "storm" || currentWeather.id === "rain") {
       ambientBoltTimer -= dt;
@@ -2010,325 +1405,68 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
     const pX = Math.round(138 + playerDash * 112);
     const eX = Math.round(342 - enemyDash * 112);
-    const fY = floorY - 34;
+    const fY = floorY - 62;
 
     if (clashFlash > 0) {
       clashFlash = Math.max(0, clashFlash - dt * 4);
       const midX = (pX + eX) / 2;
-      const g = ctx.createRadialGradient(midX, fY - 12, 4, midX, fY - 12, 58);
-      g.addColorStop(0, `rgba(255, 255, 220, ${clashFlash})`);
-      g.addColorStop(0.5, `rgba(255, 190, 50, ${clashFlash * 0.7})`);
-      g.addColorStop(1, "rgba(0, 200, 255, 0)");
-      ctx.fillStyle = g; ctx.fillRect(midX - 60, fY - 72, 120, 120);
+      if (spriteReady("fx")) drawNormRect("fx", FX_RECTS.spark, midX, fY + 12, 64, 64, 1, "screen", clashFlash);
     }
 
     const effectiveAura = (state.nick || "").trim().toUpperCase() === "RAW" ? "#ffe033" : (state.look.aura || "#00f5ff");
     drawPlayer(pX, fY, { ...state.look, aura: effectiveAura }, state.level, 1, guardTimer > 0, false, hitFlashP, t, playerDash, state.gender, playerAnim);
-    if (currentEnemy.isRealPlayer) {
-      drawPlayer(eX, fY, currentEnemy.look, currentEnemy.level, -1, false, enemyStunTimer > 0, hitFlashE, t, enemyDash, "male", enemyAnim);
-    } else {
-      drawBotEnemy(eX, fY, currentEnemy, enemyStunTimer > 0, hitFlashE, t, enemyDash, enemyAnim);
+
+    if (spriteReady("fx")) {
+      const auraFxRect = { x: 0.015, y: 0.595, w: 0.068, h: 0.145 };
+      const auraAlpha = (charge >= 80 || state.level >= 7) ? (0.55 + Math.sin(t * 10) * 0.15) : 0.25;
+      drawNormRect("fx", auraFxRect, pX, fY + 34, 68, 72, 1, "screen", auraAlpha);
     }
 
-    if (currentWeather.id === "fog") { ctx.fillStyle = "rgba(210, 220, 240, 0.16)"; ctx.fillRect(0, 0, PIX_W, PIX_H); }
+    drawBotEnemy(eX, fY, currentEnemy, enemyStunTimer > 0, hitFlashE, t, enemyDash, enemyAnim);
 
-    for (let i = lightningBolts.length - 1; i >= 0; i--) {
-      const lb = lightningBolts[i]; lb.life -= dt;
-      if (lb.life <= 0) { lightningBolts.splice(i, 1); continue; }
-      if (lb.pts && lb.pts.length > 1) {
-        ctx.strokeStyle = lb.color || "#00f5ff"; ctx.lineWidth = 4;
-        ctx.beginPath();
-        lb.pts.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
-        ctx.stroke();
-        ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2; ctx.stroke();
+    if (guardTimer > 0 && spriteReady("fx")) {
+      drawNormRect("fx", FX_RECTS.shield, pX + 26, fY + 32, 46, 56, 1, "screen", 0.85);
+    }
+    for (const arc of slashArcs) {
+      arc.life -= dt;
+      if (spriteReady("fx")) {
+        const sRect = arc.color === "#ffe033" ? FX_RECTS.slashGold : FX_RECTS.slashCyan;
+        drawNormRect("fx", sRect, arc.x, arc.y, 64, 52, arc.facing, "screen", Math.max(0, arc.life * 5));
       }
     }
+    slashArcs = slashArcs.filter(a => a.life > 0);
 
-    for (let i = slashArcs.length - 1; i >= 0; i--) {
-      const sa = slashArcs[i]; sa.life -= dt; if (sa.life <= 0) { slashArcs.splice(i, 1); continue; }
-      pRect(sa.x, sa.y - 22, 6, 44, sa.color);
-      pRect(sa.x + 2, sa.y - 16, 3, 32, "#ffffff");
+    for (const bolt of lightningBolts) {
+      bolt.life -= dt;
+      ctx.strokeStyle = bolt.color; ctx.lineWidth = 2; ctx.beginPath();
+      bolt.pts.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
+      ctx.stroke();
     }
-    for (let i = shockwaves.length - 1; i >= 0; i--) {
-      const sw = shockwaves[i]; sw.life -= dt; sw.r += (sw.maxR / 0.24) * dt; if (sw.life <= 0) { shockwaves.splice(i, 1); continue; }
-      const r = Math.round(sw.r), sx = Math.round(sw.x * PIX_W), sy = Math.round(sw.y * PIX_H);
-      pRect(sx - r, sy - r, r * 2, 2, sw.color); pRect(sx - r, sy + r, r * 2, 2, sw.color);
-      pRect(sx - r, sy - r, 2, r * 2, sw.color); pRect(sx + r, sy - r, 2, r * 2, sw.color);
+    lightningBolts = lightningBolts.filter(b => b.life > 0);
+
+    for (const sw of shockwaves) {
+      sw.life -= dt; sw.r += (sw.maxR - sw.r) * dt * 10;
+      ctx.strokeStyle = sw.color; ctx.globalAlpha = Math.max(0, sw.life * 4); ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(sw.x * PIX_W, sw.y * PIX_H, sw.r, 0, Math.PI * 2); ctx.stroke();
+      ctx.globalAlpha = 1;
     }
-    for (let i = particles.length - 1; i >= 0; i--) {
-      const pt = particles[i]; pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.life -= dt;
-      if (pt.isRain && pt.y > 0.78) {
-        if (rainSplashes.length < 18) rainSplashes.push({ x: pt.x * PIX_W, y: pt.y * PIX_H, life: 0.14 });
-        particles.splice(i, 1); continue;
-      }
-      if (pt.life <= 0 || pt.y > 1) { particles.splice(i, 1); continue; }
-      if (pt.isRain) pRect(pt.x * PIX_W, pt.y * PIX_H, 1, 7, pt.color);
-      else pRect(pt.x * PIX_W, pt.y * PIX_H, pt.size, pt.size, pt.color);
+    shockwaves = shockwaves.filter(s => s.life > 0);
+
+    for (const p of particles) {
+      p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += (p.isWeather ? 0 : 0.9) * dt;
+      ctx.fillStyle = p.color; ctx.globalAlpha = Math.max(0, Math.min(1, p.life * 2));
+      if (p.isRain) pRect(p.x * PIX_W, p.y * PIX_H, 1, 7, p.color);
+      else pRect(p.x * PIX_W, p.y * PIX_H, p.size, p.size, p.color);
+      ctx.globalAlpha = 1;
     }
-    for (let i = rainSplashes.length - 1; i >= 0; i--) {
-      const sp = rainSplashes[i]; sp.life -= dt;
-      if (sp.life <= 0) { rainSplashes.splice(i, 1); continue; }
-      pRect(sp.x - 2, sp.y, 4, 1, "rgba(180,240,255,0.65)");
+    particles = particles.filter(p => p.life > 0);
+
+    if (currentWeather.id === "fog") {
+      ctx.fillStyle = "rgba(180, 195, 220, 0.14)";
+      ctx.fillRect(0, 0, PIX_W, PIX_H);
     }
 
-    if (floatingEmoji) { ctx.font = "16px sans-serif"; ctx.textAlign = "center"; ctx.fillText(floatingEmoji.text, pX, fY - 76); }
     drawPixelHud();
-  }
-
-  function showEmoji(text) { floatingEmoji = { text, timer: 0.9 }; }
-  function showPixelCallout(text, color) { pixelCallout = { text, color, timer: 0.85 }; }
-
-  function rollArenaModifier() {
-    currentArenaBg = Math.floor(Math.random() * 3);
-    currentHitFx = Math.floor(Math.random() * 3);
-    currentWeather = WEATHER_TYPES[Math.floor(Math.random() * WEATHER_TYPES.length)];
-    stormTimer = 0;
-    if (gameMode === "training") { activeMod = ARENA_MODIFIERS[0]; return; }
-    activeMod = ARENA_MODIFIERS[Math.floor(Math.random() * ARENA_MODIFIERS.length)];
-    playerMaxHp = calcMaxHp(); playerHp = Math.min(playerHp, playerMaxHp);
-  }
-
-  const BOT_BODY_TYPES = ["golem", "shadow", "mech", "demon", "cyber"];
-  const BOT_THEMES = [
-    { prefix: "Кортизол", body: "#3b235a", accent: "#ff477e", eye: "#ffe033" },
-    { prefix: "Блоат",    body: "#4a3f00", accent: "#ffe033", eye: "#ff477e" },
-    { prefix: "Фрауд",    body: "#1b264f", accent: "#00f5ff", eye: "#7b61ff" },
-    { prefix: "Прей",     body: "#2c1654", accent: "#b197fc", eye: "#00f5ff" },
-    { prefix: "Скуф",     body: "#3d2b1f", accent: "#ff922b", eye: "#ffe033" },
-    { prefix: "Коуп",     body: "#0f3d3e", accent: "#2ef29f", eye: "#ffffff" },
-    { prefix: "Нёрд",     body: "#1f2d3d", accent: "#74c0fc", eye: "#ffe033" },
-    { prefix: "Токсик",   body: "#1b3b1a", accent: "#8ce99a", eye: "#ff477e" },
-    { prefix: "Гоблин",   body: "#2f1b38", accent: "#f06595", eye: "#00f5ff" },
-    { prefix: "Антимог",  body: "#1a1423", accent: "#ff6b6b", eye: "#ffe033" }
-  ];
-  const BOT_TITLES = ["Тень", "Голем", "Дрон", "Фантом", "Зверь"];
-
-  function buildMobEnemy(lvl) {
-    if (gameMode === "training") {
-      return { isRealPlayer: false, isBoss: false, isDummy: true, botVariant: 0, botType: "golem", id: "dummy", nick: "Манекен", rank: "DUMMY", level: lvl, hp: 999999, atk: 0, intentSpeed: 0.22, look: { skin: "#3b3b5c", hair: "#ffe033", outfit: "#2c2c44", aura: "#00f5ff", eye: "#2ef29f" } };
-    }
-    const r = RANKS[Math.min(RANKS.length - 1, Math.max(0, lvl - 1))];
-    const wave = Math.max(0, state.wins + (gameMode === "raid" ? raidWave * 3 : 0));
-    const waveMult = Math.pow(1.06, Math.min(wave, 80)) + Math.max(0, wave - 80) * 0.08;
-
-    if (gameMode === "bossrush") {
-      const tpl = bossRushQueue[bossRushIndex % bossRushQueue.length] || BOSS_TEMPLATES[0];
-      return { isRealPlayer: false, isBoss: true, sheetRow: tpl.sheetRow, sheetCol: tpl.sheetCol, botVariant: 40 + bossRushIndex, botType: tpl.type, id: "rush_" + bossRushIndex, nick: tpl.name, rank: "БОСС-РАШ", level: r.level + 1, hp: Math.round(r.hp * 1.5 * waveMult), atk: Math.round(r.atk * 1.2), intentSpeed: Math.min(0.85, r.intentSpeed * 1.08), look: { skin: tpl.body, hair: tpl.acc, outfit: tpl.body, aura: tpl.acc, eye: tpl.eye } };
-    }
-    if (shadowRawSpawned) {
-      shadowRawSpawned = false;
-      return { isRealPlayer: false, isBoss: true, isShadowRaw: true, botVariant: 49, botType: "shadow", id: "shadow_raw", nick: "Тень RAW", rank: "ПАСХАЛКА", level: 7, hp: Math.round(r.hp * 2.1), atk: Math.round(r.atk * 1.4), intentSpeed: 0.65, look: { ...state.look, aura: "#ffe033" } };
-    }
-    const isBoss = (gameMode === "raid" && raidWave === 5) || Math.random() < 0.22;
-    if (isBoss) {
-      const bIdx = Math.floor(Math.random() * BOSS_TEMPLATES.length);
-      const b = BOSS_TEMPLATES[bIdx];
-      return { isRealPlayer: false, isBoss: true, sheetRow: b.sheetRow, sheetCol: b.sheetCol, botVariant: 40 + bIdx, botType: b.type, id: "boss_" + bIdx, nick: b.name, rank: "БОСС", level: r.level + 1 + Math.floor(wave / 10), hp: Math.round(r.hp * 1.65 * waveMult), atk: Math.round(r.atk * 1.25 * (1 + wave * 0.04)), intentSpeed: Math.min(0.85, r.intentSpeed * 1.08), look: { skin: b.body, hair: b.acc, outfit: b.body, aura: b.acc, eye: b.eye } };
-    }
-    const roll = Math.random();
-    if (roll < 0.08) {
-      return { isRealPlayer: false, isBoss: false, isMimic: true, botVariant: 0, botType: "shadow", id: "mimic_" + Date.now(), nick: `Мимик ${state.nick}`, rank: "МИМИК", level: r.level, hp: Math.round(r.hp * 1.25 * waveMult), atk: Math.round(r.atk * 1.15), intentSpeed: r.intentSpeed, look: { ...state.look } };
-    }
-    if (roll < 0.11) {
-      goldenEscapeTimer = 8.0;
-      return { isRealPlayer: false, isBoss: false, isGolden: true, botVariant: 0, botType: "golem", id: "golden_" + Date.now(), nick: "Золотой Мог", rank: "ЗОЛОТО", level: r.level, hp: Math.round(r.hp * 0.9 * waveMult), atk: Math.round(r.atk * 0.8), intentSpeed: r.intentSpeed, look: { skin: "#b8860b", hair: "#ffe033", outfit: "#b8860b", aura: "#ffe033", eye: "#ffffff" } };
-    }
-    const variantId = Math.floor(Math.random() * 50);
-    const typeIdx = variantId % 5;
-    const theme = BOT_THEMES[Math.floor(variantId / 5) % 10];
-    return { isRealPlayer: false, botVariant: variantId, botType: BOT_BODY_TYPES[typeIdx], id: "mob_" + variantId, nick: `${theme.prefix}-${BOT_TITLES[typeIdx]} #${variantId + 1}`, rank: r.name, level: r.level + Math.floor(wave / 10), hp: Math.round(r.hp * waveMult), atk: Math.round(r.atk * (1 + wave * 0.04)), intentSpeed: Math.min(0.8, r.intentSpeed), look: { skin: theme.body, hair: theme.accent, outfit: theme.body, aura: theme.accent, eye: theme.eye, hairStyle: typeIdx % 3 } };
-  }
-
-  function buildRealPlayerEnemy(p) {
-    const lvl = Math.min(RANKS.length, Math.max(1, Number(p.level) || 1));
-    const r = RANKS[lvl - 1];
-    return { isRealPlayer: true, id: p.id, nick: p.nick || "Player", rank: p.rank || r.name, level: lvl, hp: Math.round(r.hp * 1.05), atk: Math.round(r.atk * 1.05), intentSpeed: r.intentSpeed, look: { skin: "#e0c4a8", hair: "#1a1a2e", outfit: "#00b4d8", aura: "#00f5ff" } };
-  }
-
-  let currentEnemy = buildMobEnemy(state.level);
-  let enemyMaxHp = currentEnemy.hp, enemyHp = enemyMaxHp;
-
-  function recordMimicAction(act) {
-    mimicActionBuffer[mimicBufferIdx % 3] = act; mimicBufferIdx++;
-    if (currentEnemy.isMimic && !mimicPendingAction) {
-      const last = mimicActionBuffer[(mimicBufferIdx - 1) % 3];
-      if (last) { mimicPendingAction = last; mimicReplayTimer = 0.5; }
-    }
-  }
-  function pickEnemyPattern() { enemyPattern = ["jab", "heavy", "combo", "dash"][Math.floor(Math.random() * 4)]; }
-
-  function pickNextEnemy(forcedPhantom = null) {
-    if (weakspotEl) { weakspotEl.remove(); weakspotEl = null; }
-    enemyIntent = 0; enemyWarning = false; enemyStunTimer = 0;
-    enemyBloatStacks = 0; enemyBleedStacks = 0; bossPhase2 = false; goldenEscapeTimer = 0;
-    mimicPendingAction = null; mimicReplayTimer = 0;
-    pickEnemyPattern(); rollArenaModifier();
-    currentEnemy = forcedPhantom ? buildRealPlayerEnemy(forcedPhantom) : buildMobEnemy(state.level);
-    if (currentEnemy.isShadowRaw) showPixelCallout("ТЕНЬ RAW: Я — ТВОЙ ПРЕДЕЛ", "#ffe033");
-    enemyMaxHp = currentEnemy.hp; enemyHp = enemyMaxHp;
-    addLog(`${currentEnemy.isBoss ? "БОСС" : "Враг"}: ${currentEnemy.nick}`, currentEnemy.isBoss ? "crit" : "good");
-    updateUI();
-  }
-
-  function updateTutorialUI() {
-    const banner = document.getElementById("tutorialBanner");
-    document.querySelectorAll(".tut-arrow-target").forEach(el => el.classList.remove("tut-arrow-target"));
-    if (!tutActive) { banner.classList.remove("show"); return; }
-    banner.classList.add("show");
-    const txt = document.getElementById("tutorialText");
-    if (tutStep === 0) { txt.textContent = `Обучение 1/5: нанеси 3 удара (${tutHits}/3)`; document.getElementById("jabBtn").classList.add("tut-arrow-target"); }
-    else if (tutStep === 1) { txt.textContent = `Обучение 2/5: заблокируй 2 атаки (${tutBlocks}/2)`; document.getElementById("guardBtn").classList.add("tut-arrow-target"); }
-    else if (tutStep === 2) { txt.textContent = "Обучение 3/5: идеальное парирование"; document.getElementById("guardBtn").classList.add("tut-arrow-target"); }
-    else if (tutStep === 3) { txt.textContent = "Обучение 4/5: используй OVERDRIVE"; document.getElementById("overdriveBtn").classList.add("tut-arrow-target"); }
-    else { txt.textContent = "Обучение 5/5: победи бота"; document.getElementById("focusBtn").classList.add("tut-arrow-target"); }
-  }
-  document.getElementById("tutorialSkipBtn").addEventListener("click", () => { tutActive = false; localStorage.setItem(TUT_KEY, "1"); updateTutorialUI(); });
-
-  function spawnFloatingNumber(targetEl, text, color) {
-    const el = document.createElement("div"); el.className = "dmg-float"; el.textContent = text; el.style.color = color;
-    targetEl.appendChild(el); setTimeout(() => el.remove(), 750);
-  }
-
-  function dealDamageToEnemy(rawDmg, forceCrit, label, chargeGain, ptsBase, statusType = null) {
-    if (!battleActive || isPaused) return;
-    const enemyBox = document.getElementById("enemyBox");
-    const isPerfect = enemyWarning && enemyStunTimer <= 0;
-    const isCrit = forceCrit || Math.random() < getCritChance();
-    combo++; state.hitsCount++;
-    if (combo > runMaxCombo) runMaxCombo = combo;
-    if (combo > state.bestCombo) state.bestCombo = combo;
-    if (combo > state.daily.combo) state.daily.combo = combo;
-    if (combo >= 10) unlockAchievement("combo_10");
-
-    if (tutActive && tutStep === 0) { tutHits++; if (tutHits >= 3) tutStep = 1; updateTutorialUI(); }
-    if (tutActive && tutStep === 3 && label.includes("OVERDRIVE")) { tutStep = 4; updateTutorialUI(); }
-
-    if (statusType === "bloat") enemyBloatStacks = Math.min(5, enemyBloatStacks + 1);
-    if (statusType === "bleed") enemyBleedStacks = Math.min(5, enemyBleedStacks + 1);
-
-    const dmg = Math.max(6, Math.round(rawDmg * (enemyStunTimer > 0 ? 1.5 : 1) * (isCrit ? getCritMult() : 1) * (isPerfect ? 1.3 : 1) * (1 + enemyBloatStacks * 0.05)));
-    if (!currentEnemy.isDummy) enemyHp = Math.max(0, enemyHp - dmg);
-    charge = Math.min(100, charge + chargeGain);
-    playerDash = 1.0; hitFlashE = 0.2; clashFlash = isCrit || isPerfect ? 1.0 : 0.65;
-    playerAnim = isCrit ? "crit" : "jab"; playerAnimTimer = 0.26; enemyAnim = "hurt"; enemyAnimTimer = 0.22;
-    spawnSlashArc(300, 112, 1, isPerfect ? "#00f5ff" : (isCrit ? "#ffe033" : "#b5a8ff"));
-    spawnParticles(0.55, 0.56, isCrit ? "#ffe033" : "#7b61ff", isCrit ? 22 : 12);
-    if (isCrit || isPerfect) { spawnShockwave(0.56, 0.58, isPerfect ? "#00f5ff" : "#ffe033"); hitStopTimer = 0.055; }
-    if (isPerfect) { showEmoji("⚡"); showPixelCallout(`PERFECT! +${dmg}`, "#00f5ff"); playSfx("perfect"); }
-    else if (isCrit) { showEmoji("🔥"); showPixelCallout(`CRIT! +${dmg}`, "#ffe033"); vibrate(25); playSfx("crit"); }
-    else playSfx("jab");
-    spawnFloatingNumber(enemyBox, `-${dmg}`, isCrit ? "var(--accent)" : "var(--ok)");
-
-    const mult = currentEnemy.isGolden ? 5 : 1;
-    const ptsGain = awardPoints(ptsBase + Math.min(combo, 10) * 2, mult);
-    runPoints += ptsGain;
-
-    if (currentEnemy.isBoss && !bossPhase2 && enemyHp > 0 && enemyHp <= enemyMaxHp * 0.5) {
-      bossPhase2 = true; currentEnemy.intentSpeed = Math.min(0.95, currentEnemy.intentSpeed * 1.28);
-      addLog(`⚠ ${currentEnemy.nick} — ФАЗА 2!`, "bad");
-    }
-
-    if (!currentEnemy.isDummy && enemyHp <= 0) {
-      state.wins++;
-      if (currentEnemy.isMimic) { state.sp += 3; unlockAchievement("mimic_killer"); showToast("Победил себя! +3 SP", "🪞"); }
-      else if (currentEnemy.isGolden) { state.sp += 1; showToast("Золотой Мог повержен! +1 SP", "✨"); }
-      else if (gameMode === "bossrush") {
-        state.sp += 2; bossRushIndex++;
-        if (bossRushIndex >= 5) { bossRushCleared = true; localStorage.setItem("boss_rush_cleared", "1"); runPoints += awardPoints(300); showToast("БОСС-РАШ ПРОЙДЕН!", "👑"); bossRushIndex = 0; }
-        else { bossRushPauseTimer = 2.0; addLog(`Босс повержен! Пауза 2с...`, "crit"); }
-      } else { state.sp += currentEnemy.isBoss ? 2 : 1; }
-      if (tutActive && tutStep === 4) { tutActive = false; localStorage.setItem(TUT_KEY, "1"); updateTutorialUI(); showToast("Обучение завершено!", "🎓"); }
-      if (gameMode === "raid") { if (raidWave < 5) raidWave++; else { state.sp += 3; raidWave = 1; } }
-      saveState(); syncLeaderboard();
-      if (gameMode !== "bossrush" || bossRushPauseTimer <= 0) pickNextEnemy();
-    }
-    updateUI();
-  }
-
-  function showBattleOverlay(mode) {
-    const modal = document.getElementById("battleOverlayModal");
-    const title = document.getElementById("overlayTitle"), sub = document.getElementById("overlaySub");
-    const stats = document.getElementById("overlayStats"), btn = document.getElementById("overlayActionBtn");
-    const rushPill = document.getElementById("bossRushStatPill");
-    if (mode === "ready") {
-      battleActive = false; isPaused = false;
-      title.textContent = "ГОТОВ К БОЮ?"; sub.textContent = `Противник: ${currentEnemy.nick}.`;
-      stats.classList.remove("show"); rushPill.style.display = "none"; btn.textContent = "Начать бой";
-    } else if (mode === "pause") {
-      isPaused = true;
-      title.textContent = "ПАУЗА"; sub.textContent = "Бой на паузе.";
-      stats.classList.add("show"); rushPill.style.display = gameMode === "bossrush" ? "inline-flex" : "none";
-      document.getElementById("runMaxComboVal").textContent = `x${runMaxCombo}`;
-      document.getElementById("runPointsVal").textContent = `+${runPoints}`;
-      document.getElementById("bestRunPtsVal").textContent = `${state.bestRunPoints}`;
-      document.getElementById("bossRushNumVal").textContent = `${Math.min(5, bossRushIndex + 1)}/5`;
-      btn.textContent = "Продолжить";
-    } else {
-      battleActive = false; isPaused = false;
-      if (runPoints > state.bestRunPoints) state.bestRunPoints = runPoints;
-      saveState();
-      title.textContent = "ПОРАЖЕНИЕ";
-      sub.textContent = gameMode === "bossrush" ? `Босс #${Math.min(5, bossRushIndex + 1)} • Очки забега: ${runPoints}` : "Итоги попытки:";
-      stats.classList.add("show"); rushPill.style.display = gameMode === "bossrush" ? "inline-flex" : "none";
-      document.getElementById("runMaxComboVal").textContent = `x${runMaxCombo}`;
-      document.getElementById("runPointsVal").textContent = `+${runPoints}`;
-      document.getElementById("bestRunPtsVal").textContent = `${state.bestRunPoints}`;
-      document.getElementById("bossRushNumVal").textContent = `${Math.min(5, bossRushIndex + 1)}/5`;
-      btn.textContent = "Начать бой";
-    }
-    modal.classList.add("open");
-  }
-
-  function startOrResumeBattle() {
-    document.getElementById("battleOverlayModal").classList.remove("open");
-    if (isPaused && battleActive) { isPaused = false; return; }
-    if (playerHp <= 0 || gameMode === "bossrush") {
-      playerMaxHp = calcMaxHp(); playerHp = playerMaxHp;
-      if (gameMode === "bossrush") { bossRushIndex = 0; bossRushQueue = [...BOSS_TEMPLATES].sort(() => Math.random() - 0.5).slice(0, 5); }
-      pickNextEnemy();
-    }
-    runMaxCombo = 0; runPoints = 0; combo = 0; charge = 0; enemyIntent = 0; enemyWarning = false; enemyStunTimer = 0;
-    battleActive = true; isPaused = false; updateUI();
-  }
-  function togglePause() { if (!battleActive) return; if (isPaused) startOrResumeBattle(); else showBattleOverlay("pause"); }
-
-  function enemyStrike() {
-    if (!battleActive || isPaused || currentEnemy.isDummy) return;
-    enemyDash = 1.0; enemyAnim = "jab"; enemyAnimTimer = 0.22;
-    if (guardTimer > 0) {
-      enemyStunTimer = 2.6; enemyIntent = 0; enemyWarning = false; clashFlash = 1.0;
-      charge = Math.min(100, charge + 30); unlockAchievement("parry_1"); state.daily.parry += 1;
-      consecutiveParries++;
-      if (consecutiveParries >= 10) { invertTimer = 1.0; showToast("10 ПАРИРОВАНИЙ ПОДРЯД! Негатив!", "🌀"); }
-      if (tutActive && tutStep === 2) { tutStep = 3; updateTutorialUI(); }
-      playSfx("parry"); showPixelCallout("PARRY!", "#2ef29f");
-      spawnParticles(0.48, 0.55, "#2ef29f", 20);
-      spawnFloatingNumber(document.getElementById("enemyBox"), "СТАН!", "var(--accent)");
-      pickEnemyPattern(); updateUI(); return;
-    }
-    consecutiveParries = 0;
-    if (Math.random() < getEvaChance()) { playSfx("dodge"); showPixelCallout("УКЛОН!", "#00f5ff"); pickEnemyPattern(); updateUI(); return; }
-    const dmg = Math.round(currentEnemy.atk * (enemyPattern === "heavy" ? 1.4 : 1));
-    playerHp = Math.max(0, playerHp - dmg);
-    if (!activeMod.keepCombo) combo = 0;
-    hitFlashP = 0.25; playerAnim = "hurt"; playerAnimTimer = 0.24; playSfx("hurt");
-    spawnFloatingNumber(document.getElementById("playerBox"), `-${dmg}`, "var(--danger)");
-    if (playerHp <= 0) { state.losses++; saveState(); showBattleOverlay("gameover"); }
-    pickEnemyPattern(); updateUI();
-  }
-
-  function useJab() { if (!battleActive || isPaused || jabCd > 0 || !validateInput(performance.now())) return; jabCd = 0.42; recordMimicAction("jab"); dealDamageToEnemy(getSkillDamages().jab, false, "МЬЮИНГ-ДЖЕБ", 14, 10, "bloat"); }
-  function useFocus() { if (!battleActive || isPaused || focusCd > 0 || !validateInput(performance.now())) return; focusCd = 1.6; recordMimicAction("focus"); dealDamageToEnemy(getSkillDamages().focus, enemyStunTimer > 0 || enemyWarning, "ХАНТЕР-АЙЗ", 18, 14, "bleed"); }
-  function useGuard() { if (!battleActive || isPaused || guardCd > 0) return; guardTimer = 0.95; guardCd = 1.85; recordMimicAction("guard"); if (tutActive && tutStep === 1) { tutBlocks++; if (tutBlocks >= 2) tutStep = 2; updateTutorialUI(); } playSfx("guard"); }
-  function useOverdrive() { if (!battleActive || isPaused || charge < 100) return; charge = 0; recordMimicAction("overdrive"); playSfx("overdrive"); dealDamageToEnemy(getSkillDamages().overdriveCrit, true, "⚡ OVERDRIVE", 0, 35, "bleed"); }
-
-  function upgradeStat(key) {
-    if (key === "eva" && state.stats.eva >= EVA_MAX_LVL) return;
-    if (key === "crit" && state.stats.crit >= CRIT_MAX_LVL) return;
-    const cost = getUpgradeCost(state.stats[key]); if (state.sp < cost) return;
-    state.sp -= cost; state.stats[key] += 1;
-    if (key === "hp") { playerMaxHp = calcMaxHp(); playerHp = Math.min(playerHp, playerMaxHp); }
-    saveState(); updateUI(); syncLeaderboard();
   }
 
   function renderAchievements() {
@@ -2336,16 +1474,48 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     document.getElementById("achCountLabel").textContent = `${state.achievements.length} / ${ACHIEVEMENTS.length}`;
   }
 
+  function renderQuests() {
+    const qList = [
+      { id: "parry", label: "Идеальные парирования", cur: state.daily.parry || 0, target: 3 },
+      { id: "boss",  label: "Победы над боссами",    cur: state.daily.boss || 0,  target: 1 },
+      { id: "combo", label: "Серия комбо",           cur: state.daily.combo || 0, target: 10 }
+    ];
+    document.getElementById("dailyDateTag").textContent = todayStr;
+    document.getElementById("dailyQuestsList").innerHTML = qList.map(q => {
+      const done = q.cur >= q.target;
+      const pct = Math.min(100, Math.round((q.cur / q.target) * 100));
+      return `<div class="quest-item ${done ? "done" : ""}">
+        <div style="display:flex;justify-content:space-between;"><strong>${q.label}</strong><span>${Math.min(q.cur, q.target)}/${q.target}</span></div>
+        <div class="quest-bar"><div class="quest-fill" style="width:${pct}%"></div></div>
+      </div>`;
+    }).join("");
+  }
+
   function updateUI() {
     const rankTitle = getRankTitle(state.level, state.gender);
     document.getElementById("pathBadge").textContent = state.gender === "female" ? "TRUE EVA" : "TRUE ADAM";
     document.getElementById("playerLvLabel").textContent = `LV. ${state.level}`;
     document.getElementById("playerRankVal").textContent = rankTitle;
+    document.getElementById("lookRankTag").textContent = rankTitle;
     document.getElementById("playerPtsVal").textContent = String(Math.floor(state.points));
     document.getElementById("winsVal").textContent = `${state.wins} • C${state.prestige || 0}`;
     document.getElementById("spVal").textContent = String(state.sp);
     document.getElementById("playerTitleBadge").textContent = `Титул: ${getTitle()}`;
     document.getElementById("prestigeBtn").style.display = state.level >= 7 ? "flex" : "none";
+
+    const curRank = RANKS[Math.min(RANKS.length - 1, Math.max(0, state.level - 1))];
+    const nextRank = RANKS[Math.min(RANKS.length - 1, state.level)];
+    if (state.level >= 7) {
+      document.getElementById("nextRankLabel").textContent = "МАКС. РАНГ";
+      document.getElementById("nextRankPts").textContent = `${Math.floor(state.points)}`;
+      document.getElementById("rankProgressFill").style.width = "100%";
+    } else {
+      const span = Math.max(1, nextRank.minPts - curRank.minPts);
+      const pct = Math.max(0, Math.min(100, ((state.points - curRank.minPts) / span) * 100));
+      document.getElementById("nextRankLabel").textContent = `До ${nextRank.name}`;
+      document.getElementById("nextRankPts").textContent = `${Math.floor(state.points)} / ${nextRank.minPts}`;
+      document.getElementById("rankProgressFill").style.width = `${pct}%`;
+    }
 
     document.getElementById("arenaModName").textContent = activeMod.name;
     document.getElementById("arenaEnvTag").textContent = `Арена: ${ARENA_NAMES[currentArenaBg]} • FX: ${HIT_FX_NAMES[currentHitFx]} • ${currentWeather.icon} ${currentWeather.name}`;
@@ -2354,20 +1524,27 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
     document.getElementById("statAtkVal").textContent = String(state.stats.atk);
     document.getElementById("statCritVal").textContent = `${state.stats.crit}/${CRIT_MAX_LVL}`;
+    document.getElementById("statCritSub").textContent = `Шанс: ${Math.round(getCritChance()*100)}% • x${getCritMult().toFixed(2)}`;
     document.getElementById("statEvaVal").textContent = `${state.stats.eva}/${EVA_MAX_LVL}`;
+    document.getElementById("statEvaSub").textContent = `Уклон: ${Math.round(getEvaChance()*100)}% (кап 60%)`;
     document.getElementById("statHpVal").textContent = String(state.stats.hp);
     document.getElementById("upgAtkBtn").disabled = state.sp < getUpgradeCost(state.stats.atk);
     document.getElementById("upgCritBtn").disabled = state.sp < getUpgradeCost(state.stats.crit) || state.stats.crit >= CRIT_MAX_LVL;
     document.getElementById("upgEvaBtn").disabled = state.sp < getUpgradeCost(state.stats.eva) || state.stats.eva >= EVA_MAX_LVL;
     document.getElementById("upgHpBtn").disabled = state.sp < getUpgradeCost(state.stats.hp);
 
+    document.getElementById("upgAtkBtn").textContent = `+${getUpgradeCost(state.stats.atk)} SP`;
+    document.getElementById("upgCritBtn").textContent = state.stats.crit >= CRIT_MAX_LVL ? "МАКС" : `+${getUpgradeCost(state.stats.crit)} SP`;
+    document.getElementById("upgEvaBtn").textContent = state.stats.eva >= EVA_MAX_LVL ? "МАКС" : `+${getUpgradeCost(state.stats.eva)} SP`;
+    document.getElementById("upgHpBtn").textContent = `+${getUpgradeCost(state.stats.hp)} SP`;
+
     document.getElementById("playerArenaName").textContent = state.nick || "RAW";
     document.getElementById("playerSubLabel").innerHTML = `<span class="crown-trigger ${state.level>=7?"active-crown":""}" id="lv7CrownBtnDynamic">👑</span>LV.${state.level} • ${rankTitle}`;
     const dynCrown = document.getElementById("lv7CrownBtnDynamic");
-    if (dynCrown) dynCrown.onclick = triggerShadowRawEasterEgg;
+    if (dynCrown) dynCrown.onclick = () => { if (state.level >= 7) { shadowRawSpawned = true; pickNextEnemy(); showToast("Пасхалка: Тень RAW!", "👑"); } };
 
     document.getElementById("playerHpText").textContent = `${playerHp} / ${playerMaxHp}`;
-    document.getElementById("playerHpBar").style.width = `${(playerHp / playerMaxHp) * 100}%`;
+    document.getElementById("playerHpBar").style.width = `${(playerHp / Math.max(1, playerMaxHp)) * 100}%`;
 
     document.getElementById("enemyName").textContent = currentEnemy.nick;
     const badge = document.getElementById("enemyTypeBadge");
@@ -2379,24 +1556,23 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
     document.getElementById("enemyMeta").textContent = `LV.${currentEnemy.level}`;
     document.getElementById("enemyHpText").textContent = currentEnemy.isDummy ? "∞" : `${enemyHp} / ${enemyMaxHp}`;
-    document.getElementById("enemyHpBar").style.width = currentEnemy.isDummy ? "100%" : `${(enemyHp / enemyMaxHp) * 100}%`;
+    document.getElementById("enemyHpBar").style.width = currentEnemy.isDummy ? "100%" : `${(enemyHp / Math.max(1, enemyMaxHp)) * 100}%`;
     document.getElementById("enemyStatusPills").innerHTML =
       (currentEnemy.isGolden ? `<span class="s-pill golden">x5 PTS • ${goldenEscapeTimer.toFixed(1)}с</span>` : "") +
       (currentEnemy.isMimic ? `<span class="s-pill mimic">КОПИРУЕТ</span>` : "") +
+      (enemyBloatStacks > 0 ? `<span class="s-pill">ОТЁК x${enemyBloatStacks}</span>` : "") +
+      (enemyBleedStacks > 0 ? `<span class="s-pill">КРОВОТ. x${enemyBleedStacks}</span>` : "") +
       (bossPhase2 ? `<span class="s-pill phase">ЯРОСТЬ Ф2</span>` : "");
 
     document.getElementById("comboPill").textContent = `x${combo} • x${getComboPtsMult().toFixed(1)} PTS`;
     document.getElementById("chargeInfo").textContent = `Заряд: ${charge}%`;
     document.getElementById("enemyAtkInfo").textContent = `Урон врага: ${currentEnemy.atk}`;
+    document.getElementById("matchmakingStatus").textContent = `${badge.textContent.toLowerCase()} LV.${currentEnemy.level}`;
     document.getElementById("nonceVal").textContent = nonce;
     document.getElementById("anomVal").textContent = String(anomalies);
     const nickEl = document.getElementById("nickInput");
     if (document.activeElement !== nickEl) nickEl.value = state.nick;
-  }
-
-  function triggerShadowRawEasterEgg() {
-    if (state.level < 7) return;
-    shadowRawSpawned = true; pickNextEnemy(); showToast("Пасхалка: Тень RAW!", "👑");
+    renderQuests();
   }
 
   function addLog(msg, cls = "good") {
@@ -2413,10 +1589,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       wrap.appendChild(btn);
     });
   }
-  buildSwatches("skinSwatches", ["#f2c6a0","#d99b6c","#8d5524","#e8d5c4","#a3d5ff"], "skin");
-  buildSwatches("hairSwatches", ["#2b1d14","#110a24","#ffe033","#7b61ff","#00f5ff","#e8e8f0"], "hair");
+  buildSwatches("skinSwatches",   ["#f2c6a0","#d99b6c","#8d5524","#e8d5c4","#a3d5ff"], "skin");
+  buildSwatches("hairSwatches",   ["#2b1d14","#110a24","#ffe033","#7b61ff","#00f5ff","#e8e8f0"], "hair");
   buildSwatches("outfitSwatches", ["#7b61ff","#ffe033","#00f5ff","#2ef29f","#1b143b","#ff477e"], "outfit");
-  buildSwatches("auraSwatches", ["#ffe033","#7b61ff","#00f5ff","#2ef29f","#ff477e"], "aura");
+  buildSwatches("auraSwatches",   ["#ffe033","#7b61ff","#00f5ff","#2ef29f","#ff477e"], "aura");
 
   document.getElementById("hairStyleSelect").onchange = e => { state.look.hairStyle = Number(e.target.value)||0; saveState(); };
   document.getElementById("modelStyleSelect").onchange = e => { state.look.modelId = Number(e.target.value)||0; saveState(); };
@@ -2442,88 +1618,253 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   document.getElementById("modeRaidBtn").onclick = () => setMode("raid");
   document.getElementById("modeBossRushBtn").onclick = () => setMode("bossrush");
 
-  let lastFrame = performance.now();
-  function tick(now) {
-    const dt = Math.min(0.05, (now - lastFrame) / 1000); lastFrame = now; const t = now / 1000;
-    renderSideBg(t, dt);
+  document.getElementById("prestigeBtn").onclick = () => {
+    if (state.level < 7) return;
+    state.prestige = (state.prestige || 0) + 1;
+    securePoints = 0; state.points = 0; state.level = 1;
+    state.stats = { atk: 1, crit: 1, eva: 1, hp: 1 }; state.sp = 5;
+    playerMaxHp = calcMaxHp(); playerHp = playerMaxHp;
+    saveState(); updateUI(); syncLeaderboard(true);
+    showToast(`Новый цикл C${state.prestige}! +5 SP`, "↻");
+  };
 
-    if (invertTimer > 0) {
-      invertTimer -= dt;
-      document.getElementById("arenaCard").classList.toggle("easter-invert", invertTimer > 0);
+  document.getElementById("lbAllBtn").onclick = () => { lbFilter = "all"; document.getElementById("lbAllBtn").classList.add("active"); document.getElementById("lbWeekBtn").classList.remove("active"); syncLeaderboard(false); };
+  document.getElementById("lbWeekBtn").onclick = () => { lbFilter = "week"; document.getElementById("lbWeekBtn").classList.add("active"); document.getElementById("lbAllBtn").classList.remove("active"); syncLeaderboard(false); };
+
+  function spawnFloatingNumber(targetEl, text, color = "#ffe033") {
+    if (!targetEl) return;
+    const el = document.createElement("div"); el.className = "dmg-float"; el.textContent = text; el.style.color = color;
+    targetEl.appendChild(el); setTimeout(() => el.remove(), 750);
+  }
+  function showPixelCallout(text, color = "#ffe033") { pixelCallout = { text, color, timer: 0.75 }; }
+  function updateTutorialUI() {
+    const banner = document.getElementById("tutorialBanner"); if (!banner) return;
+    banner.classList.toggle("show", Boolean(tutActive));
+    const txt = document.getElementById("tutorialText");
+    if (txt) {
+      const steps = [
+        `Обучение 1/5: нанеси 3 удара (${tutHits}/3)`,
+        `Обучение 2/5: поставь блок 2 раза (${tutBlocks}/2)`,
+        "Обучение 3/5: поймай идеальное парирование!",
+        "Обучение 4/5: накопи 100% заряда для OVERDRIVE",
+        "Обучение 5/5: победи противника!"
+      ];
+      txt.textContent = steps[Math.min(steps.length - 1, tutStep)];
+    }
+  }
+  const skipTutBtn = document.getElementById("tutorialSkipBtn");
+  if (skipTutBtn) skipTutBtn.onclick = () => { tutActive = false; localStorage.setItem(TUT_KEY, "1"); updateTutorialUI(); };
+
+  function showBattleOverlay(mode) {
+    const overlay = document.getElementById("battleOverlayModal");
+    const title = document.getElementById("overlayTitle");
+    const sub = document.getElementById("overlaySub");
+    const stats = document.getElementById("overlayStats");
+    const btn = document.getElementById("overlayActionBtn");
+    if (!overlay) return;
+    if (mode === "paused") { title.textContent = "ПАУЗА"; sub.textContent = "Бой приостановлен"; stats.classList.remove("show"); btn.textContent = "Продолжить"; }
+    else if (mode === "gameover") { title.textContent = "ПОРАЖЕНИЕ"; sub.textContent = `Противник: ${currentEnemy.nick}`; document.getElementById("runMaxComboVal").textContent = `x${runMaxCombo}`; document.getElementById("runPointsVal").textContent = `+${runPoints}`; document.getElementById("bestRunPtsVal").textContent = String(state.bestRunPoints || 0); stats.classList.add("show"); btn.textContent = "Реванш"; }
+    else if (mode === "victory") { title.textContent = "ПОБЕДА!"; sub.textContent = `${currentEnemy.nick} повержен`; document.getElementById("runMaxComboVal").textContent = `x${runMaxCombo}`; document.getElementById("runPointsVal").textContent = `+${runPoints}`; document.getElementById("bestRunPtsVal").textContent = String(state.bestRunPoints || 0); stats.classList.add("show"); btn.textContent = "Следующий бой"; }
+    else { title.textContent = "ГОТОВ К БОЮ?"; sub.textContent = `Противник: ${currentEnemy.nick} (LV.${currentEnemy.level})`; stats.classList.remove("show"); btn.textContent = "Начать бой"; }
+    overlay.classList.add("open");
+  }
+
+  function togglePause() {
+    if (!battleActive) return;
+    isPaused = !isPaused;
+    document.getElementById("pauseBtn").textContent = isPaused ? "▶" : "⏸";
+    if (isPaused) showBattleOverlay("paused");
+    else document.getElementById("battleOverlayModal").classList.remove("open");
+  }
+
+  function pickEnemyPattern() {
+    enemyPattern = Math.random() < 0.35 ? "heavy" : "jab";
+    document.getElementById("enemyIntentText").textContent = enemyPattern === "heavy" ? "Готовится тяжёлый замах!" : "Жми «МЬЮИНГ» для разгона комбо";
+  }
+
+  function pickNextEnemy(customPlayer = null) {
+    enemyBloatStacks = 0; enemyBleedStacks = 0; bossPhase2 = false; enemyIntent = 0; enemyWarning = false; enemyStunTimer = 0;
+    currentArenaBg = (currentArenaBg + 1) % ARENA_NAMES.length;
+    currentHitFx = (currentHitFx + 1) % HIT_FX_NAMES.length;
+    currentWeather = WEATHER_TYPES[Math.floor(Math.random() * WEATHER_TYPES.length)];
+
+    const pAtk = getAtkPower();
+    const pHp = calcMaxHp();
+    const winScale = 1 + Math.min(2.5, (state.wins || 0) * 0.045);
+
+    if (customPlayer) {
+      currentEnemy = bindEnemyByName({
+        nick: customPlayer.nick || "Фантом",
+        level: customPlayer.level || state.level,
+        atk: Math.max(16, Math.round(pAtk * 0.78)),
+        intentSpeed: 0.32,
+        isRealPlayer: true
+      });
+    } else if (shadowRawSpawned) {
+      shadowRawSpawned = false;
+      currentEnemy = bindEnemyByName({
+        nick: "Тень RAW",
+        level: state.level + 2,
+        atk: Math.max(24, Math.round(pAtk * 1.05)),
+        intentSpeed: 0.40,
+        isShadowRaw: true
+      });
+    } else if (gameMode === "bossrush") {
+      const tpl = bossRushQueue[bossRushIndex % Math.max(1, bossRushQueue.length)] || BOSS_TEMPLATES[0];
+      currentEnemy = bindEnemyByName({
+        nick: tpl.name,
+        level: state.level + 2,
+        atk: Math.max(22, Math.round(pAtk * 0.92 * (1 + bossRushIndex * 0.06))),
+        intentSpeed: 0.35 + bossRushIndex * 0.02,
+        isBoss: true,
+        bossIdx: tpl.bossIdx
+      });
+    } else if (Math.random() < 0.25) {
+      const tpl = BOSS_TEMPLATES[Math.floor(Math.random() * BOSS_TEMPLATES.length)];
+      currentEnemy = bindEnemyByName({
+        nick: tpl.name,
+        level: state.level + 1,
+        atk: Math.max(20, Math.round(pAtk * 0.85 * Math.min(1.5, winScale))),
+        intentSpeed: 0.32,
+        isBoss: true,
+        bossIdx: tpl.bossIdx
+      });
+    } else {
+      const tpl = MOB_TEMPLATES[Math.floor(Math.random() * MOB_TEMPLATES.length)];
+      currentEnemy = bindEnemyByName({
+        nick: tpl.name,
+        level: state.level,
+        atk: Math.max(14, Math.round(pAtk * 0.68 * Math.min(1.4, winScale))),
+        intentSpeed: 0.27,
+        mobIdx: tpl.mobIdx
+      });
     }
 
-    if (hitStopTimer > 0) { hitStopTimer -= dt; renderPixelScene(t, 0); requestAnimationFrame(tick); return; }
-    if (floatingEmoji) { floatingEmoji.timer -= dt; if (floatingEmoji.timer <= 0) floatingEmoji = null; }
-    if (pixelCallout) { pixelCallout.timer -= dt; if (pixelCallout.timer <= 0) pixelCallout = null; }
+    // Баланс HP: враги живут ~6-12 ударов (боссы ощутимо дольше), скейлятся от уровня, побед и прокачки игрока
+    const basePool = Math.max(
+      180 + currentEnemy.level * 110,
+      Math.round(pAtk * (currentEnemy.isBoss ? 14 : 9.5)),
+      Math.round(pHp * (currentEnemy.isBoss ? 1.55 : 1.05))
+    );
+    enemyMaxHp = currentEnemy.isDummy
+      ? 999999
+      : Math.round(basePool * winScale * (currentEnemy.isShadowRaw ? 1.45 : (currentEnemy.isBoss ? 1.25 : 1)));
+    enemyHp = enemyMaxHp;
+    pickEnemyPattern();
+    updateUI();
+  }
 
-    if (battleActive && !isPaused) {
-      updateWeatherParticles();
-      if (jabCd > 0) jabCd = Math.max(0, jabCd - dt);
-      if (focusCd > 0) focusCd = Math.max(0, focusCd - dt);
-      if (guardCd > 0) guardCd = Math.max(0, guardCd - dt);
-      if (guardTimer > 0) guardTimer = Math.max(0, guardTimer - dt);
-      if (playerDash > 0) playerDash = Math.max(0, playerDash - dt * 4.5);
-      if (enemyDash > 0) enemyDash = Math.max(0, enemyDash - dt * 4.5);
-      if (hitFlashP > 0) hitFlashP = Math.max(0, hitFlashP - dt);
-      if (hitFlashE > 0) hitFlashE = Math.max(0, hitFlashE - dt);
-      if (playerAnimTimer > 0) { playerAnimTimer -= dt; if (playerAnimTimer <= 0) playerAnim = "idle"; }
-      if (enemyAnimTimer > 0) { enemyAnimTimer -= dt; if (enemyAnimTimer <= 0) enemyAnim = "idle"; }
-
-      if (bossRushPauseTimer > 0) {
-        bossRushPauseTimer -= dt;
-        if (bossRushPauseTimer <= 0) pickNextEnemy();
-      } else {
-        if (currentWeather.id === "storm") {
-          stormTimer += dt;
-          if (stormTimer >= 6) {
-            stormTimer = 0;
-            playerHp = Math.max(1, playerHp - Math.round(playerMaxHp * 0.1));
-            if (!currentEnemy.isDummy) enemyHp = Math.max(1, enemyHp - Math.round(enemyMaxHp * 0.1));
-            spawnLightningBranch(138, 0, 148, "#00f5ff");
-            spawnLightningBranch(342, 0, 148, "#00f5ff");
-            showPixelCallout("ГРОЗА!", "#00f5ff");
-          }
-        }
-        if (currentEnemy.isGolden) {
-          goldenEscapeTimer -= dt;
-          if (goldenEscapeTimer <= 0) { showPixelCallout("УБЕЖАЛ", "#ffe033"); pickNextEnemy(); }
-        }
-        if (currentEnemy.isMimic && mimicPendingAction) {
-          mimicReplayTimer -= dt;
-          if (mimicReplayTimer <= 0) {
-            enemyDash = 0.7;
-            const actDmg = Math.round(currentEnemy.atk * (mimicPendingAction === "overdrive" ? 1.8 : 0.8));
-            playerHp = Math.max(0, playerHp - actDmg);
-            spawnFloatingNumber(document.getElementById("playerBox"), `-${actDmg} (МИМИК)`, "#ff477e");
-            mimicPendingAction = null;
-            if (playerHp <= 0) { state.losses++; saveState(); showBattleOverlay("gameover"); }
-          }
-        }
-        if (enemyStunTimer > 0) {
-          enemyStunTimer = Math.max(0, enemyStunTimer - dt);
-          document.getElementById("enemyStateLabel").textContent = `ОГЛУШЁН (${enemyStunTimer.toFixed(1)}с)`;
-        } else {
-          const warnShift = currentWeather.id === "fog" ? 0.08 : 0;
-          enemyIntent += currentEnemy.intentSpeed * dt;
-          if (enemyIntent >= 0.65 - warnShift && !enemyWarning) {
-            enemyWarning = true;
-            document.getElementById("enemyIntentText").textContent = "⚠ ЗАМАХ! Бей для PERFECT или жми ЩИТ [3]!";
-          }
-          document.getElementById("enemyStateLabel").textContent = enemyWarning ? `ЗАМАХ (${enemyPattern.toUpperCase()})` : "Состояние: готов";
-          if (enemyIntent >= 1) { enemyIntent = 0; enemyWarning = false; enemyStrike(); }
-        }
-      }
+  function startOrResumeBattle() {
+    const overlay = document.getElementById("battleOverlayModal");
+    if (battleActive && isPaused) { isPaused = false; document.getElementById("pauseBtn").textContent = "⏸"; overlay.classList.remove("open"); return; }
+    // ФИКС: после поражения ИЛИ победы обязательно сбрасываем врага и HP
+    if (playerHp <= 0 || (!currentEnemy.isDummy && enemyHp <= 0)) {
+      playerMaxHp = calcMaxHp();
+      playerHp = playerMaxHp;
+      pickNextEnemy();
     }
+    runMaxCombo = 0; runPoints = 0; battleActive = true; isPaused = false;
+    ensureAudio(); if (state.musicEnabled) startMusic();
+    overlay.classList.remove("open");
+    addLog(`Бой начат против ${currentEnemy.nick}!`, "good");
+    updateUI();
+  }
 
-    document.getElementById("enemyIntentFill").style.width = `${Math.min(100, enemyIntent * 100)}%`;
-    document.getElementById("jabBtn").disabled = !battleActive || isPaused || jabCd > 0;
-    document.getElementById("focusBtn").disabled = !battleActive || isPaused || focusCd > 0;
-    document.getElementById("guardBtn").disabled = !battleActive || isPaused || (guardCd > 0 && guardTimer <= 0);
-    document.getElementById("guardBtn").classList.toggle("guard-active", guardTimer > 0);
-    document.getElementById("overdriveBtn").disabled = !battleActive || isPaused || charge < 100;
+  function recordMimicAction(act) {
+    if (!currentEnemy || !currentEnemy.isMimic) return;
+    mimicActionBuffer[mimicBufferIdx % mimicActionBuffer.length] = act;
+    mimicBufferIdx++; mimicPendingAction = act; mimicReplayTimer = 0.85;
+  }
 
-    renderPixelScene(t, (battleActive && !isPaused) ? dt : 0);
-    requestAnimationFrame(tick);
+  function dealDamageToEnemy(baseDmg, forceCrit, label, chargeGain, ptsBase, statusKind) {
+    const isCrit = forceCrit || Math.random() < getCritChance();
+    const dmg = Math.round(baseDmg * (isCrit && !forceCrit ? getCritMult() : 1));
+    playerDash = 0.72; playerAnim = isCrit ? "crit" : "jab"; playerAnimTimer = 0.24;
+    enemyAnim = "hurt"; enemyAnimTimer = 0.22; hitFlashE = 0.18; hitStopTimer = isCrit ? 0.05 : 0.02;
+    if (statusKind === "bloat") enemyBloatStacks = Math.min(5, enemyBloatStacks + 1);
+    if (statusKind === "bleed") enemyBleedStacks = Math.min(5, enemyBleedStacks + 1);
+    combo += 1; runMaxCombo = Math.max(runMaxCombo, combo); state.bestCombo = Math.max(state.bestCombo || 0, combo); state.daily.combo = Math.max(state.daily.combo || 0, combo);
+    if (combo >= 10) unlockAchievement("combo_10");
+    if (isCrit) unlockAchievement("weakspot_1");
+    charge = Math.min(100, charge + (chargeGain || 0));
+    const gainedPts = awardPoints(ptsBase || 10, isCrit ? 1.35 : 1);
+    runPoints += gainedPts; state.bestRunPoints = Math.max(state.bestRunPoints || 0, runPoints);
+    if (!currentEnemy.isDummy) enemyHp = Math.max(0, enemyHp - dmg);
+    playSfx(isCrit ? "crit" : "jab");
+    spawnParticles(0.71, 0.55, isCrit ? "#ffe033" : "#00f5ff", isCrit ? 22 : 12);
+    spawnShockwave(0.71, 0.55, isCrit ? "#ffe033" : "#7b61ff");
+    spawnFloatingNumber(document.getElementById("enemyBox"), `-${dmg}${isCrit ? "!" : ""}`, isCrit ? "var(--accent)" : "#fff");
+    addLog(`${label}: -${dmg} (+${gainedPts} pts)`, isCrit ? "crit" : "good");
+    if (tutActive && tutStep === 0) { tutHits++; if (tutHits >= 3) tutStep = 1; updateTutorialUI(); }
+    if (!currentEnemy.isDummy && enemyHp <= 0) {
+      state.wins += 1; unlockAchievement("first_win");
+      if (currentEnemy.isBoss) state.daily.boss += 1;
+      if (currentEnemy.isMimic) unlockAchievement("mimic_killer");
+      playSfx("win"); saveState(); syncLeaderboard();
+      if (gameMode === "bossrush") {
+        bossRushIndex++;
+        if (bossRushIndex >= 5) { bossRushCleared = true; localStorage.setItem("boss_rush_cleared", "1"); battleActive = false; showBattleOverlay("victory"); }
+        else { bossRushPauseTimer = 1.1; showPixelCallout("БОСС ПАЛ!", "#ffe033"); }
+      } else { battleActive = false; showBattleOverlay("victory"); }
+    }
+    updateUI();
+  }
+
+  function enemyStrike() {
+    enemyDash = 0.72; enemyAnim = "jab"; enemyAnimTimer = 0.25;
+    spawnSlashArc(138, 128, -1, "#ff477e");
+    if (guardTimer > 0) {
+      enemyStunTimer = 2.6; enemyIntent = 0; enemyWarning = false; clashFlash = 1.0;
+      charge = Math.min(100, charge + 30); unlockAchievement("parry_1"); state.daily.parry += 1; consecutiveParries++;
+      if (consecutiveParries >= 10) { invertTimer = 1.0; showToast("10 ПАРИРОВАНИЙ ПОДРЯД! Негатив!", "🌀"); }
+      if (tutActive && tutStep === 2) { tutStep = 3; updateTutorialUI(); }
+      playSfx("parry"); showPixelCallout("PARRY!", "#2ef29f"); spawnParticles(0.48, 0.55, "#2ef29f", 20);
+      spawnFloatingNumber(document.getElementById("enemyBox"), "СТАН!", "var(--accent)");
+      pickEnemyPattern(); updateUI(); return;
+    }
+    consecutiveParries = 0;
+    if (Math.random() < getEvaChance()) { playSfx("dodge"); showPixelCallout("УКЛОН!", "#00f5ff"); pickEnemyPattern(); updateUI(); return; }
+    const dmg = Math.round(currentEnemy.atk * (enemyPattern === "heavy" ? 1.4 : 1));
+    playerHp = Math.max(0, playerHp - dmg);
+    if (!activeMod.keepCombo) combo = 0;
+    hitFlashP = 0.25; playerAnim = "hurt"; playerAnimTimer = 0.24; playSfx("hurt");
+    spawnFloatingNumber(document.getElementById("playerBox"), `-${dmg}`, "var(--danger)");
+    addLog(`${currentEnemy.nick}: -${dmg} HP`, "bad");
+    if (playerHp <= 0) { state.losses++; battleActive = false; saveState(); showBattleOverlay("gameover"); }
+    pickEnemyPattern(); updateUI();
+  }
+
+  function useJab() {
+    const now = performance.now(); if (!battleActive || isPaused || jabCd > 0 || !validateInput(now)) return;
+    jabCd = 0.34; const d = getSkillDamages(); const isPerfect = enemyWarning && enemyStunTimer <= 0;
+    if (isPerfect) { enemyStunTimer = 1.4; enemyIntent = 0; enemyWarning = false; showPixelCallout("PERFECT!", "#00f5ff"); }
+    recordMimicAction("jab"); dealDamageToEnemy(isPerfect ? Math.round(d.jab * 1.5) : d.jab, false, isPerfect ? "PERFECT МЬЮИНГ" : "МЬЮИНГ", 18, 12, "bloat");
+  }
+  function useFocus() {
+    const now = performance.now(); if (!battleActive || isPaused || focusCd > 0 || !validateInput(now)) return;
+    focusCd = 0.65; const d = getSkillDamages(); const isPerfect = enemyWarning && enemyStunTimer <= 0;
+    if (isPerfect) { enemyStunTimer = 1.6; enemyIntent = 0; enemyWarning = false; showPixelCallout("PERFECT!", "#ffe033"); }
+    recordMimicAction("focus"); dealDamageToEnemy(isPerfect ? Math.round(d.focus * 1.45) : d.focus, true, "ХАНТЕР-АЙЗ", 24, 18, "bleed");
+  }
+  function useGuard() {
+    const now = performance.now(); if (!battleActive || isPaused || guardCd > 0 || !validateInput(now)) return;
+    guardTimer = 0.65; guardCd = 0.9; playSfx("guard"); showPixelCallout("МОГ-ЩИТ", "#2ef29f");
+    if (tutActive && tutStep === 1) { tutBlocks++; if (tutBlocks >= 2) tutStep = 2; updateTutorialUI(); }
+    recordMimicAction("guard"); updateUI();
+  }
+  function useOverdrive() {
+    const now = performance.now(); if (!battleActive || isPaused || charge < 100 || !validateInput(now)) return;
+    charge = 0; playSfx("overdrive"); showPixelCallout("OVERDRIVE!", "#ffe033");
+    const d = getSkillDamages(); recordMimicAction("overdrive"); dealDamageToEnemy(d.overdriveCrit, true, "OVERDRIVE", 0, 45, "bloat");
+  }
+  function upgradeStat(key) {
+    if (!state.stats || !(key in state.stats)) return;
+    if (key === "crit" && state.stats.crit >= CRIT_MAX_LVL) return;
+    if (key === "eva" && state.stats.eva >= EVA_MAX_LVL) return;
+    const cost = getUpgradeCost(state.stats[key]); if (state.sp < cost) return;
+    state.sp -= cost; state.stats[key] += 1;
+    if (key === "hp") { const prevMax = playerMaxHp; playerMaxHp = calcMaxHp(); playerHp = Math.min(playerMaxHp, playerHp + Math.max(0, playerMaxHp - prevMax)); }
+    playSfx("click"); saveState(); updateUI();
   }
 
   document.getElementById("jabBtn").onclick = useJab;
@@ -2571,6 +1912,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     document.getElementById("statsTableContent").innerHTML = `
       <div class="stats-row"><span>Макс. HP</span><strong>${playerMaxHp}</strong></div>
       <div class="stats-row"><span>ATK</span><strong>${getAtkPower()}</strong></div>
+      <div class="stats-row"><span>CRIT шанс / множ.</span><strong>${Math.round(getCritChance()*100)}% / x${getCritMult().toFixed(2)}</strong></div>
+      <div class="stats-row"><span>EVA (кап 60%)</span><strong>${Math.round(getEvaChance()*100)}%</strong></div>
       <div class="stats-row"><span>МЬЮИНГ / ХАНТЕР</span><span class="ok">${d.jab} / ${d.focus}</span></div>
       <div class="stats-row"><span>OVERDRIVE</span><span class="ok">${d.overdriveCrit}</span></div>`;
     statsModal.classList.add("open");
@@ -2599,13 +1942,92 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     saveState();
   };
 
+  let lastFrame = performance.now();
+  function tick(now) {
+    const dt = Math.min(0.05, (now - lastFrame) / 1000); lastFrame = now; const t = now / 1000;
+    renderSideBg(t, dt);
+
+    if (invertTimer > 0) { invertTimer -= dt; document.getElementById("arenaCard").classList.toggle("easter-invert", invertTimer > 0); }
+    if (hitStopTimer > 0) { hitStopTimer -= dt; renderPixelScene(t, 0); requestAnimationFrame(tick); return; }
+    if (floatingEmoji) { floatingEmoji.timer -= dt; if (floatingEmoji.timer <= 0) floatingEmoji = null; }
+    if (pixelCallout) { pixelCallout.timer -= dt; if (pixelCallout.timer <= 0) pixelCallout = null; }
+
+    if (battleActive && !isPaused) {
+      updateWeatherParticles();
+      if (jabCd > 0) jabCd = Math.max(0, jabCd - dt);
+      if (focusCd > 0) focusCd = Math.max(0, focusCd - dt);
+      if (guardCd > 0) guardCd = Math.max(0, guardCd - dt);
+      if (guardTimer > 0) guardTimer = Math.max(0, guardTimer - dt);
+      if (playerDash > 0) playerDash = Math.max(0, playerDash - dt * 4.5);
+      if (enemyDash > 0) enemyDash = Math.max(0, enemyDash - dt * 4.5);
+      if (hitFlashP > 0) hitFlashP = Math.max(0, hitFlashP - dt);
+      if (hitFlashE > 0) hitFlashE = Math.max(0, hitFlashE - dt);
+      if (playerAnimTimer > 0) { playerAnimTimer -= dt; if (playerAnimTimer <= 0) playerAnim = "idle"; }
+      if (enemyAnimTimer > 0) { enemyAnimTimer -= dt; if (enemyAnimTimer <= 0) enemyAnim = "idle"; }
+
+      if (bossRushPauseTimer > 0) {
+        bossRushPauseTimer -= dt;
+        if (bossRushPauseTimer <= 0) pickNextEnemy();
+      } else {
+        if (currentWeather.id === "storm") {
+          stormTimer += dt;
+          if (stormTimer >= 6) {
+            stormTimer = 0;
+            playerHp = Math.max(1, playerHp - Math.round(playerMaxHp * 0.1));
+            if (!currentEnemy.isDummy) enemyHp = Math.max(1, enemyHp - Math.round(enemyMaxHp * 0.1));
+            spawnLightningBranch(138, 0, 148, "#00f5ff"); spawnLightningBranch(342, 0, 148, "#00f5ff");
+            showPixelCallout("ГРОЗА!", "#00f5ff");
+          }
+        }
+        if (currentEnemy.isGolden) { goldenEscapeTimer -= dt; if (goldenEscapeTimer <= 0) { showPixelCallout("УБЕЖАЛ", "#ffe033"); pickNextEnemy(); } }
+        if (currentEnemy.isMimic && mimicPendingAction) {
+          mimicReplayTimer -= dt;
+          if (mimicReplayTimer <= 0) {
+            enemyDash = 0.7; enemyAnim = "jab"; enemyAnimTimer = 0.3;
+            const actDmg = Math.round(currentEnemy.atk * (mimicPendingAction === "overdrive" ? 1.8 : 0.8));
+            playerHp = Math.max(0, playerHp - actDmg);
+            spawnFloatingNumber(document.getElementById("playerBox"), `-${actDmg} (МИМИК)`, "#ff477e");
+            mimicPendingAction = null;
+            if (playerHp <= 0) { state.losses++; saveState(); showBattleOverlay("gameover"); }
+          }
+        }
+        if (enemyStunTimer > 0) {
+          enemyStunTimer = Math.max(0, enemyStunTimer - dt);
+          document.getElementById("enemyStateLabel").textContent = `ОГЛУШЁН (${enemyStunTimer.toFixed(1)}с)`;
+        } else {
+          const warnShift = currentWeather.id === "fog" ? 0.08 : 0;
+          enemyIntent += currentEnemy.intentSpeed * dt;
+          if (enemyIntent >= 0.65 - warnShift && !enemyWarning) {
+            enemyWarning = true;
+            document.getElementById("enemyIntentText").textContent = "⚠ ЗАМАХ! Бей для PERFECT или жми ЩИТ [3]!";
+          }
+          document.getElementById("enemyStateLabel").textContent = enemyWarning ? `ЗАМАХ (${enemyPattern.toUpperCase()})` : "Состояние: готов";
+          if (enemyIntent >= 1) { enemyIntent = 0; enemyWarning = false; enemyStrike(); }
+        }
+      }
+    }
+
+    document.getElementById("enemyIntentFill").style.width = `${Math.min(100, enemyIntent * 100)}%`;
+    document.getElementById("jabBtn").disabled = !battleActive || isPaused || jabCd > 0;
+    document.getElementById("focusBtn").disabled = !battleActive || isPaused || focusCd > 0;
+    document.getElementById("guardBtn").disabled = !battleActive || isPaused || (guardCd > 0 && guardTimer <= 0);
+    document.getElementById("guardBtn").classList.toggle("guard-active", guardTimer > 0);
+    document.getElementById("overdriveBtn").disabled = !battleActive || isPaused || charge < 100;
+
+    renderPixelScene(t, (battleActive && !isPaused) ? dt : 0);
+    requestAnimationFrame(tick);
+  }
+
+  pickNextEnemy();
   playerMaxHp = calcMaxHp(); playerHp = playerMaxHp;
   renderAchievements();
   updateTutorialUI();
   updateUI();
-  syncLeaderboard(true).then(() => { pickNextEnemy(); showBattleOverlay("ready"); });
+  updateSpriteDiagTag();
+  showBattleOverlay("ready");
+  syncLeaderboard(true);
   requestAnimationFrame(tick);
 })();
 </script>
-
-</body></html>
+</body>
+</html>
