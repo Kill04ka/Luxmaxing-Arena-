@@ -209,7 +209,7 @@
   .arena > * { position: relative; z-index: 2; }
 
   .pixel-stage-wrap {
-    position: relative; width: 100%; height: 245px; border-radius: 6px;
+    position: relative; width: 100%; height: clamp(225px, 64vw, 270px); aspect-ratio: auto; border-radius: 6px;
     border: 3px solid var(--accent-2); border-bottom: 5px solid #060312;
     overflow: hidden; background: #09051a; margin-bottom: 10px;
     box-shadow: 0 0 0 2px #09051a, 0 8px 24px rgba(0, 245, 255, 0.18), 0 6px 0 rgba(0,0,0,0.55);
@@ -638,20 +638,11 @@
     { x: 0.158, y: 0.670, w: 0.840, h: 0.328 }
   ];
 
-  const FIGHTER_COLS = [
-    { x: 0.052, w: 0.144 },
-    { x: 0.192, w: 0.168 },
-    { x: 0.360, w: 0.176 },
-    { x: 0.534, w: 0.152 },
-    { x: 0.688, w: 0.160 },
-    { x: 0.848, w: 0.148 }
-  ];
+  // Clean fighter atlas: 6 equal columns x 2 rows (Adam / Eva).
+  const FIGHTER_COLS = Array.from({ length: 6 }, (_, i) => ({ x: i / 6, w: 1 / 6 }));
   const FIGHTER_ROWS = {
-    adam:   { y: 0.050, h: 0.138 },
-    eva:    { y: 0.222, h: 0.134 },
-    mogger: { y: 0.392, h: 0.140 },
-    beast:  { y: 0.572, h: 0.136 },
-    golden: { y: 0.746, h: 0.136 }
+    adam: { y: 0, h: 0.5 },
+    eva:  { y: 0.5, h: 0.5 }
   };
 
   const MOB_TEMPLATES = [
@@ -664,29 +655,47 @@
     { name: "Нёрд-Дрон",      mobIdx: 6, type: "cyber" }
   ];
 
+
+  // Enemy atlas coordinates are measured against the original 1344x756 sheet.
+  // Mob row crops start above the horns/heads and stop before the Idle/Attack captions.
+  // Enemy sprites are bottom-aligned to the shared floor anchor; captions are never scaled into the sprite.
+  const enemyCell = (x, y, w, h) => ({
+    x: x / 1344, y: y / 756, w: w / 1344, h: h / 756
+  });
+
   const MOB_FRAMES = [
-    // 0: Кортизол-Голем
-    [ { x: 0.004, y: 0.088, w: 0.044, h: 0.132 }, { x: 0.050, y: 0.088, w: 0.046, h: 0.132 }, { x: 0.098, y: 0.088, w: 0.042, h: 0.132 } ],
-    // 1: Блоат-Зверь
-    [ { x: 0.146, y: 0.088, w: 0.046, h: 0.132 }, { x: 0.196, y: 0.088, w: 0.048, h: 0.132 }, { x: 0.248, y: 0.088, w: 0.040, h: 0.132 } ],
-    // 2: Фрауд-Мех
-    [ { x: 0.296, y: 0.088, w: 0.036, h: 0.132 }, { x: 0.336, y: 0.088, w: 0.046, h: 0.132 }, { x: 0.386, y: 0.088, w: 0.036, h: 0.132 } ],
-    // 3: Токсик-Гоблин (исправлены координаты, чтобы не цеплялся Фрауд-Мех)
-    [ { x: 0.432, y: 0.102, w: 0.034, h: 0.118 }, { x: 0.470, y: 0.102, w: 0.040, h: 0.118 }, { x: 0.514, y: 0.102, w: 0.034, h: 0.118 } ],
-    // 4: Скуф-Бот
-    [ { x: 0.556, y: 0.088, w: 0.038, h: 0.132 }, { x: 0.598, y: 0.088, w: 0.048, h: 0.132 }, { x: 0.650, y: 0.088, w: 0.042, h: 0.132 } ],
-    // 5: Коуп-Кибер
-    [ { x: 0.698, y: 0.088, w: 0.036, h: 0.132 }, { x: 0.736, y: 0.088, w: 0.040, h: 0.132 }, { x: 0.780, y: 0.088, w: 0.038, h: 0.132 } ],
-    // 6: Нёрд-Дрон
-    [ { x: 0.826, y: 0.092, w: 0.068, h: 0.122 }, { x: 0.898, y: 0.092, w: 0.094, h: 0.122 }, { x: 0.898, y: 0.092, w: 0.094, h: 0.122 } ]
+    // 0 Кортизол-Голем
+    [enemyCell(12, 34, 82, 114), enemyCell(88, 34, 82, 114), enemyCell(160, 34, 78, 114)],
+    // 1 Блоат-Зверь
+    [enemyCell(232, 34, 82, 114), enemyCell(306, 34, 82, 114), enemyCell(376, 34, 76, 114)],
+    // 2 Фрауд-Мех
+    [enemyCell(448, 34, 66, 114), enemyCell(503, 34, 88, 114), enemyCell(581, 34, 66, 114)],
+    // 3 Токсик-Гоблин
+    [enemyCell(647, 34, 60, 114), enemyCell(694, 34, 68, 114), enemyCell(753, 34, 64, 114)],
+    // 4 Скуф-Бот
+    [enemyCell(810, 34, 76, 114), enemyCell(876, 34, 76, 114), enemyCell(941, 34, 72, 114)],
+    // 5 Коуп-Кибер
+    [enemyCell(1008, 34, 64, 114), enemyCell(1060, 34, 70, 114), enemyCell(1122, 34, 72, 114)],
+    // 6 Нёрд-Дрон — two source poses; reuse the attack pose for the hit state.
+    [enemyCell(1199, 34, 68, 114), enemyCell(1254, 34, 84, 114), enemyCell(1254, 34, 84, 114)]
   ];
 
   const SPECIAL_FRAMES = {
-    golden:    [ { x: 0.004, y: 0.316, w: 0.058, h: 0.146 }, { x: 0.062, y: 0.316, w: 0.060, h: 0.146 }, { x: 0.122, y: 0.316, w: 0.068, h: 0.146 } ],
-    mimic:     [ { x: 0.198, y: 0.324, w: 0.056, h: 0.138 }, { x: 0.252, y: 0.324, w: 0.060, h: 0.138 }, { x: 0.308, y: 0.324, w: 0.064, h: 0.138 } ],
-    dummy:     [ { x: 0.372, y: 0.326, w: 0.046, h: 0.136 }, { x: 0.420, y: 0.326, w: 0.050, h: 0.136 }, { x: 0.470, y: 0.326, w: 0.058, h: 0.136 } ],
-    shadowRaw: [ { x: 0.544, y: 0.316, w: 0.068, h: 0.148 }, { x: 0.614, y: 0.316, w: 0.074, h: 0.148 }, { x: 0.690, y: 0.316, w: 0.078, h: 0.148 } ],
-    beast:     [ { x: 0.774, y: 0.322, w: 0.068, h: 0.140 }, { x: 0.844, y: 0.322, w: 0.076, h: 0.140 }, { x: 0.922, y: 0.322, w: 0.074, h: 0.140 } ]
+    golden: [
+      enemyCell(12, 244, 82, 112), enemyCell(94, 244, 82, 112), enemyCell(164, 244, 104, 112)
+    ],
+    mimic: [
+      enemyCell(293, 244, 60, 112), enemyCell(355, 244, 82, 112), enemyCell(435, 244, 92, 112)
+    ],
+    dummy: [
+      enemyCell(549, 244, 62, 112), enemyCell(616, 244, 70, 112), enemyCell(689, 244, 76, 112)
+    ],
+    shadowRaw: [
+      enemyCell(783, 244, 72, 112), enemyCell(853, 244, 90, 112), enemyCell(941, 244, 86, 112)
+    ],
+    beast: [
+      enemyCell(1044, 244, 88, 112), enemyCell(1126, 244, 112, 112), enemyCell(1229, 244, 110, 112)
+    ]
   };
 
   const BOSS_TEMPLATES = [
@@ -703,17 +712,18 @@
   ];
 
   const BOSS_FRAMES = [
-    [ { x: 0.004, y: 0.564, w: 0.048, h: 0.138 }, { x: 0.056, y: 0.564, w: 0.056, h: 0.138 }, { x: 0.178, y: 0.564, w: 0.048, h: 0.138 } ],
-    [ { x: 0.242, y: 0.570, w: 0.076, h: 0.132 }, { x: 0.324, y: 0.570, w: 0.080, h: 0.132 }, { x: 0.410, y: 0.570, w: 0.084, h: 0.132 } ],
-    [ { x: 0.506, y: 0.570, w: 0.070, h: 0.132 }, { x: 0.582, y: 0.570, w: 0.076, h: 0.132 }, { x: 0.666, y: 0.570, w: 0.074, h: 0.132 } ],
-    [ { x: 0.758, y: 0.565, w: 0.064, h: 0.138 }, { x: 0.826, y: 0.565, w: 0.072, h: 0.138 }, { x: 0.908, y: 0.565, w: 0.080, h: 0.138 } ],
-    [ { x: 0.004, y: 0.810, w: 0.056, h: 0.148 }, { x: 0.062, y: 0.810, w: 0.062, h: 0.148 }, { x: 0.128, y: 0.810, w: 0.062, h: 0.148 } ],
-    [ { x: 0.196, y: 0.810, w: 0.048, h: 0.148 }, { x: 0.246, y: 0.810, w: 0.054, h: 0.148 }, { x: 0.302, y: 0.810, w: 0.054, h: 0.148 } ],
-    [ { x: 0.356, y: 0.810, w: 0.052, h: 0.148 }, { x: 0.410, y: 0.810, w: 0.058, h: 0.148 }, { x: 0.468, y: 0.810, w: 0.058, h: 0.148 } ],
-    [ { x: 0.528, y: 0.814, w: 0.052, h: 0.142 }, { x: 0.582, y: 0.814, w: 0.056, h: 0.142 }, { x: 0.638, y: 0.814, w: 0.050, h: 0.142 } ],
-    [ { x: 0.693, y: 0.810, w: 0.048, h: 0.148 }, { x: 0.742, y: 0.810, w: 0.050, h: 0.148 }, { x: 0.793, y: 0.810, w: 0.050, h: 0.148 } ],
-    [ { x: 0.848, y: 0.814, w: 0.046, h: 0.142 }, { x: 0.898, y: 0.814, w: 0.048, h: 0.142 }, { x: 0.948, y: 0.814, w: 0.046, h: 0.142 } ]
+    [enemyCell(18, 426, 74, 116), enemyCell(89, 426, 82, 116), enemyCell(161, 426, 88, 116)],
+    [enemyCell(344, 426, 106, 116), enemyCell(446, 426, 120, 116), enemyCell(555, 426, 112, 116)],
+    [enemyCell(680, 426, 80, 116), enemyCell(758, 426, 88, 116), enemyCell(834, 426, 82, 116)],
+    [enemyCell(1023, 426, 58, 116), enemyCell(1080, 426, 82, 116), enemyCell(1163, 426, 84, 116)],
+    [enemyCell(12, 612, 78, 116), enemyCell(86, 612, 88, 116), enemyCell(158, 612, 108, 116)],
+    [enemyCell(265, 612, 78, 116), enemyCell(338, 612, 72, 116), enemyCell(397, 612, 96, 116)],
+    [enemyCell(496, 612, 64, 116), enemyCell(556, 612, 72, 116), enemyCell(615, 612, 84, 116)],
+    [enemyCell(696, 612, 80, 116), enemyCell(764, 612, 82, 116), enemyCell(832, 612, 86, 116)],
+    [enemyCell(919, 612, 72, 116), enemyCell(984, 612, 76, 116), enemyCell(1049, 612, 80, 116)],
+    [enemyCell(1125, 612, 72, 116), enemyCell(1189, 612, 72, 116), enemyCell(1253, 612, 84, 116)]
   ];
+
 
   const ARENA_NAMES = ["Неон-Улица", "Подземелье МК", "Золотой Додзё"];
   const HIT_FX_NAMES = ["Искры", "Молнии", "Пламя"];
@@ -785,9 +795,9 @@
   })();
 
   const SPRITE_FILES = {
-    fighters: "1000128668.png",
+    fighters: "fighters_custom.png?v=4",
     fx:       "1000128670.png",
-    enemies:  "1000128672.png",
+    enemies:  "1000128672.png?v=6",
     bgs:      "1000128519.jpg"
   };
   const SPRITES = {};
@@ -948,6 +958,8 @@
       };
       const pts = Math.max(0, Math.floor(Number(merged.points) || 0));
       merged.points = pts; merged.level = calcLevelByPoints(pts);
+      merged.look.hairStyle = Math.max(0, Math.min(2, Number(merged.look.hairStyle) || 0));
+      merged.look.modelId = Math.max(0, Math.min(9, Number(merged.look.modelId) || 0));
       securePoints = merged.points;
       if (!Array.isArray(merged.achievements)) merged.achievements = [];
       return merged;
@@ -1166,25 +1178,170 @@
   const canvas = document.getElementById("pixelCanvas");
   const ctx = canvas.getContext("2d", { alpha: false });
   ctx.imageSmoothingEnabled = false;
+  ctx.imageSmoothingQuality = "low";
   function pRect(x, y, w, h, c) { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); }
 
-  function drawNormRect(key, rect, dx, dy, dw, dh, facing = 1, blendMode = "source-over", alpha = 1) {
-    if (!spriteReady(key) || !rect) return false;
-    const im = SPRITES[key];
-    const padX = Math.max(1, Math.round(rect.w * im.naturalWidth * 0.012));
-    const padY = Math.max(1, Math.round(rect.h * im.naturalHeight * 0.012));
-    const sx = Math.max(0, Math.min(im.naturalWidth - 2, Math.round(rect.x * im.naturalWidth) + padX));
-    const sy = Math.max(0, Math.min(im.naturalHeight - 2, Math.round(rect.y * im.naturalHeight) + padY));
-    const sw = Math.max(1, Math.min(im.naturalWidth - sx, Math.round(rect.w * im.naturalWidth) - padX * 2));
-    const sh = Math.max(1, Math.min(im.naturalHeight - sy, Math.round(rect.h * im.naturalHeight) - padY * 2));
+  const spriteCropCache = new WeakMap();
+  function getSpriteContentBounds(im, rect) {
+    if (!im || !rect) return null;
+    let cache = spriteCropCache.get(im);
+    if (!cache) {
+      const w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
+      if (!w || !h) return null;
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      const cctx = c.getContext("2d", { willReadFrequently: true }); cctx.drawImage(im, 0, 0);
+      let pixels; try { pixels = cctx.getImageData(0, 0, w, h).data; } catch (_) { return null; }
+      cache = { w, h, pixels, rects: new Map() }; spriteCropCache.set(im, cache);
+    }
+    const id = [rect.x, rect.y, rect.w, rect.h].join(":");
+    if (cache.rects.has(id)) return cache.rects.get(id);
+    const { w, h, pixels } = cache;
+    const x0 = Math.max(0, Math.floor(rect.x * w)), y0 = Math.max(0, Math.floor(rect.y * h));
+    const x1 = Math.min(w, Math.ceil((rect.x + rect.w) * w)), y1 = Math.min(h, Math.ceil((rect.y + rect.h) * h));
+    let minX = x1, minY = y1, maxX = x0 - 1, maxY = y0 - 1;
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+      if (pixels[(y * w + x) * 4 + 3] > 10) { if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; }
+    }
+    if (maxX < minX || maxY < minY) { minX = x0; minY = y0; maxX = x1 - 1; maxY = y1 - 1; }
+    const pad = 2;
+    const crop = { sx: Math.max(x0, minX - pad), sy: Math.max(y0, minY - pad), sw: Math.min(x1, maxX + pad + 1) - Math.max(x0, minX - pad), sh: Math.min(y1, maxY + pad + 1) - Math.max(y0, minY - pad) };
+    cache.rects.set(id, crop); return crop;
+  }
+
+  function drawNormRect(key, rect, dx, dy, dw, dh, facing = 1, blendMode = "source-over", alpha = 1, imageOverride = null) {
+    if ((!imageOverride && !spriteReady(key)) || !rect) return false;
+    const im = imageOverride || SPRITES[key];
+    const crop = getSpriteContentBounds(im, rect);
+    if (!crop) return false;
     ctx.save();
     ctx.globalAlpha = alpha;
     ctx.globalCompositeOperation = blendMode;
     ctx.translate(Math.round(dx), Math.round(dy));
     ctx.scale(facing, 1);
-    ctx.drawImage(im, sx, sy, sw, sh, Math.round(-dw / 2), Math.round(-dh), Math.round(dw), Math.round(dh));
+    ctx.drawImage(im, crop.sx, crop.sy, crop.sw, crop.sh, Math.round(-dw / 2), Math.round(-dh), Math.round(dw), Math.round(dh));
     ctx.restore();
     return true;
+  }
+
+  const fighterTintCache = new Map();
+  function hexRgb(hex) {
+    const raw = String(hex || '#ffffff').replace('#', '').trim();
+    const full = raw.length === 3 ? raw.split('').map(x => x + x).join('') : raw;
+    const n = parseInt(full, 16);
+    return Number.isFinite(n) ? [(n >> 16) & 255, (n >> 8) & 255, n & 255] : [255,255,255];
+  }
+  function rgbToHsv(r, g, b) {
+    r/=255; g/=255; b/=255;
+    const max=Math.max(r,g,b), min=Math.min(r,g,b), d=max-min;
+    let h=0;
+    if (d) {
+      if (max===r) h=((g-b)/d)%6;
+      else if (max===g) h=(b-r)/d+2;
+      else h=(r-g)/d+4;
+      h*=60; if(h<0) h+=360;
+    }
+    return [h, max===0?0:d/max, max];
+  }
+  function hsvToRgb(h, s, v) {
+    const c=v*s, x=c*(1-Math.abs((h/60)%2-1)), m=v-c;
+    let r=0,g=0,b=0;
+    if(h<60){r=c;g=x;} else if(h<120){r=x;g=c;} else if(h<180){g=c;b=x;}
+    else if(h<240){g=x;b=c;} else if(h<300){r=x;b=c;} else {r=c;b=x;}
+    return [Math.round((r+m)*255),Math.round((g+m)*255),Math.round((b+m)*255)];
+  }
+  function getTintedFighterAtlas(look) {
+    const key = [look.skin, look.hair, look.outfit].join('|');
+    if (fighterTintCache.has(key)) return fighterTintCache.get(key);
+    const src = SPRITES.fighters;
+    if (!spriteReady('fighters')) return src;
+    const w=src.naturalWidth, h=src.naturalHeight;
+    const c=document.createElement('canvas'); c.width=w; c.height=h;
+    const cctx=c.getContext('2d',{willReadFrequently:true}); cctx.drawImage(src,0,0);
+    const frame=cctx.getImageData(0,0,w,h), d=frame.data;
+    const skin=hexRgb(look.skin), hair=hexRgb(look.hair), outfit=hexRgb(look.outfit);
+    const cellH=h/2, rowBytes=w*4;
+    for(let y=0;y<h;y++){
+      const rowBase=(Math.floor(y/cellH))*cellH, ny=(y-rowBase)/cellH, row=y*rowBytes;
+      for(let x=0;x<w;x++){
+        const i=row+x*4, a=d[i+3]; if(a<32) continue;
+        const r=d[i],g=d[i+1],b=d[i+2]; let target=null;
+        // Sampled palette ranges from the supplied sprite art; preserve dark outlines.
+        if(ny>0.20 && ny<0.78 && r>g*1.10 && g>b*1.12 && r>105 && g>48) target=skin;
+        else if(ny<0.40 && b>r*1.20 && b>g*0.86 && r<88 && g<120) target=hair;
+        else if(ny>0.34 && ((b>r*1.18 && b>g*0.88 && r<130) || (g>r*1.18 && b>r*1.08 && g>75) || (r>b*1.18 && r>g*1.08 && b>55))) target=outfit;
+        if(!target) continue;
+        const lum=(r*0.299+g*0.587+b*0.114)/160;
+        const k=Math.max(0.28,Math.min(1.45,lum));
+        d[i]=Math.min(255,target[0]*k); d[i+1]=Math.min(255,target[1]*k); d[i+2]=Math.min(255,target[2]*k);
+      }
+    }
+    cctx.putImageData(frame,0,0);
+    if(fighterTintCache.size>24) fighterTintCache.clear();
+    fighterTintCache.set(key,c); return c;
+  }
+  function shadeHex(hex, factor=0.62) {
+    return hexRgb(hex).map(v=>Math.max(0,Math.min(255,Math.round(v*factor)))).reduce((a,v)=>a+v.toString(16).padStart(2,'0'),'#');
+  }
+  function drawFighterBackCustomization(x,y,look,gender,dw,dh) {
+    const sx=dw/100, sy=dh/112, model=Number(look.modelId)||0;
+    ctx.save(); ctx.translate(x-dw/2,y-dh); ctx.scale(sx,sy);
+    const poly=(pts,fill,stroke='#090611',lw=2)=>{ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.lineWidth=lw;ctx.strokeStyle=stroke;ctx.stroke();};
+    const dark=shadeHex(look.outfit||'#7b61ff',0.55), light=look.outfit||'#7b61ff', hair=look.hair||'#2b1d14';
+    // Long hairstyle and large accessories are placed BEHIND the body.
+    if(Number(look.hairStyle)===2){
+      poly([[38,13],[30,19],[25,35],[27,54],[33,68],[38,49],[39,28]],hair);
+      poly([[62,13],[70,19],[75,35],[73,54],[67,68],[62,49],[61,28]],hair);
+    }
+    if(model===4){ // Mage: open side panels, not a full-body overlay.
+      poly([[32,34],[21,39],[7,91],[19,102],[38,75],[43,46]],dark);
+      poly([[68,34],[79,39],[93,91],[81,102],[62,75],[57,46]],dark);
+      ctx.strokeStyle='#ffe033';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(12,91);ctx.lineTo(20,98);ctx.lineTo(36,73);ctx.moveTo(88,91);ctx.lineTo(80,98);ctx.lineTo(64,73);ctx.stroke();
+    }
+    if(model===7){ // Valkyrie wings.
+      poly([[27,43],[10,27],[4,32],[12,48],[4,53],[15,65],[27,59]],'#c9eaff','#4aa9ff');
+      poly([[73,43],[90,27],[96,32],[88,48],[96,53],[85,65],[73,59]],'#c9eaff','#4aa9ff');
+      ctx.strokeStyle='#ffffff';ctx.globalAlpha=.8;ctx.lineWidth=1.5;
+      for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(12+i*3,39+i*4);ctx.lineTo(24,51+i*2);ctx.moveTo(88-i*3,39+i*4);ctx.lineTo(76,51+i*2);ctx.stroke();}
+      ctx.globalAlpha=1;
+    }
+    if(model===9){ctx.strokeStyle='#ffe033';ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(50,8,19,4,0,Math.PI,Math.PI*2);ctx.stroke();}
+    ctx.restore();
+  }
+  function drawFighterFrontCustomization(x,y,look,gender,dw,dh) {
+    const sx=dw/100, sy=dh/112, model=Number(look.modelId)||0;
+    ctx.save();ctx.translate(x-dw/2,y-dh);ctx.scale(sx,sy);
+    const poly=(pts,fill,stroke='#090611',lw=2)=>{ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.lineWidth=lw;ctx.strokeStyle=stroke;ctx.stroke();};
+    const gold='#ffe033',cyan='#00eaff',dark='#17152d',accent=look.outfit||'#7b61ff',hair=look.hair||'#2b1d14';
+    // Small hairstyle variations stay near the head instead of masking the face/body.
+    if(Number(look.hairStyle)===1){poly([[36,16],[40,8],[48,5],[59,9],[65,17],[56,14],[49,12],[42,16]],hair);}
+    if(Number(look.hairStyle)===2){poly([[39,13],[46,5],[55,5],[63,14],[56,12],[49,15]],hair);}
+    switch(model){
+      case 1: // GigaChad shoulder armor.
+        poly([[21,34],[34,29],[42,39],[35,47],[23,44]],'#adb8cc','#353b55');
+        poly([[79,34],[66,29],[58,39],[65,47],[77,44]],'#adb8cc','#353b55');break;
+      case 2: // Cyber visor.
+        poly([[38,18],[62,18],[64,25],[36,25]],'#07384d',cyan,2);ctx.fillStyle='#bfffff';ctx.fillRect(43,20,14,2);break;
+      case 3: // Ninja mask and scarf.
+        poly([[37,22],[63,22],[61,30],[39,30]],dark,cyan,1.5);poly([[30,39],[12,48],[25,55],[39,48]],'#b72d58');break;
+      case 4: // Mage: visible narrow robe panels over the sides; torso stays readable.
+        poly([[25,40],[35,44],[33,83],[28,103],[20,94],[23,65]],shadeHex(accent,0.72),gold,1.5);
+        poly([[75,40],[65,44],[67,83],[72,103],[80,94],[77,65]],shadeHex(accent,0.72),gold,1.5);
+        ctx.strokeStyle=gold;ctx.lineWidth=2;ctx.beginPath();ctx.arc(50,54,6,0,Math.PI*2);ctx.stroke();ctx.fillStyle=gold;ctx.fillRect(49,49,2,10);break;
+      case 5: // Boxer gloves.
+        poly([[13,48],[24,46],[27,56],[17,60]],'#d94b42','#7a211e');poly([[73,46],[84,48],[80,60],[70,56]],'#d94b42','#7a211e');break;
+      case 6: // Aristocrat collar and monocle.
+        poly([[36,35],[49,45],[44,54],[34,43]],'#eee5cd','#5f4931');poly([[64,35],[51,45],[56,54],[66,43]],'#eee5cd','#5f4931');
+        ctx.strokeStyle=gold;ctx.lineWidth=2;ctx.beginPath();ctx.arc(61,22,5,0,Math.PI*2);ctx.stroke();break;
+      case 7: // Valkyrie circlet; wings are behind.
+        ctx.strokeStyle=gold;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(50,14,15,Math.PI,Math.PI*2);ctx.stroke();ctx.fillStyle=gold;ctx.fillRect(48,0,4,5);break;
+      case 8: // Punk spikes.
+        for(let i=0;i<5;i++)poly([[38+i*6,16],[40+i*6,4-(i%2)*2],[45+i*6,17]],i%2?'#ee375e':hair);
+        break;
+      case 9: // Phantom horns and bright eye slit.
+        poly([[38,15],[29,2],[34,22]],'#6d4aff','#c6a6ff');poly([[62,15],[71,2],[66,22]],'#6d4aff','#c6a6ff');
+        ctx.fillStyle='#c6a6ff';ctx.fillRect(41,24,18,2);break;
+    }
+    ctx.restore();
   }
 
   function drawBgSprite(stageIdx, floorY) {
@@ -1273,25 +1430,46 @@
     ctx.fillStyle = "rgba(0,0,0,0.62)";
     ctx.beginPath(); ctx.ellipse(charX, footY + 1, (ctxSprite.placement && ctxSprite.placement.shadowW) || 32, (ctxSprite.placement && ctxSprite.placement.shadowH) || 7, 0, 0, Math.PI * 2); ctx.fill();
 
-    const auraC = look.aura || "#00f5ff";
-    const auraPulse = 0.24 + Math.sin(t * 8) * 0.08 + (charge >= 80 ? 0.16 : 0);
+    // Aura follows the sprite's actual feet. Draw only an OUTER energy contour:
+    // no filled ellipse behind the torso, so the glow cannot look trapped inside
+    // the fighter. The selected hex colour is read on every frame (no stale cache).
+    const auraC = /^#[0-9a-f]{6}$/i.test(look.aura || "") ? look.aura : "#00f5ff";
+    const auraPulse = 0.72 + Math.sin(t * 8) * 0.10 + (charge >= 80 ? 0.10 : 0);
+    const auraY = footY - 56;
     ctx.save();
-    ctx.globalCompositeOperation = "screen";
-    ctx.globalAlpha = Math.min(0.65, auraPulse);
-    const auraGrad = ctx.createRadialGradient(charX, footY - 52, 6, charX, footY - 52, 54);
-    auraGrad.addColorStop(0, auraC);
-    auraGrad.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.fillStyle = auraGrad;
-    ctx.beginPath(); ctx.ellipse(charX, footY - 52, 44, 58, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.globalCompositeOperation = "lighter";
+    ctx.shadowColor = auraC;
+    ctx.shadowBlur = 16;
+    ctx.strokeStyle = auraC;
+    ctx.globalAlpha = Math.min(0.88, auraPulse);
+    ctx.lineWidth = 3.2;
+    ctx.beginPath(); ctx.ellipse(charX, auraY, 43, 57, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.globalAlpha = Math.min(0.48, auraPulse * 0.62);
+    ctx.shadowBlur = 22;
+    ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.ellipse(charX, auraY, 53, 68, 0, 0, Math.PI * 2); ctx.stroke();
+    // Short side arcs make the colour visible around the silhouette without
+    // painting over the face, chest or legs.
+    ctx.globalAlpha = Math.min(0.62, auraPulse * 0.72);
+    ctx.lineWidth = 2.4;
+    for (const side of [-1, 1]) {
+      ctx.beginPath();
+      ctx.ellipse(charX + side * 4, auraY, 59, 73, 0, side < 0 ? -1.18 : 1.96, side < 0 ? 1.18 : 4.32);
+      ctx.stroke();
+    }
     ctx.restore();
 
     if (spriteReady("fighters")) {
-      const im = SPRITES.fighters;
       const rect = ctxSprite.rect;
-      const aspect = (rect.w * im.naturalWidth) / Math.max(1, rect.h * im.naturalHeight);
+      const tintedAtlas = getTintedFighterAtlas(look);
+      const crop = getSpriteContentBounds(tintedAtlas, rect);
+      const aspect = crop ? crop.sw / Math.max(1, crop.sh) : 0.68;
       const dh = 112;
-      const dw = Math.min(154, Math.round(dh * aspect));
-      drawNormRect("fighters", rect, charX, footY + breathe + 4, dw, dh, facing, flash > 0 ? "lighter" : "source-over", 1);
+      const dw = Math.min(108, Math.max(72, Math.round(dh * aspect)));
+      const spriteY = footY + breathe + 4;
+      drawFighterBackCustomization(charX, spriteY, look, gender, dw, dh);
+      drawNormRect("fighters", rect, charX, spriteY, dw, dh, facing, flash > 0 ? "lighter" : "source-over", 1, tintedAtlas);
+      drawFighterFrontCustomization(charX, spriteY, look, gender, dw, dh);
       return;
     }
 
@@ -1318,7 +1496,7 @@
   }
 
   function drawBotEnemy(cx, cy, enemy, isStunned, flash, t, dashAmt = 0, animState = "idle") {
-    const breathe = Math.sin(t * 4.5 + (enemy.mobIdx || enemy.bossIdx || 0)) * 1.4;
+    const breathe = Math.sin(t * 4.5 + (enemy.mobIdx || enemy.bossIdx || 0)) * 0.45;
     const atkPose = dashAmt > 0.15 || animState === "jab";
     const windup = enemyWarning && !isStunned && !atkPose;
     const ctxSprite = resolveSpriteContext({ role: "enemy", entity: enemy, animState, isBlocking: false, isStunned, dashAmt, chargeVal: charge });
@@ -1332,11 +1510,12 @@
     if (spriteReady("enemies")) {
       const im = SPRITES.enemies;
       const rect = ctxSprite.rect;
-      const aspect = (rect.w * im.naturalWidth) / Math.max(1, rect.h * im.naturalHeight);
+      const crop = getSpriteContentBounds(im, rect);
+      const aspect = crop ? crop.sw / Math.max(1, crop.sh) : 0.65;
       const scale = (ctxSprite.placement && ctxSprite.placement.scale) || 1;
-      const dh = Math.round((enemy.isBoss ? 120 : 110) * scale);
-      const dw = Math.min(126, Math.round(dh * aspect));
-      drawNormRect("enemies", rect, charX, footY + breathe + (atkPose ? -3 : 4), dw, dh, -1, flash > 0 ? "lighter" : "source-over", 1);
+      const dh = Math.round((enemy.isBoss ? 126 : 116) * scale);
+      const dw = Math.min(142, Math.round(dh * aspect));
+      drawNormRect("enemies", rect, charX, footY + breathe + (atkPose ? -3 : 0), dw, dh, -1, flash > 0 ? "lighter" : "source-over", 1);
       return;
     }
 
@@ -1413,14 +1592,10 @@
       if (spriteReady("fx")) drawNormRect("fx", FX_RECTS.spark, midX, fY + 12, 64, 64, 1, "screen", clashFlash);
     }
 
-    const effectiveAura = (state.nick || "").trim().toUpperCase() === "RAW" ? "#ffe033" : (state.look.aura || "#00f5ff");
-    drawPlayer(pX, fY, { ...state.look, aura: effectiveAura }, state.level, 1, guardTimer > 0, false, hitFlashP, t, playerDash, state.gender, playerAnim);
-
-    if (spriteReady("fx")) {
-      const auraFxRect = { x: 0.015, y: 0.595, w: 0.068, h: 0.145 };
-      const auraAlpha = (charge >= 80 || state.level >= 7) ? (0.55 + Math.sin(t * 10) * 0.15) : 0.25;
-      drawNormRect("fx", auraFxRect, pX, fY + 34, 68, 72, 1, "screen", auraAlpha);
-    }
+    // The selected appearance colour is authoritative for every nickname,
+    // including RAW. Do not draw the old fixed-position FX-atlas aura here:
+    // drawPlayer owns aura placement and follows the fighter's actual footY.
+    drawPlayer(pX, fY, state.look, state.level, 1, guardTimer > 0, false, hitFlashP, t, playerDash, state.gender, playerAnim);
 
     drawBotEnemy(eX, fY, currentEnemy, enemyStunTimer > 0, hitFlashE, t, enemyDash, enemyAnim);
 
@@ -1585,7 +1760,17 @@
     const wrap = document.getElementById(id); wrap.innerHTML = "";
     colors.forEach(c => {
       const btn = document.createElement("button"); btn.type = "button"; btn.className = `swatch ${state.look[key] === c ? "active" : ""}`;
-      btn.style.background = c; btn.onclick = () => { state.look[key] = c; saveState(); buildSwatches(id, colors, key); };
+      btn.style.background = c; btn.setAttribute("aria-label", `${key}: ${c}`); btn.title = c;
+      btn.onclick = () => {
+        state.look[key] = c;
+        saveState();
+        buildSwatches(id, colors, key);
+        // Repaint immediately so the arena reflects the new aura colour
+        // without waiting for a mode switch or page reload.
+        if (key === "aura" && typeof renderPixelScene === "function") {
+          renderPixelScene(performance.now() / 1000, 0);
+        }
+      };
       wrap.appendChild(btn);
     });
   }
@@ -1594,8 +1779,12 @@
   buildSwatches("outfitSwatches", ["#7b61ff","#ffe033","#00f5ff","#2ef29f","#1b143b","#ff477e"], "outfit");
   buildSwatches("auraSwatches",   ["#ffe033","#7b61ff","#00f5ff","#2ef29f","#ff477e"], "aura");
 
-  document.getElementById("hairStyleSelect").onchange = e => { state.look.hairStyle = Number(e.target.value)||0; saveState(); };
-  document.getElementById("modelStyleSelect").onchange = e => { state.look.modelId = Number(e.target.value)||0; saveState(); };
+  const hairStyleSelect = document.getElementById("hairStyleSelect");
+  const modelStyleSelect = document.getElementById("modelStyleSelect");
+  hairStyleSelect.value = String(state.look.hairStyle);
+  modelStyleSelect.value = String(state.look.modelId);
+  hairStyleSelect.onchange = e => { state.look.hairStyle = Math.max(0, Math.min(2, Number(e.target.value)||0)); saveState(); };
+  modelStyleSelect.onchange = e => { state.look.modelId = Math.max(0, Math.min(9, Number(e.target.value)||0)); saveState(); };
 
   [["tabProfileBtn","paneProfile"],["tabLookBtn","paneLook"],["tabQuestsBtn","paneQuests"]].forEach(([b,p]) => {
     document.getElementById(b).onclick = () => {
